@@ -90,10 +90,7 @@ const clientData = {
     <div class="layout">
       <aside class="panel" aria-labelledby="ingredients-heading">
         <form class="scaler" id="scaler" novalidate autocomplete="off">
-          <div class="scaler-head">
-            <h2 id="ingredients-heading">Ingredients</h2>
-            <output id="factor" class="factor" aria-live="polite">×1</output>
-          </div>
+          <h2 id="ingredients-heading">Ingredients</h2>
 
           {
             scale.by !== 'pan' && (
@@ -308,13 +305,6 @@ const clientData = {
       align-items: start;
       gap: 3rem;
     }
-
-    .panel {
-      position: sticky;
-      top: 1rem;
-      max-height: calc(100dvh - 2rem);
-      overflow-y: auto;
-    }
   }
 
   .panel {
@@ -334,28 +324,12 @@ const clientData = {
     font-family: var(--font-ui);
   }
 
-  .scaler-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 0.75rem;
-  }
 
   .scaler h2 {
     margin: 0;
     font-size: 1.5rem;
   }
 
-  .factor {
-    white-space: nowrap;
-    padding: 0.15rem 0.55rem;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font: 600 0.85rem var(--font-ui);
-    font-variant-numeric: tabular-nums;
-  }
 
   .pan-fields {
     display: grid;
@@ -474,9 +448,6 @@ const clientData = {
 
   .component {
     margin-bottom: 2.5rem;
-    padding: 1.25rem 1.25rem 0.5rem;
-    border: 1px dashed var(--line);
-    border-radius: var(--radius);
   }
 
   .component > h2 {

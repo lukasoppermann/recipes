@@ -35,7 +35,6 @@ function readNumber(input: HTMLInputElement, integer: boolean): number | null {
 export function initRecipe() {
   const data = JSON.parse($('recipe-data')!.textContent!) as RecipeData;
   const form = $<HTMLFormElement>('scaler')!;
-  const factorOutput = $<HTMLOutputElement>('factor')!;
   const amount = $<HTMLInputElement>('amount');
   const diameter = $<HTMLInputElement>('diameter');
   const count = $<HTMLInputElement>('count');
@@ -67,8 +66,6 @@ export function initRecipe() {
       const factor = el.dataset.group === 'crust' ? f.crust : f.main;
       el.textContent = formatAmount(Number(el.dataset.amount) * factor);
     }
-    const x = (n: number) => `×${Number(n.toFixed(2))}`;
-    factorOutput.textContent = data.crust ? `Filling ${x(f.main)} · Crust ${x(f.crust)}` : x(f.main);
   }
 
   form.addEventListener('input', update);

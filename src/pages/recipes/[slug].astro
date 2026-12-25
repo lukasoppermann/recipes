@@ -46,29 +46,26 @@ const clientData = {
   <article class="recipe">
     <header class="hero">
       <div class="hero-text">
-        <p class="eyebrow">
-          <a href={`${home}?category=${encodeURIComponent(data.category)}`}>{data.category}</a>
-          <span aria-hidden="true">·</span>
-          {scaleLabel(recipe)}
-        </p>
+        <p class="eyebrow">{scaleLabel(recipe)}</p>
         <div class="title-row">
           <h1>{data.title}</h1>
           <FavoriteButton slug={recipe.id} title={data.title} />
         </div>
         {data.description && <p class="lede">{data.description}</p>}
-        {
-          data.tags.length > 0 && (
-            <ul class="tags" aria-label="Tags">
-              {data.tags.map((t) => (
+        <ul class="tags" aria-label="Category and tags">
+          <li>
+            <a class="chip category" href={`${home}?category=${encodeURIComponent(data.category)}`}>
+              {data.category}
+            </a>
+          </li>
+          {data.tags.map((t) => (
                 <li>
                   <a class="chip" href={`${home}?q=${encodeURIComponent(t)}`}>
                     #{t}
                   </a>
                 </li>
-              ))}
-            </ul>
-          )
-        }
+          ))}
+        </ul>
       </div>
       {
         data.image && (
@@ -155,11 +152,6 @@ const clientData = {
                     <span>{BORDER_CM} cm crust border</span>
                   </label>
                 )}
-                <p class="hint">
-                  Written for {scale.count > 1 ? `${scale.count} × ` : ''}
-                  {scale.diameter} cm. Assumes the same depth; baking times stay as written.
-                  {crustScale && ' The border only changes the crust.'}
-                </p>
               </>
             )
           }
@@ -229,9 +221,6 @@ const clientData = {
     font: 0.9rem var(--font-ui);
   }
 
-  .eyebrow a {
-    text-decoration: none;
-  }
 
   .title-row {
     display: flex;
@@ -269,6 +258,13 @@ const clientData = {
   .tags .chip {
     text-decoration: none;
     font-size: 0.82rem;
+  }
+
+  .tags .category {
+    border-color: var(--accent-soft);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
   }
 
   .hero-figure {
@@ -414,12 +410,6 @@ const clientData = {
     accent-color: var(--accent);
   }
 
-  .hint {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.8rem;
-    line-height: 1.45;
-  }
 
   .clear-checks {
     margin-top: 1rem;

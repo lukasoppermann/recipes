@@ -1,0 +1,355 @@
+:root {
+  --paper: #f5eee2;
+  --surface: #fbf7f0;
+  --ink: #2f2620;
+  --muted: #76685a;
+  --line: #e2d6c3;
+  --accent: #8a4b26;
+  --accent-soft: #efe0cc;
+  --done: #8b8070;
+  --danger: #a33a22;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(74 52 30 / 6%), 0 8px 24px -12px rgb(74 52 30 / 18%);
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-text: Charter, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 0.5rem;
+  font-family: var(--font-ui);
+}
+
+.brand {
+  color: var(--ink);
+  font: 600 1.4rem/1 var(--font-display);
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--ink);
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+/* Photos get a light warm tone, not a fake paper effect. */
+.photo {
+  filter: sepia(0.22) saturate(0.88) contrast(0.98);
+  transition: filter 0.5s var(--ease);
+}
+
+.photo:hover {
+  filter: none;
+}
+
+/* Shared chips and buttons */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 0.9rem/1.2 var(--font-ui);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.tag {
+  color: var(--muted);
+  font: 0.82rem/1.3 var(--font-ui);
+}
+
+.fav {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.fav svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition:
+    fill 0.2s,
+    transform 0.3s var(--ease);
+}
+
+.fav[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.fav[aria-pressed='true'] svg {
+  fill: currentColor;
+  animation: pop 0.35s var(--ease);
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Checklists (ingredients and steps) */
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.checklist > li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.checklist > li:last-child {
+  border-bottom: 0;
+}
+
+.checklist input[type='checkbox'],
+.ingredients input[type='checkbox'] {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.2rem 0 0;
+  border: 1.5px solid var(--muted);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.checklist input[type='checkbox']::after,
+.ingredients input[type='checkbox']::after {
+  content: '';
+  width: 0.35rem;
+  height: 0.65rem;
+  margin-top: -0.15rem;
+  border: solid var(--surface);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s var(--ease);
+}
+
+.checklist input:checked,
+.ingredients input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checklist input:checked::after,
+.ingredients input:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.check-body {
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.check-body > :first-child {
+  margin-top: 0;
+}
+
+.check-body > :last-child {
+  margin-bottom: 0;
+}
+
+.checklist input:checked + .check-body,
+.ingredients input:checked + span {
+  color: var(--done);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--done) 60%, transparent);
+}
+
+/* Recipe body Markdown */
+
+.prose h2 {
+  margin: 2.2rem 0 0.8rem;
+  font-size: 1.5rem;
+}
+
+.prose h3 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.prose ol:not(.checklist) li,
+.prose ul:not(.checklist) li {
+  margin: 0.25rem 0;
+}
+
+.prose img {
+  display: block;
+  border-radius: var(--radius);
+  filter: sepia(0.22) saturate(0.88);
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font: 0.95rem/1.4 var(--font-ui);
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.prose blockquote {
+  margin: 1.2rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}

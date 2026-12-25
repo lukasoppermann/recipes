@@ -1,0 +1,490 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FavoriteButton from '../../components/FavoriteButton.astro';
+import IngredientList from '../../components/IngredientList.astro';
+import { getRecipes, scaleLabel, type Recipe } from '../../lib/recipes';
+import { isCrust } from '../../lib/links';
+import { BORDER_CM } from '../../lib/scale';
+
+export async function getStaticPaths() {
+  const recipes = await getRecipes();
+  return recipes.map((recipe) => ({
+    params: { slug: recipe.id },
+    props: { recipe, crust: recipes.find((r) => r.id === recipe.data.crust) },
+  }));
+}
+
+interface Props {
+  recipe: Recipe;
+  crust?: Recipe;
+}
+
+const { recipe, crust } = Astro.props;
+const { data } = recipe;
+const { scale } = data;
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { Content } = await render(recipe);
+const CrustContent = crust ? (await render(crust)).Content : null;
+
+const crustScale = crust?.data.scale.by === 'pan' ? crust.data.scale : undefined;
+const ownBorder = scale.by === 'pan' && isCrust(scale) ? scale.border! : null;
+const showBorder = ownBorder !== null || crustScale !== undefined;
+const borderDefault = ownBorder ?? crustScale?.border ?? false;
+
+const clientData = {
+  by: scale.by,
+  base: scale.by === 'pan' ? null : scale.base,
+  pan: scale.by === 'pan' ? { diameter: scale.diameter, count: scale.count } : null,
+  ownBorder,
+  crust: crustScale ? { diameter: crustScale.diameter, count: crustScale.count, border: crustScale.border! } : null,
+};
+---
+
+<Base title={data.title} description={data.description}>
+  <article class="recipe">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">
+          <a href={`${home}?category=${encodeURIComponent(data.category)}`}>{data.category}</a>
+          <span aria-hidden="true">·</span>
+          {scaleLabel(recipe)}
+        </p>
+        <div class="title-row">
+          <h1>{data.title}</h1>
+          <FavoriteButton slug={recipe.id} title={data.title} />
+        </div>
+        {data.description && <p class="lede">{data.description}</p>}
+        {
+          data.tags.length > 0 && (
+            <ul class="tags" aria-label="Tags">
+              {data.tags.map((t) => (
+                <li>
+                  <a class="chip" href={`${home}?q=${encodeURIComponent(t)}`}>
+                    #{t}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      {
+        data.image && (
+          <figure class="hero-figure">
+            <Image
+              class="photo"
+              src={data.image}
+              alt={data.imageAlt ?? ''}
+              widths={[480, 960, 1280]}
+              sizes="(min-width: 60rem) 30rem, 100vw"
+              loading="eager"
+            />
+            {data.imageCredit && <figcaption>{data.imageCredit}</figcaption>}
+          </figure>
+        )
+      }
+    </header>
+
+    <div class="layout">
+      <aside class="panel" aria-labelledby="ingredients-heading">
+        <form class="scaler" id="scaler" novalidate autocomplete="off">
+          <div class="scaler-head">
+            <h2 id="ingredients-heading">Ingredients</h2>
+            <output id="factor" class="factor" aria-live="polite">×1</output>
+          </div>
+
+          {
+            scale.by !== 'pan' && (
+              <div class="field">
+                <label for="amount">{scale.by === 'servings' ? 'Servings' : 'Total weight (g)'}</label>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Less">−</button>
+                  <input
+                    id="amount"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step={scale.by === 'servings' ? 1 : 50}
+                    value={scale.base}
+                    aria-describedby="amount-error"
+                  />
+                  <button type="button" data-step="1" aria-label="More">+</button>
+                </div>
+                <p class="field-error" id="amount-error" />
+              </div>
+            )
+          }
+
+          {
+            scale.by === 'pan' && (
+              <>
+                <div class="pan-fields">
+                  <div class="field">
+                    <label for="diameter">Pan Ø (cm)</label>
+                    <input
+                      id="diameter"
+                      type="number"
+                      inputmode="decimal"
+                      min="0"
+                      step="0.5"
+                      value={scale.diameter}
+                      aria-describedby="diameter-error"
+                    />
+                    <p class="field-error" id="diameter-error" />
+                  </div>
+                  <div class="field">
+                    <label for="count">Number of pans</label>
+                    <div class="stepper">
+                      <button type="button" data-step="-1" aria-label="Fewer pans">−</button>
+                      <input
+                        id="count"
+                        type="number"
+                        inputmode="numeric"
+                        min="1"
+                        step="1"
+                        value={scale.count}
+                        aria-describedby="count-error"
+                      />
+                      <button type="button" data-step="1" aria-label="More pans">+</button>
+                    </div>
+                    <p class="field-error" id="count-error" />
+                  </div>
+                </div>
+                {showBorder && (
+                  <label class="toggle">
+                    <input id="border" type="checkbox" checked={borderDefault} autocomplete="off" />
+                    <span>{BORDER_CM} cm crust border</span>
+                  </label>
+                )}
+                <p class="hint">
+                  Written for {scale.count > 1 ? `${scale.count} × ` : ''}
+                  {scale.diameter} cm. Assumes the same depth; baking times stay as written.
+                  {crustScale && ' The border only changes the crust.'}
+                </p>
+              </>
+            )
+          }
+          <div class="scaler-actions">
+            <button type="reset" class="link-button">Reset amounts</button>
+            <button type="button" class="link-button" id="clear-checks">Clear checkmarks</button>
+          </div>
+        </form>
+
+        {
+          crust && (
+            <IngredientList
+              groups={crust.data.ingredients}
+              scaleGroup="crust"
+              heading={`Crust · ${crust.data.title}`}
+            />
+          )
+        }
+        <IngredientList groups={data.ingredients} scaleGroup="main" heading={crust ? 'Filling' : undefined} />
+      </aside>
+
+      <div class="method">
+        {
+          crust && CrustContent && (
+            <section class="component prose" aria-labelledby="crust-heading">
+              <h2 id="crust-heading">
+                Crust: <a href={`${home}recipes/${crust.id}/`}>{crust.data.title}</a>
+              </h2>
+              <CrustContent />
+            </section>
+          )
+        }
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<script is:inline type="application/json" id="recipe-data" set:html={JSON.stringify(clientData)} />
+
+<script>
+  import { initFavoriteButtons } from '../../scripts/favorites';
+  import { initRecipe } from '../../scripts/recipe';
+
+  initFavoriteButtons();
+  initRecipe();
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+    padding: 2rem 0 1.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: 1fr 30rem;
+    }
+  }
+
+  .eyebrow {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+    font: 0.9rem var(--font-ui);
+  }
+
+  .eyebrow a {
+    text-decoration: none;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    view-transition-name: recipe-title;
+  }
+
+  .title-row :global(.fav) {
+    flex: none;
+    margin-top: 0.4rem;
+  }
+
+  .lede {
+    max-width: 38rem;
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 1.15rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags .chip {
+    text-decoration: none;
+    font-size: 0.82rem;
+  }
+
+  .hero-figure {
+    margin: 0;
+  }
+
+  .hero-figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font: 0.75rem var(--font-ui);
+  }
+
+  .layout {
+    display: grid;
+    gap: 2rem;
+    animation: rise 0.5s var(--ease) both;
+  }
+
+  @media (min-width: 60rem) {
+    .layout {
+      grid-template-columns: 22rem 1fr;
+      align-items: start;
+      gap: 3rem;
+    }
+
+    .panel {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+    }
+  }
+
+  .panel {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .scaler {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-ui);
+  }
+
+  .scaler-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .scaler h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .factor {
+    white-space: nowrap;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 600 0.85rem var(--font-ui);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pan-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .field input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  .stepper {
+    display: flex;
+  }
+
+  .stepper input {
+    border-radius: 0;
+    text-align: center;
+    appearance: textfield;
+  }
+
+  .stepper input::-webkit-inner-spin-button,
+  .stepper input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  .stepper button {
+    flex: none;
+    width: 2.4rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  .stepper button:first-child {
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+  }
+
+  .stepper button:last-child {
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+  }
+
+  .field-error {
+    min-height: 0;
+    margin: 0.25rem 0 0;
+    color: var(--danger);
+    font-size: 0.8rem;
+  }
+
+  .field-error:empty {
+    display: none;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+
+  .toggle input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--accent);
+  }
+
+  .hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .scaler-actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .method {
+    max-width: 42rem;
+  }
+
+  .method > :first-child > :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .component {
+    margin-bottom: 2.5rem;
+    padding: 1.25rem 1.25rem 0.5rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  .component > h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+
+  .component :global(h2) {
+    font-size: 1.15rem;
+  }
+</style>

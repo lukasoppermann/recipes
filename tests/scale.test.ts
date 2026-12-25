@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { findLinkErrors, type LinkableRecipe } from '../src/lib/links.ts';
+import { rehypeChecklist } from '../src/lib/rehype-checklist.ts';
+import { crustFactor, formatAmount, panFactor, parseIngredient, ratioFactor } from '../src/lib/scale.ts';
+
+const close = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} ≠ ${expected}`);
+
+test('parses scalable and fixed ingredient lines', () => {
+  assert.deepEqual(parseIngredient('500 g | wheat flour'), { kind: 'amount', amount: 500, unit: 'g', name: 'wheat flour' });
+  assert.deepEqual(parseIngredient('2 | eggs'), { kind: 'amount', amount: 2, unit: '', name: 'eggs' });
+  assert.equal((parseIngredient('1 1/2 tsp | salt') as { amount: number }).amount, 1.5);
+  assert.equal((parseIngredient('0,5 l | milk') as { amount: number }).amount, 0.5);
+  assert.deepEqual(parseIngredient('salt to taste'), { kind: 'text', text: 'salt to taste' });
+  assert.throws(() => parseIngredient('some | flour'));
+  assert.throws(() => parseIngredient('0 g | flour'));
+});
+
+test('servings and grams scale by target / base', () => {
+  assert.equal(ratioFactor(6, 2), 3);
+  assert.equal(ratioFactor(920, 1840), 0.5);
+});
+
+test('five 13 cm pans from one 26 cm pan', () => {
+  // 5 × 6.5² / 13² = 1.25
+  close(panFactor({ diameter: 13, count: 5 }, { diameter: 26, count: 1 }), 1.25);
+});
+
+test('crust border adds only the side wall and uses the crust’s own baseline', () => {
+  const base = { diameter: 24, count: 1, border: true };
+  close(crustFactor({ diameter: 24, count: 1, border: true }, base), 1);
+
+  const bottom = Math.PI * 12 * 12;
+  const wall = Math.PI * 24 * 3;
+  close(crustFactor({ diameter: 24, count: 1, border: false }, base), bottom / (bottom + wall));
+
+  // Tart in a 26 cm pan using a crust written for 24 cm with a border.
+  const target26 = Math.PI * 13 * 13 + Math.PI * 26 * 3;
+  close(crustFactor({ diameter: 26, count: 1, border: true }, base), target26 / (bottom + wall));
+
+  // Crust written without a border, now with one.
+  close(crustFactor({ diameter: 24, count: 1, border: true }, { ...base, border: false }), (bottom + wall) / bottom);
+});
+
+test('rounding keeps small amounts fractional', () => {
+  assert.equal(formatAmount(1234.4), '1234');
+  assert.equal(formatAmount(12.6), '13');
+  assert.equal(formatAmount(1.25), '1.3');
+  assert.equal(formatAmount(0.375), '0.38');
+});
+
+const recipe = (id: string, data: LinkableRecipe['data']): LinkableRecipe => ({ id, data });
+const crust = recipe('crust', { scale: { by: 'pan', diameter: 24, count: 1, border: true } });
+
+test('accepts a valid crust link and mixed scaling modes in one category', () => {
+  const recipes = [
+    crust,
+    recipe('tart', { scale: { by: 'pan', diameter: 26, count: 1 }, crust: 'crust' }),
+    recipe('loaf', { scale: { by: 'grams', base: 1800 } }),
+    recipe('rolls', { scale: { by: 'servings', base: 8 } }),
+  ];
+  assert.deepEqual(findLinkErrors(recipes), []);
+});
+
+test('rejects broken crust links', () => {
+  const errors = findLinkErrors([
+    crust,
+    recipe('plain-cake', { scale: { by: 'pan', diameter: 20, count: 1 } }),
+    recipe('missing', { scale: { by: 'pan', diameter: 26, count: 1 }, crust: 'nope' }),
+    recipe('not-crust', { scale: { by: 'pan', diameter: 26, count: 1 }, crust: 'plain-cake' }),
+    recipe('servings', { scale: { by: 'servings', base: 2 }, crust: 'crust' }),
+    recipe('nested', { scale: { by: 'pan', diameter: 24, count: 1, border: false }, crust: 'crust' }),
+  ]);
+  assert.equal(errors.length, 4);
+  assert.match(errors.join('\n'), /missing\.md.*doesn't exist/);
+  assert.match(errors.join('\n'), /not-crust\.md.*isn't a crust/);
+  assert.match(errors.join('\n'), /servings\.md.*scale\.by: pan/);
+  assert.match(errors.join('\n'), /nested\.md.*can't link/);
+});
+
+test('turns only lists under a Steps heading into checklists', () => {
+  const el = (tagName: string, children: object[] = []) => ({ type: 'element', tagName, properties: {}, children });
+  const text = (value: string) => ({ type: 'text', value });
+  const tree = {
+    type: 'root',
+    children: [
+      el('ul', [el('li', [text('intro list')])]),
+      el('h2', [text('Steps')]),
+      el('h3', [text('Day 1')]),
+      el('ol', [el('li', [text('Mix')]), el('li', [text('Bake')])]),
+      el('h2', [text('Notes')]),
+      el('ul', [el('li', [text('note')])]),
+    ],
+  };
+  rehypeChecklist()(tree as never, { path: '/x/bread.md' });
+  const [intro, , , steps, , notes] = tree.children as { properties: { className?: string[] }; children: { children: { tagName: string; properties: { id?: string } }[] }[] }[];
+  assert.equal(intro.properties.className, undefined);
+  assert.equal(notes.properties.className, undefined);
+  assert.deepEqual(steps.properties.className, ['checklist']);
+  assert.equal(steps.children[0].children[0].tagName, 'input');
+  assert.equal(steps.children[1].children[0].properties.id, 'step-bread-2');
+});

@@ -1,0 +1,90 @@
+// Pure scaling and ingredient helpers, shared by the build and the browser.
+
+export const BORDER_CM = 3;
+
+export type Ingredient =
+  | { kind: 'amount'; amount: number; unit: string; name: string }
+  | { kind: 'text'; text: string };
+
+export interface Pan {
+  diameter: number;
+  count: number;
+}
+
+export interface CrustPan extends Pan {
+  border: boolean;
+}
+
+/** Parses "500", "1.5", "1,5", "1/2" or "1 1/2". Returns NaN when invalid. */
+export function parseAmount(raw: string): number {
+  const value = raw.trim().replace(',', '.');
+  const mixed = value.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+  if (mixed) return Number(mixed[1]) + Number(mixed[2]) / Number(mixed[3]);
+  const fraction = value.match(/^(\d+)\/(\d+)$/);
+  if (fraction) return Number(fraction[1]) / Number(fraction[2]);
+  if (!/^\d+(\.\d+)?$/.test(value)) return NaN;
+  return Number(value);
+}
+
+/**
+ * "500 g | wheat flour" scales; "2 | eggs" scales without a unit.
+ * Lines without a pipe, like "salt to taste", stay as written.
+ */
+export function parseIngredient(line: string): Ingredient {
+  const pipe = line.indexOf('|');
+  if (pipe === -1) return { kind: 'text', text: line.trim() };
+
+  const quantity = line.slice(0, pipe).trim();
+  const name = line.slice(pipe + 1).trim();
+  const match = quantity.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)\s*(.*)$/);
+  if (!match || !name) {
+    throw new Error(`Ingredient "${line}" must look like "500 g | flour" or "2 | eggs".`);
+  }
+  const amount = parseAmount(match[1]);
+  if (!(amount > 0)) throw new Error(`Ingredient "${line}" needs an amount above 0.`);
+  return { kind: 'amount', amount, unit: match[2].trim(), name };
+}
+
+/** Servings and total grams both scale by target / base. */
+export function ratioFactor(target: number, base: number): number {
+  return target / base;
+}
+
+export function panArea({ diameter, count }: Pan): number {
+  const r = diameter / 2;
+  return count * Math.PI * r * r;
+}
+
+/** Bottom area, plus a straight 3 cm side wall when border is on. */
+export function crustArea({ diameter, count, border }: CrustPan): number {
+  const wall = border ? Math.PI * diameter * BORDER_CM * count : 0;
+  return panArea({ diameter, count }) + wall;
+}
+
+/** Filling or cake: assumes the same depth, so amounts follow the bottom area. */
+export function panFactor(target: Pan, base: Pan): number {
+  return panArea(target) / panArea(base);
+}
+
+/** Crust: target pans and border choice vs. the crust recipe's own original pans and border. */
+export function crustFactor(target: CrustPan, base: CrustPan): number {
+  return crustArea(target) / crustArea(base);
+}
+
+/** Readable rounding that never forces small amounts to whole numbers. */
+export function formatAmount(value: number): string {
+  if (!Number.isFinite(value)) return '–';
+  let rounded: number;
+  if (value >= 10) rounded = Math.round(value);
+  else if (value >= 1) rounded = Math.round(value * 10) / 10;
+  else rounded = Number(value.toPrecision(2));
+  return String(rounded);
+}
+
+export function isPositiveNumber(value: number): boolean {
+  return Number.isFinite(value) && value > 0;
+}
+
+export function isPositiveInteger(value: number): boolean {
+  return Number.isInteger(value) && value > 0;
+}

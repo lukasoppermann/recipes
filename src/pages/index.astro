@@ -1,0 +1,256 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import FavoriteButton from '../components/FavoriteButton.astro';
+import { getRecipes, scaleLabel } from '../lib/recipes';
+
+const recipes = await getRecipes();
+const categories = [...new Set(recipes.map((r) => r.data.category))].sort((a, b) => a.localeCompare(b));
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Base>
+  <section class="intro">
+    <h1>What are we making?</h1>
+    <label class="search">
+      <span class="sr-only">Search recipes</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <input id="q" type="search" placeholder="Search by name, category or tag" autocomplete="off" />
+    </label>
+    <div class="filters" role="group" aria-label="Filter recipes">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="favorites" aria-pressed="false">♥ Favorites</button>
+      {
+        categories.map((c) => (
+          <button class="chip" type="button" data-filter={`category:${c}`} aria-pressed="false">
+            {c}
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <ul class="grid" id="recipes">
+    {
+      recipes.map((r, i) => (
+        <li
+          class="card"
+          style={`--i:${Math.min(i, 12)}`}
+          data-slug={r.id}
+          data-category={r.data.category}
+          data-search={[r.data.title, r.data.category, ...r.data.tags].join(' ').toLowerCase()}
+        >
+          <a class="card-link" href={`${home}recipes/${r.id}/`}>
+            {r.data.image ? (
+              <Image
+                class="card-img photo"
+                src={r.data.image}
+                alt=""
+                widths={[360, 720]}
+                sizes="(min-width: 60rem) 22rem, (min-width: 40rem) 45vw, 92vw"
+              />
+            ) : (
+              <span class="card-img placeholder" aria-hidden="true">
+                {r.data.title.charAt(0)}
+              </span>
+            )}
+            <span class="card-text">
+              <span class="card-meta">
+                {r.data.category} · {scaleLabel(r)}
+              </span>
+              <span class="card-title">{r.data.title}</span>
+              {r.data.tags.length > 0 && <span class="tag">{r.data.tags.map((t) => `#${t}`).join('  ')}</span>}
+            </span>
+          </a>
+          <FavoriteButton slug={r.id} title={r.data.title} />
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<script>
+  import { initFavoriteButtons } from '../scripts/favorites';
+
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  const status = document.querySelector<HTMLElement>('#status')!;
+
+  const params = new URLSearchParams(location.search);
+  let filter =
+    params.get('show') === 'favorites'
+      ? 'favorites'
+      : params.get('category')
+        ? `category:${params.get('category')}`
+        : 'all';
+  if (!chips.some((c) => c.dataset.filter === filter)) filter = 'all';
+  input.value = params.get('q') ?? '';
+
+  const getFavorites = initFavoriteButtons(() => {
+    if (filter === 'favorites') apply();
+  });
+
+  function apply() {
+    const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const favorites = getFavorites();
+    let shown = 0;
+
+    for (const card of cards) {
+      const matchesFilter =
+        filter === 'all' ||
+        (filter === 'favorites' && favorites.includes(card.dataset.slug!)) ||
+        filter === `category:${card.dataset.category}`;
+      const matchesSearch = words.every((w) => card.dataset.search!.includes(w));
+      card.hidden = !(matchesFilter && matchesSearch);
+      if (!card.hidden) shown++;
+    }
+
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+
+    if (shown > 0) status.textContent = words.length || filter !== 'all' ? `${shown} ${shown === 1 ? 'recipe' : 'recipes'}` : '';
+    else if (filter === 'favorites' && !words.length)
+      status.textContent = 'No favorites yet. Tap the heart on a recipe to keep it here.';
+    else status.textContent = 'No recipes match. Try a different word or filter.';
+
+    const next = new URLSearchParams();
+    if (filter === 'favorites') next.set('show', 'favorites');
+    else if (filter.startsWith('category:')) next.set('category', filter.slice(9));
+    if (input.value.trim()) next.set('q', input.value.trim());
+    const query = next.toString();
+    history.replaceState(null, '', query ? `?${query}` : location.pathname);
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      filter = chip.dataset.filter === filter ? 'all' : chip.dataset.filter!;
+      apply();
+    }),
+  );
+  input.addEventListener('input', apply);
+  apply();
+</script>
+
+<style>
+  .intro {
+    padding: 2.5rem 0 1.25rem;
+  }
+
+  .intro h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+
+  .search {
+    position: relative;
+    display: block;
+    max-width: 34rem;
+  }
+
+  .search svg {
+    position: absolute;
+    top: 50%;
+    left: 0.95rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    translate: 0 -50%;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .search input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: var(--font-ui);
+    box-shadow: var(--shadow);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .status {
+    min-height: 1.5rem;
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font: 0.92rem var(--font-ui);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    animation: rise 0.5s var(--ease) both;
+    animation-delay: calc(var(--i) * 40ms);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--accent-soft), #e6d4bb);
+    color: color-mix(in srgb, var(--accent) 55%, transparent);
+    font: 600 4rem/1 var(--font-display);
+  }
+
+  .card-text {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.9rem 3rem 1.1rem 1rem;
+  }
+
+  .card-meta {
+    color: var(--muted);
+    font: 0.8rem/1.3 var(--font-ui);
+    letter-spacing: 0.02em;
+  }
+
+  .card-title {
+    font: 560 1.25rem/1.2 var(--font-display);
+  }
+
+  .card :global(.fav) {
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.5rem;
+  }
+</style>

@@ -83,7 +83,7 @@ input {
 
 .site-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   max-width: 72rem;
@@ -93,6 +93,9 @@ input {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   color: var(--ink);
   font: 600 1.4rem/1 var(--font-display);
   text-decoration: none;
@@ -310,6 +313,20 @@ main {
   display: block;
   border-radius: var(--radius);
   filter: sepia(0.22) saturate(0.88);
+}
+
+.prose p:has(> img) em {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font: 0.75rem/1.4 var(--font-ui);
+  font-style: normal;
+}
+
+.check-body img {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0.75rem 0 0;
 }
 
 .prose table {

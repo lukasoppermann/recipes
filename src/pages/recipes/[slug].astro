@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FavoriteButton from '../../components/FavoriteButton.astro';
@@ -58,29 +57,14 @@ const clientData = {
             </a>
           </li>
           {data.tags.map((t) => (
-                <li>
-                  <a class="chip" href={`${home}?q=${encodeURIComponent(t)}`}>
-                    #{t}
-                  </a>
-                </li>
+            <li>
+              <a class="chip" href={`${home}?q=${encodeURIComponent(t)}`}>
+                #{t}
+              </a>
+            </li>
           ))}
         </ul>
       </div>
-      {
-        data.image && (
-          <figure class="hero-figure">
-            <Image
-              class="photo"
-              src={data.image}
-              alt={data.imageAlt ?? ''}
-              widths={[480, 960, 1280]}
-              sizes="(min-width: 60rem) 30rem, 100vw"
-              loading="eager"
-            />
-            {data.imageCredit && <figcaption>{data.imageCredit}</figcaption>}
-          </figure>
-        )
-      }
     </header>
 
     <div class="layout">
@@ -200,16 +184,7 @@ const clientData = {
 
 <style>
   .hero {
-    display: grid;
-    gap: 1.5rem;
-    align-items: end;
-    padding: 2rem 0 1.5rem;
-  }
-
-  @media (min-width: 60rem) {
-    .hero {
-      grid-template-columns: 1fr 30rem;
-    }
+    padding: 1.5rem 0 2rem;
   }
 
 
@@ -259,24 +234,8 @@ const clientData = {
     font-weight: 600;
   }
 
-  .hero-figure {
-    margin: 0;
-  }
 
-  .hero-figure img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-  }
 
-  figcaption {
-    margin-top: 0.4rem;
-    color: var(--muted);
-    font: 0.75rem var(--font-ui);
-  }
 
   .layout {
     display: grid;

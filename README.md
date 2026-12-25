@@ -23,9 +23,6 @@ title: Spaghetti Carbonara
 description: Silky, peppery and done in the time it takes to boil the pasta.
 category: Pasta
 tags: [quick, weeknight]
-image: ./images/carbonara.jpg     # optional, put photos in recipes/images/
-imageAlt: Spaghetti carbonara in a white bowl
-imageCredit: Photo by …           # optional caption
 scale:
   by: servings
   base: 2
@@ -113,7 +110,21 @@ The build fails with a clear message when a link points to a missing recipe or t
 
 ### Tables and images
 
-Standard Markdown tables work (wide ones scroll sideways on phones). Images in the text use relative paths, such as `![Crumb](./images/crumb.jpg)`. They get resized automatically and shown with a light warm tone.
+Standard Markdown tables work (wide ones scroll sideways on phones).
+
+Put photos in `recipes/images/` and add them anywhere in the text, including inside a step. Indent the image under the step and leave a blank line before it. An italic line right after the image becomes a small caption:
+
+```markdown
+## Steps
+
+1. Shape tightly and place seam side up in the banneton.
+
+   ![Shaped dough in a banneton](./images/shaping.jpg)
+   *Tight surface tension before the cold proof*
+2. Refrigerate overnight.
+```
+
+Images are resized automatically and shown with a light warm tone. There's no cover image.
 
 ## Browsing
 
@@ -123,10 +134,9 @@ Standard Markdown tables work (wide ones scroll sideways on phones). Images in t
 
 ## Photos
 
-The three included photos are from Wikimedia Commons and need credit. Each recipe shows it in its `imageCredit` caption:
+The two included photos are from Wikimedia Commons and need credit, which is shown in the caption under each one:
 
 - `carbonara.jpg`: [2015-04-23 Spaghetti Carbonara anagoria](https://commons.wikimedia.org/wiki/File:2015-04-23_Spaghetti_Carbonara_anagoria.JPG), CC BY 3.0
-- `lemon-tart.jpg`: [Bread Fairy – Lemon Tarts 01](https://commons.wikimedia.org/wiki/File:Bread_Fairy-_Lemon_Tarts_01.jpg), CC BY 2.0
 - `chocolate-cake.jpg`: [00 Chocolate Cake](https://commons.wikimedia.org/wiki/File:00_Chocolate_Cake.jpg), CC BY 2.0
 
 Replace them with your own photos whenever you like.

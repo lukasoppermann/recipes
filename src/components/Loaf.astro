@@ -1,0 +1,59 @@
+<svg
+  class="loaf"
+  viewBox="0 0 80 44"
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <!-- loaf body, open along the top where the score bursts -->
+  <path
+    stroke-width="1.7"
+    d="M15.5 19.2C9.4 21.4 5.6 26.4 8 31.2c2.6 4.6 14.2 6.6 31.4 6.6 16.8 0 29.6-1.8 33-6.4 3-4-.2-10.4-6.6-14"
+  ></path>
+  <!-- back crust behind the ear -->
+  <path stroke-width="1.7" d="M15.5 19.2C22.6 12.6 35.4 8.2 48.2 8.6c8.2.3 14.4 2.8 17.6 8.8"></path>
+  <!-- second sketch pass -->
+  <path
+    stroke-width="0.8"
+    opacity="0.5"
+    d="M10.4 29.8c-1.2-3.6 1-7.2 5.8-9.4M17.4 17.6c7-5.4 18.4-8.6 30-8.2"
+  ></path>
+  <!-- the ear: lifted flap with a curled tip -->
+  <path stroke-width="1.7" d="M17 24.6C25.4 16.4 38.6 12 55.8 12.4c3 .1 5 .8 5.6 1.8.5 1-.6 1.6-2.4 1.4"></path>
+  <!-- lower lip of the open cut -->
+  <path stroke-width="1.2" d="M19.6 26.4c8.6-6.2 21-9.4 38.6-9.6"></path>
+  <!-- shadow inside the opening -->
+  <path
+    stroke-width="0.8"
+    opacity="0.6"
+    d="M23.4 23.4l1 1.4M27.2 21.4l.9 1.5M31.2 19.8l.8 1.5M35.4 18.6l.6 1.6M39.6 17.8l.5 1.6M43.8 17.2l.3 1.6M48 16.8l.2 1.5M52.2 16.6v1.4"
+  ></path>
+  <!-- flour dusting and blisters -->
+  <path
+    stroke-width="1.1"
+    opacity="0.6"
+    d="M30.6 11.6h.1M36.4 10.2h.1M42.6 9.8h.1M24.8 14.6h.1M58.8 20.6h.1M64.6 22.4h.1M12.6 26.2h.1M33.6 31.4h.1M46.6 30.2h.1M57.4 31.6h.1"
+  ></path>
+  <!-- crust shading along the base -->
+  <path stroke-width="0.8" opacity="0.5" d="M14.2 33.6c9.6 1.8 28.8 2.2 46.8.4M20.2 28.8c2.4-.6 4.8-.8 7.2-.6"></path>
+  <!-- board line and stray crumbs -->
+  <path stroke-width="1" opacity="0.45" d="M3 40.2c18 1.6 52 1.6 74-.2M74.6 36.6l1.2-.4M5.2 36.4l-1-.6"></path>
+</svg>
+
+<style>
+  .loaf {
+    display: block;
+    width: 3.4rem;
+    height: auto;
+    flex: none;
+    color: var(--accent);
+    transform: rotate(-4deg);
+    transition: transform 0.4s var(--ease);
+  }
+
+  :global(.brand:hover) .loaf {
+    transform: rotate(2deg) translateY(-1px);
+  }
+</style>

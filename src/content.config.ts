@@ -34,19 +34,15 @@ const scale = z.discriminatedUnion('by', [
 
 const recipes = defineCollection({
   loader: glob({ pattern: '*.md', base: './recipes' }),
-  schema: ({ image }) =>
-    z.strictObject({
-      title: z.string().min(1),
-      description: z.string().optional(),
-      category: z.string().min(1),
-      tags: z.array(z.string()).default([]),
-      image: image().optional(),
-      imageAlt: z.string().optional(),
-      imageCredit: z.string().optional(),
-      scale,
-      crust: z.string().optional(),
-      ingredients,
-    }),
+  schema: z.strictObject({
+    title: z.string().min(1),
+    description: z.string().optional(),
+    category: z.string().min(1),
+    tags: z.array(z.string()).default([]),
+    scale,
+    crust: z.string().optional(),
+    ingredients,
+  }),
 });
 
 export const collections = { recipes };

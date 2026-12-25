@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import FavoriteButton from '../components/FavoriteButton.astro';
 import { getRecipes, scaleLabel } from '../lib/recipes';
@@ -43,19 +42,6 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           data-search={[r.data.title, r.data.category, ...r.data.tags].join(' ').toLowerCase()}
         >
           <a class="card-link" href={`${home}recipes/${r.id}/`}>
-            {r.data.image ? (
-              <Image
-                class="card-img photo"
-                src={r.data.image}
-                alt=""
-                widths={[360, 720]}
-                sizes="(min-width: 60rem) 22rem, (min-width: 40rem) 45vw, 92vw"
-              />
-            ) : (
-              <span class="card-img placeholder" aria-hidden="true">
-                {r.data.title.charAt(0)}
-              </span>
-            )}
             <span class="card-text">
               <span class="card-meta">
                 {r.data.category} · {scaleLabel(r)}
@@ -217,20 +203,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     text-decoration: none;
   }
 
-  .card-img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
 
-  .placeholder {
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, var(--accent-soft), #e6d4bb);
-    color: color-mix(in srgb, var(--accent) 55%, transparent);
-    font: 600 4rem/1 var(--font-display);
-  }
 
   .card-text {
     display: grid;

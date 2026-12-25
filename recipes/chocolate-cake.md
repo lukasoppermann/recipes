@@ -3,9 +3,6 @@ title: Chocolate Cake
 description: A deep, moist everyday chocolate cake that scales well to small pans.
 category: Cakes
 tags: [chocolate, birthday]
-image: ./images/chocolate-cake.jpg
-imageAlt: Slice of chocolate cake with ice cream
-imageCredit: Photo via Wikimedia Commons, CC BY 2.0
 scale:
   by: pan
   diameter: 20
@@ -33,3 +30,6 @@ ingredients:
 4. Pour into the pan and bake 30–35 minutes for a 20 cm pan, until a skewer comes out clean. Small pans bake faster, so check early.
 5. Heat the cream, pour over the chopped chocolate, wait 2 minutes and stir until smooth.
 6. Glaze the cooled cake.
+
+   ![Slice of glazed chocolate cake](./images/chocolate-cake.jpg)
+   *Photo: Wikimedia Commons, CC BY 2.0*

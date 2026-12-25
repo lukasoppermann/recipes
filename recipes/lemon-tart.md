@@ -3,9 +3,6 @@ title: Lemon Tart
 description: Sharp, smooth lemon custard in a crisp sweet crust.
 category: Tarts
 tags: [lemon, citrus, summer]
-image: ./images/lemon-tart.jpg
-imageAlt: Small lemon tarts on a tray
-imageCredit: Photo by Bread Fairy, CC BY 2.0, via Wikimedia Commons
 scale:
   by: pan
   diameter: 26

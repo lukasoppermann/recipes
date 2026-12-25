@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/fraunces/wght.css';
 import '../styles/global.css';
+import Loaf from '../components/Loaf.astro';
 
 interface Props {
   title?: string;
@@ -24,7 +25,7 @@ const pageTitle = title ? `${title} · Recipes` : 'Recipes';
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={home}>Recipes</a>
+      <a class="brand" href={home}><Loaf />Recipes</a>
       <nav aria-label="Main">
         <a href={home}>All recipes</a>
         <a href={`${home}?show=favorites`}>Favorites</a>

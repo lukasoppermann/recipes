@@ -3,9 +3,6 @@ title: Spaghetti Carbonara
 description: Silky, peppery and done in the time it takes to boil the pasta.
 category: Pasta
 tags: [quick, weeknight, eggs]
-image: ./images/carbonara.jpg
-imageAlt: Spaghetti carbonara in a white bowl
-imageCredit: Photo by Anagoria, CC BY 3.0, via Wikimedia Commons
 scale:
   by: servings
   base: 2
@@ -27,3 +24,6 @@ ingredients:
 4. Cook the spaghetti until just shy of al dente. Keep a cup of pasta water.
 5. Toss the pasta into the pan with the guanciale, then off the heat stir in the egg mixture with a splash of pasta water until glossy.
 6. Serve right away with the rest of the pecorino and more pepper.
+
+   ![Spaghetti carbonara in a dark bowl](./images/carbonara.jpg)
+   *Photo: Anagoria, CC BY 3.0, Wikimedia Commons*

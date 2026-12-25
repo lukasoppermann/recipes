@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FavoriteButton from '../../components/FavoriteButton.astro';
 import IngredientList from '../../components/IngredientList.astro';
-import { getRecipes, scaleLabel, type Recipe } from '../../lib/recipes';
+import { getRecipes, type Recipe } from '../../lib/recipes';
 import { isCrust } from '../../lib/links';
 import { BORDER_CM } from '../../lib/scale';
 
@@ -46,7 +46,6 @@ const clientData = {
   <article class="recipe">
     <header class="hero">
       <div class="hero-text">
-        <p class="eyebrow">{scaleLabel(recipe)}</p>
         <div class="title-row">
           <h1>{data.title}</h1>
           <FavoriteButton slug={recipe.id} title={data.title} />
@@ -213,13 +212,6 @@ const clientData = {
     }
   }
 
-  .eyebrow {
-    display: flex;
-    gap: 0.5rem;
-    margin: 0 0 0.5rem;
-    color: var(--muted);
-    font: 0.9rem var(--font-ui);
-  }
 
 
   .title-row {

@@ -163,10 +163,6 @@ const clientData = {
               </>
             )
           }
-          <div class="scaler-actions">
-            <button type="reset" class="link-button">Reset amounts</button>
-            <button type="button" class="link-button" id="clear-checks">Clear checkmarks</button>
-          </div>
         </form>
 
         {
@@ -179,6 +175,7 @@ const clientData = {
           )
         }
         <IngredientList groups={data.ingredients} scaleGroup="main" heading={crust ? 'Filling' : undefined} />
+        <button type="button" class="link-button clear-checks" id="clear-checks">Clear checkmarks</button>
       </aside>
 
       <div class="method">
@@ -424,9 +421,9 @@ const clientData = {
     line-height: 1.45;
   }
 
-  .scaler-actions {
-    display: flex;
-    gap: 1rem;
+  .clear-checks {
+    margin-top: 1rem;
+    font-family: var(--font-ui);
   }
 
   .link-button {

@@ -70,7 +70,6 @@ export function initRecipe() {
 
   form.addEventListener('input', update);
   form.addEventListener('submit', (e) => e.preventDefault());
-  form.addEventListener('reset', () => requestAnimationFrame(update));
 
   form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
     button.addEventListener('click', () => {

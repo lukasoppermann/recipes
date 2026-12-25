@@ -4,7 +4,7 @@
   "description": "Personal recipe site built from Markdown files.",
   "scripts": {
     "dev": "astro dev",
-    "test": "node --test tests/",
+    "test": "node --test \"tests/**/*.test.ts\"",
     "build": "astro build",
     "preview": "astro preview"
   },

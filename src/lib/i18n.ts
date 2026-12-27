@@ -37,9 +37,6 @@ const en = {
   clearChecks: 'Clear checkmarks',
   errorNumber: 'Enter a number above 0.',
   errorWhole: 'Enter a whole number above 0.',
-  serves: 'Serves',
-  gramsTotal: 'g total',
-  pan: 'cm pan',
 };
 
 export type Strings = typeof en;
@@ -77,9 +74,6 @@ const de: Strings = {
   clearChecks: 'Häkchen entfernen',
   errorNumber: 'Gib eine Zahl größer 0 ein.',
   errorWhole: 'Gib eine ganze Zahl größer 0 ein.',
-  serves: 'Für',
-  gramsTotal: 'g gesamt',
-  pan: 'cm Form',
 };
 
 export const ui: Record<Lang, Strings> = { en, de };

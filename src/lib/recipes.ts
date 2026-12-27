@@ -1,7 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { LANGS, ui, type Lang } from './i18n';
+import { LANGS, type Lang } from './i18n';
 import { findLinkErrors, findTranslationErrors } from './links';
-import { formatAmount } from './scale';
 
 export type Recipe = CollectionEntry<'recipes'> & { lang: Lang; slug: string };
 
@@ -32,10 +31,3 @@ export async function getSlugs(): Promise<string[]> {
   return [...new Set((await getAll()).map((r) => r.slug))];
 }
 
-export function scaleLabel(recipe: Recipe): string {
-  const t = ui[recipe.lang];
-  const s = recipe.data.scale;
-  if (s.by === 'servings') return `${t.serves} ${s.base}`;
-  if (s.by === 'grams') return `${formatAmount(s.base, recipe.lang)} ${t.gramsTotal}`;
-  return `${s.count > 1 ? `${s.count} × ` : ''}${formatAmount(s.diameter, recipe.lang)} ${t.pan}`;
-}

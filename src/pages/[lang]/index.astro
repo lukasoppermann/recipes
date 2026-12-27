@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import FavoriteButton from '../../components/FavoriteButton.astro';
 import { LANGS, href, ui, type Lang } from '../../lib/i18n';
-import { getRecipes, scaleLabel } from '../../lib/recipes';
+import { getRecipes } from '../../lib/recipes';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -51,7 +51,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
           <a class="card-link" href={href(lang, `recipes/${r.slug}/`)}>
             <span class="card-text">
               <span class="card-meta">
-                {r.data.category} · {scaleLabel(r)}
+                {r.data.category}
               </span>
               <span class="card-title">{r.data.title}</span>
               {r.data.tags.length > 0 && <span class="tag">{r.data.tags.map((t) => `#${t}`).join('  ')}</span>}

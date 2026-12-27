@@ -22,6 +22,12 @@ ingredients:
 
 ## Method
 
+### Dough
+
+1. **Cream butter and sugar:** Mix the softened butter and sugar until smooth, but don't whip in much air.
+2. **Add the yolk:** Mix in the egg yolk, lemon zest and vanilla.
+3. **Incorporate the flour:** Sift the flour, almonds and salt together. Fold into the butter mixture just until a dough forms. Don't knead.
+
 ### Rolling & chilling
 
 > Don't use extra flour. If the dough is sticky, freeze it longer.

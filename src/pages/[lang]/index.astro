@@ -54,7 +54,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
                 {r.data.category}
               </span>
               <span class="card-title">{r.data.title}</span>
-              {r.data.tags.length > 0 && <span class="tag">{r.data.tags.map((t) => `#${t}`).join('  ')}</span>}
+              {r.data.description && <span class="card-desc">{r.data.description}</span>}
             </span>
           </a>
           <FavoriteButton slug={r.slug} title={r.data.title} label={t.favorite} />
@@ -229,9 +229,15 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     font: 560 1.25rem/1.2 var(--font-display);
   }
 
+  .card-desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
   .card :global(.fav) {
     position: absolute;
+    top: 0.4rem;
     right: 0.4rem;
-    bottom: 0.5rem;
   }
 </style>

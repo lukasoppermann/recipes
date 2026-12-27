@@ -6,7 +6,7 @@ import IngredientList from '../../../components/IngredientList.astro';
 import { LANGS, href, ui } from '../../../lib/i18n';
 import { getRecipes, type Recipe } from '../../../lib/recipes';
 import { isCrust } from '../../../lib/links';
-import { BORDER_CM } from '../../../lib/scale';
+import { BORDER_CM, PAN_SIZES, formatAmount } from '../../../lib/scale';
 
 export async function getStaticPaths() {
   const paths = [];
@@ -34,6 +34,8 @@ const t = ui[lang];
 const { Content } = await render(recipe);
 const CrustContent = crust ? (await render(crust)).Content : null;
 
+const panSizes =
+  scale.by === 'pan' ? [...new Set([...PAN_SIZES, scale.diameter])].sort((a, b) => a - b) : [];
 const crustScale = crust?.data.scale.by === 'pan' ? crust.data.scale : undefined;
 const ownBorder = scale.by === 'pan' && isCrust(scale) ? scale.border! : null;
 const showBorder = ownBorder !== null || crustScale !== undefined;
@@ -111,15 +113,13 @@ const clientData = {
                 <div class="pan-fields">
                   <div class="field">
                     <label for="diameter">{t.panDiameter}</label>
-                    <input
-                      id="diameter"
-                      type="number"
-                      inputmode="decimal"
-                      min="0"
-                      step="0.5"
-                      value={scale.diameter}
-                      aria-describedby="diameter-error"
-                    />
+                    <select id="diameter" aria-describedby="diameter-error">
+                      {panSizes.map((size) => (
+                        <option value={size} selected={size === scale.diameter}>
+                          {formatAmount(size, lang)} cm
+                        </option>
+                      ))}
+                    </select>
                     <p class="field-error" id="diameter-error" />
                   </div>
                   <div class="field">
@@ -301,7 +301,8 @@ const clientData = {
     font-size: 0.82rem;
   }
 
-  .field input {
+  .field input,
+  .field select {
     width: 100%;
     min-width: 0;
     padding: 0.5rem 0.6rem;
@@ -309,6 +310,15 @@ const clientData = {
     border-radius: 10px;
     background: #fff;
     font-variant-numeric: tabular-nums;
+  }
+
+  .field select {
+    padding-right: 2rem;
+    appearance: none;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2376685a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 0.75rem;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
   }
 
   .field input[aria-invalid='true'] {

@@ -2,6 +2,9 @@
 
 export const BORDER_CM = 3;
 
+/** Pan diameters (cm) offered in the size dropdown, plus the recipe's own size. */
+export const PAN_SIZES = [7, 13, 26];
+
 export type Ingredient =
   | { kind: 'amount'; amount: number; unit: string; name: string }
   | { kind: 'text'; text: string };

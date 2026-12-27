@@ -100,7 +100,7 @@ Each recipe picks one mode. The category never decides it.
 | --- | --- | --- | --- |
 | Servings | `by: servings`, `base: 4` | Number of servings | Cooking: pasta, soups |
 | Total weight | `by: grams`, `base: 1267` | Total weight in g | Bread and doughs |
-| Round pan | `by: pan`, `diameter: 26`, `count: 1` | Pan diameter (cm) and number of pans | Cakes and tarts |
+| Round pan | `by: pan`, `diameter: 26`, `count: 1` | Pan diameter (dropdown: 7, 13, 26 cm plus the recipe's own size) and number of pans | Cakes and tarts |
 
 - **`grams` base** is the dough weight before baking: the sum of everything that goes into the final dough, counting each stage once. For the example above: 635 g Sauerteig + 240 g Kochstück + 255 g Mehl + 130 g Wasser + 7 g Salz = 1267 g.
 - **Pan** scaling uses bottom area and assumes the same depth. Five 13 cm pans = 1.25 × one 26 cm pan. Baking times never change.

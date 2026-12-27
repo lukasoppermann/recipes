@@ -10,6 +10,7 @@ import {
 } from '../lib/scale';
 
 interface RecipeData {
+  slug: string;
   by: 'servings' | 'grams' | 'pan';
   base: number | null;
   pan: Pan | null;
@@ -32,6 +33,33 @@ function readNumber(input: HTMLInputElement, integer: boolean, errors: RecipeDat
   const ok = integer ? isPositiveInteger(value) : isPositiveNumber(value);
   setError(input, ok ? '' : integer ? errors.whole : errors.number);
   return ok ? value : null;
+}
+
+// Scaler inputs and checkmarks per recipe, kept in this browser across reloads.
+// Keyed by slug, so switching language keeps the same state.
+interface SavedState {
+  inputs: Record<string, string | boolean>;
+  checks: number[];
+}
+
+const stateKey = (slug: string) => `recipes:state:v1:${slug}`;
+
+function readState(slug: string): SavedState | null {
+  try {
+    const value = JSON.parse(localStorage.getItem(stateKey(slug)) ?? 'null');
+    if (!value || typeof value !== 'object' || !Array.isArray(value.checks)) return null;
+    return value as SavedState;
+  } catch {
+    return null;
+  }
+}
+
+function writeState(slug: string, state: SavedState) {
+  try {
+    localStorage.setItem(stateKey(slug), JSON.stringify(state));
+  } catch {
+    // Storage can be blocked (private mode); the page still works without saving.
+  }
 }
 
 export function initRecipe() {
@@ -70,8 +98,37 @@ export function initRecipe() {
     }
   }
 
-  form.addEventListener('input', update);
+  const fields = [amount, diameter, count].filter((f): f is HTMLInputElement => f !== null);
+  const checkboxes = () => [...document.querySelectorAll<HTMLInputElement>('.ingredients input, .checklist input')];
+
+  function save() {
+    const inputs: SavedState['inputs'] = Object.fromEntries(fields.map((f) => [f.id, f.value]));
+    if (border) inputs.border = border.checked;
+    const checks = checkboxes().flatMap((box, i) => (box.checked ? [i] : []));
+    writeState(data.slug, { inputs, checks });
+  }
+
+  function restore() {
+    const saved = readState(data.slug);
+    if (!saved) return;
+    for (const field of fields) {
+      const value = saved.inputs?.[field.id];
+      if (typeof value === 'string' && value) field.value = value;
+    }
+    if (border && typeof saved.inputs?.border === 'boolean') border.checked = saved.inputs.border;
+    const boxes = checkboxes();
+    for (const box of boxes) box.checked = false;
+    for (const i of saved.checks) if (boxes[i]) boxes[i].checked = true;
+  }
+
+  form.addEventListener('input', () => {
+    update();
+    save();
+  });
   form.addEventListener('submit', (e) => e.preventDefault());
+  document.addEventListener('change', (event) => {
+    if ((event.target as HTMLElement).closest('.ingredients, .checklist')) save();
+  });
 
   form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -81,15 +138,14 @@ export function initRecipe() {
       const next = Math.max(step, current + Number(button.dataset.step) * step);
       input.value = String(next);
       update();
+      save();
     });
   });
 
-  const clearChecks = () => {
-    document.querySelectorAll<HTMLInputElement>('.ingredients input, .checklist input').forEach((c) => {
-      c.checked = false;
-    });
-  };
-  $('clear-checks')?.addEventListener('click', clearChecks);
+  $('clear-checks')?.addEventListener('click', () => {
+    for (const box of checkboxes()) box.checked = false;
+    save();
+  });
 
   // Tapping a step's text toggles it, except on links.
   document.addEventListener('click', (event) => {
@@ -97,13 +153,19 @@ export function initRecipe() {
     const body = target.closest('.check-body');
     if (!body || target.closest('a')) return;
     const box = body.previousElementSibling as HTMLInputElement | null;
-    if (box?.type === 'checkbox') box.checked = !box.checked;
+    if (box?.type === 'checkbox') {
+      box.checked = !box.checked;
+      save();
+    }
   });
 
-  // Checks start fresh when coming back to a page from the back/forward cache.
+  // Back/forward cache and form autofill can show stale values; re-apply the saved state.
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) clearChecks();
+    if (!event.persisted) return;
+    restore();
+    update();
   });
 
+  restore();
   update();
 }

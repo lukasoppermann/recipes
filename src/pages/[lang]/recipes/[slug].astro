@@ -40,6 +40,7 @@ const showBorder = ownBorder !== null || crustScale !== undefined;
 const borderDefault = ownBorder ?? crustScale?.border ?? false;
 
 const clientData = {
+  slug: recipe.slug,
   by: scale.by,
   base: scale.by === 'pan' ? null : scale.base,
   pan: scale.by === 'pan' ? { diameter: scale.diameter, count: scale.count } : null,

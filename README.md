@@ -21,4 +21,5 @@ Add each recipe twice, in `recipes/en/` and `recipes/de/`, with the same file na
 
 - Search matches the title, category and tags.
 - Category chips filter the list. Links like `/de/?category=Brot` work too.
+- Each recipe remembers its size and checkmarks in this browser, across reloads and in both languages. "Clear checkmarks" resets the checks.
 - Tap the heart to favorite a recipe. Favorites are saved in this browser only, with no sync between devices. They are shared across languages. See them all at `/en/?show=favorites`.

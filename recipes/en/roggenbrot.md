@@ -40,7 +40,7 @@ A cooked flour paste that keeps wholegrain breads moist: 1 part flour to 3–5 p
 
 > Without Kochstück: 315 g rye flour type 1150 and 206 g water (for the base amount).
 
-1. Pour the hot water (176 g to start) into the bowl, add the flour and salt, and put the sourdough and the Kochstück on top.
+1. Pour the hot water into the bowl, add the flour and salt, and put the sourdough and the Kochstück on top.
 2. Mix quickly by hand until you have a sticky, medium-firm dough (dough temperature about 30–32 °C).
 3. Every flour absorbs a different amount of water, so start with 10–30 g less water and add more until the dough has the consistency described.
 4. Cover the dough so it doesn't dry out and let it rest for 30 minutes at room temperature (about 20 °C).

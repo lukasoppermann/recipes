@@ -40,7 +40,7 @@ Bei Vollkorngebäcken für mehr Feuchtigkeit: 1 Teil Mehl auf 3–5 Teile Wasser
 
 > Ohne Kochstück: 315 g Roggenmehl 1150 und 206 g Wasser (für die Grundmenge).
 
-1. Das heiße Wasser (erstmal 176 g) in die Schüssel geben, das Mehl und Salz darüber und obenauf den Sauerteig und das Kochstück.
+1. Das heiße Wasser in die Schüssel geben, das Mehl und Salz darüber und obenauf den Sauerteig und das Kochstück.
 2. Alles zügig von Hand vermengen, bis ein klebriger, mittelfester Teig entsteht (Teigtemperatur ca. 30–32 °C).
 3. Da jedes Mehl unterschiedlich viel Wasser bindet, unbedingt erst einmal 10–30 g weniger Wasser verwenden und ggf. bis zur beschriebenen Konsistenz nachschütten.
 4. Den Teig vor dem Antrocknen geschützt zugedeckt 30 Minuten bei Raumtemperatur (ca. 20 °C) ruhen lassen.

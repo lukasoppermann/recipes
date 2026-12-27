@@ -1,4 +1,5 @@
 ---
+import type { Lang } from '../lib/i18n';
 import type { Ingredient } from '../lib/scale';
 import { formatAmount } from '../lib/scale';
 
@@ -6,9 +7,10 @@ interface Props {
   groups: { title: string | null; items: Ingredient[] }[];
   scaleGroup: 'main' | 'crust';
   heading?: string;
+  lang: Lang;
 }
 
-const { groups, scaleGroup, heading } = Astro.props;
+const { groups, scaleGroup, heading, lang } = Astro.props;
 ---
 
 <div class="ingredient-block">
@@ -27,7 +29,7 @@ const { groups, scaleGroup, heading } = Astro.props;
                     <>
                       <span class="qty">
                         <span data-amount={item.amount} data-group={scaleGroup}>
-                          {formatAmount(item.amount)}
+                          {formatAmount(item.amount, lang)}
                         </span>
                         {item.unit && ` ${item.unit}`}
                       </span>{' '}

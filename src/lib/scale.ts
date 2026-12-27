@@ -72,13 +72,14 @@ export function crustFactor(target: CrustPan, base: CrustPan): number {
 }
 
 /** Readable rounding that never forces small amounts to whole numbers. */
-export function formatAmount(value: number): string {
+/** Rounds for display. German uses a decimal comma. */
+export function formatAmount(value: number, lang: 'en' | 'de' = 'en'): string {
   if (!Number.isFinite(value)) return '–';
   let rounded: number;
   if (value >= 10) rounded = Math.round(value);
   else if (value >= 1) rounded = Math.round(value * 10) / 10;
   else rounded = Number(value.toPrecision(2));
-  return String(rounded);
+  return lang === 'de' ? String(rounded).replace('.', ',') : String(rounded);
 }
 
 export function isPositiveNumber(value: number): boolean {

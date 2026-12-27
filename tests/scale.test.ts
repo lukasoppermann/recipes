@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { findLinkErrors, type LinkableRecipe } from '../src/lib/links.ts';
+import { findLinkErrors, findTranslationErrors, type LinkableRecipe, type TranslatableRecipe } from '../src/lib/links.ts';
 import { rehypeChecklist } from '../src/lib/rehype-checklist.ts';
 import { crustFactor, formatAmount, panFactor, parseIngredient, ratioFactor } from '../src/lib/scale.ts';
 
@@ -47,6 +47,7 @@ test('rounding keeps small amounts fractional', () => {
   assert.equal(formatAmount(12.6), '13');
   assert.equal(formatAmount(1.25), '1.3');
   assert.equal(formatAmount(0.375), '0.38');
+  assert.equal(formatAmount(1.25, 'de'), '1,3');
 });
 
 const recipe = (id: string, data: LinkableRecipe['data']): LinkableRecipe => ({ id, data });
@@ -76,6 +77,38 @@ test('rejects broken crust links', () => {
   assert.match(errors.join('\n'), /not-crust\.md.*isn't a crust/);
   assert.match(errors.join('\n'), /servings\.md.*scale\.by: pan/);
   assert.match(errors.join('\n'), /nested\.md.*can't link/);
+});
+
+test('crust links resolve within the same language folder', () => {
+  const tart = (id: string) => ({ id, data: { scale: { by: 'pan' as const, diameter: 26, count: 1 }, crust: 'crust' } });
+  const errors = findLinkErrors([{ ...crust, id: 'de/crust' }, tart('de/tart'), tart('en/tart')]);
+  assert.deepEqual(errors, [`recipes/en/tart.md: crust "crust" doesn't exist. Use the file name without ".md".`]);
+});
+
+test('translations must exist and keep every amount and unit', () => {
+  const bread = (id: string, items: string[][]): TranslatableRecipe => ({
+    id,
+    data: {
+      scale: { by: 'grams', base: 500 },
+      ingredients: [{ title: null, items: items.map(([line]) => parseIngredient(line)) }],
+    },
+  });
+  const ok = [bread('de/brot', [['500 g | Mehl'], ['1 TL | Salz']]), bread('en/brot', [['500 g | flour'], ['1 tsp | salt']])];
+  assert.deepEqual(findTranslationErrors(ok, ['en', 'de']), []);
+
+  const errors = findTranslationErrors(
+    [
+      bread('de/brot', [['500 g | Mehl'], ['1 TL | Salz']]),
+      bread('en/brot', [['500 kg | flour'], ['salt to taste']]),
+      bread('de/only-german', [['1 g | x']]),
+      bread('loose', [['1 g | x']]),
+    ],
+    ['en', 'de'],
+  ).join('\n');
+  assert.match(errors, /line 1: "500 kg" ≠ "500 g"/);
+  assert.match(errors, /line 2: one has an amount/);
+  assert.match(errors, /missing translation recipes\/en\/only-german\.md/);
+  assert.match(errors, /loose\.md: put recipes in/);
 });
 
 test('turns only lists under a Steps heading into checklists', () => {

@@ -1,13 +1,13 @@
 # Recipe format
 
-Each recipe is one Markdown file in `recipes/`. The file name is the URL slug: `recipes/roggenbrot.md` → `/recipes/roggenbrot/`. Use lowercase words joined by hyphens.
+Each recipe is two Markdown files with the same name, one per language: `recipes/en/roggenbrot.md` → `/en/recipes/roggenbrot/` and `recipes/de/roggenbrot.md` → `/de/recipes/roggenbrot/`. The file name is the URL slug, shared by both languages: use lowercase words joined by hyphens, in the recipe's original language. Write the second language by following [translation.md](translation.md).
 
 A file has two parts:
 
 - **Front matter** (between `---` lines) holds the metadata, the scaling mode and every ingredient. The site renders ingredients as a scalable checklist.
 - **Body** (Markdown) holds the steps, notes, tables and photos.
 
-`src/content.config.ts` enforces the front matter. `npm run build` fails on any mistake and names the file.
+`src/content.config.ts` enforces the front matter. `npm run build` fails on any mistake and names the file. It also fails when a recipe is missing in one language, or when the two files differ in `scale`, `crust`, or any ingredient amount or unit.
 
 ## Template
 
@@ -46,10 +46,10 @@ ingredients:
 | --- | --- | --- |
 | `title` | yes | Shown as the page heading. |
 | `description` | no | One sentence under the title. |
-| `category` | yes | One value, e.g. `Brot`, `Kuchen`, `Pasta`. Becomes a filter chip, so reuse the exact spelling of existing categories. |
-| `tags` | no | Lowercase search words. |
+| `category` | yes | One value, e.g. `Brot`, `Kuchen`, `Pasta`. Becomes a filter chip, so reuse the exact spelling of existing categories in that language. |
+| `tags` | no | Lowercase search words, in the file's language. |
 | `scale` | yes | See [Scaling](#scaling). |
-| `crust` | no | Slug of a crust recipe. See [Embedded crusts](#embedded-crusts). |
+| `crust` | no | Slug of a crust recipe, the same in both languages. See [Embedded crusts](#embedded-crusts). |
 | `ingredients` | yes | A list, or groups of lists. See [Ingredients](#ingredients). |
 
 Unknown fields fail the build.
@@ -115,12 +115,12 @@ The build fails if the slug doesn't exist, points to a recipe that isn't a crust
 
 ## Photos and tables
 
-Put photos in `recipes/images/` and reference them relatively. Photos work anywhere in the body, including inside a step: indent the image under the step, with a blank line before it. An italic line right after the image becomes its caption.
+Put photos in `recipes/images/`, shared by both languages, and reference them relatively (`../images/…`). Photos work anywhere in the body, including inside a step: indent the image under the step, with a blank line before it. An italic line right after the image becomes its caption.
 
 ```markdown
 1. Rundwirken, bis eine glatte Kugel entsteht.
 
-   ![Rundgewirkter Teigling](./images/teigling.jpg)
+   ![Rundgewirkter Teigling](../images/teigling.jpg)
    *Glatte Oberfläche vor der Gare*
 ```
 
@@ -134,5 +134,6 @@ Standard Markdown tables work and scroll sideways on phones.
 2. Move every quantity into the ingredient list. Keep the source wording, language and units; fix only obvious typos.
 3. Turn alternative amounts such as "255 g (315 g ohne Kochstück)" into the main amount plus a `>` variant note under that stage, labelled "für die Grundmenge".
 4. Calculate the `grams` base from the final dough as described in [Scaling](#scaling).
-5. Run `npm test` and `npm run build`. The conversion is done when both pass.
-6. List any contradictions in the source for the author, e.g. an amount in a step that doesn't match the ingredient list, or a stage that is never added to the final dough. Leave them as written.
+5. Save it in the source's language folder, then write the other language per [translation.md](translation.md).
+6. Run `npm test` and `npm run build`. The conversion is done when both pass.
+7. List any contradictions in the source for the author, e.g. an amount in a step that doesn't match the ingredient list, or a stage that is never added to the final dough. Leave them as written.

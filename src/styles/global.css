@@ -84,8 +84,8 @@ input {
 .site-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
   max-width: 72rem;
   margin: 0 auto;
   padding: 1.25rem 1.25rem 0.5rem;
@@ -97,6 +97,7 @@ input {
   align-items: center;
   gap: 0.6rem;
   color: var(--ink);
+  margin-right: auto;
   font: 600 1.4rem/1 var(--font-display);
   text-decoration: none;
 }
@@ -114,6 +115,25 @@ input {
 
 .site-header nav a:hover {
   color: var(--ink);
+}
+
+.site-header .langs {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.site-header .langs a {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.site-header .langs a[aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 main {

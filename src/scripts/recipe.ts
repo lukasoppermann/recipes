@@ -15,6 +15,8 @@ interface RecipeData {
   pan: Pan | null;
   ownBorder: boolean | null;
   crust: CrustPan | null;
+  lang: 'en' | 'de';
+  errors: { number: string; whole: string };
 }
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -25,10 +27,10 @@ function setError(input: HTMLInputElement, message: string) {
   if (error) error.textContent = message;
 }
 
-function readNumber(input: HTMLInputElement, integer: boolean): number | null {
+function readNumber(input: HTMLInputElement, integer: boolean, errors: RecipeData['errors']): number | null {
   const value = Number(input.value.replace(',', '.'));
   const ok = integer ? isPositiveInteger(value) : isPositiveNumber(value);
-  setError(input, ok ? '' : integer ? 'Enter a whole number above 0.' : 'Enter a number above 0.');
+  setError(input, ok ? '' : integer ? errors.whole : errors.number);
   return ok ? value : null;
 }
 
@@ -44,11 +46,11 @@ export function initRecipe() {
   // Returns null while any input is invalid, so the last valid amounts stay visible.
   function factors(): { main: number; crust: number } | null {
     if (data.by !== 'pan') {
-      const value = readNumber(amount!, false);
+      const value = readNumber(amount!, false, data.errors);
       return value === null ? null : { main: ratioFactor(value, data.base!), crust: 1 };
     }
-    const d = readNumber(diameter!, false);
-    const n = readNumber(count!, true);
+    const d = readNumber(diameter!, false, data.errors);
+    const n = readNumber(count!, true, data.errors);
     if (d === null || n === null) return null;
     const withBorder = border?.checked ?? false;
     const main =
@@ -64,7 +66,7 @@ export function initRecipe() {
     if (!f) return;
     for (const el of amounts) {
       const factor = el.dataset.group === 'crust' ? f.crust : f.main;
-      el.textContent = formatAmount(Number(el.dataset.amount) * factor);
+      el.textContent = formatAmount(Number(el.dataset.amount) * factor, data.lang);
     }
   }
 

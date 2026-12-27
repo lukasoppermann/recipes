@@ -15,10 +15,10 @@ Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`
 
 ## Writing a recipe
 
-Add one Markdown file per recipe to `recipes/`. The format (ingredients, steps, scaling, photos, embedded crusts) is documented in [`docs/recipe-format.md`](docs/recipe-format.md).
+Add each recipe twice, in `recipes/en/` and `recipes/de/`, with the same file name. The site is served at `/en/` (default; `/` redirects there) and `/de/`, with a language switch in the header. Translation rules and a glossary are in [`docs/translation.md`](docs/translation.md). The format (ingredients, steps, scaling, photos, embedded crusts) is documented in [`docs/recipe-format.md`](docs/recipe-format.md).
 
 ## Browsing
 
 - Search matches the title, category and tags.
-- Category chips filter the list. Links like `/?category=Brot` work too.
-- Tap the heart to favorite a recipe. Favorites are saved in this browser only, with no sync between devices. See them all at `/?show=favorites`.
+- Category chips filter the list. Links like `/de/?category=Brot` work too.
+- Tap the heart to favorite a recipe. Favorites are saved in this browser only, with no sync between devices. They are shared across languages. See them all at `/en/?show=favorites`.

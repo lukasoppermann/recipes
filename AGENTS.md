@@ -3,5 +3,6 @@
 Static Astro site that renders the Markdown recipes in `recipes/` to https://recipes.lukasoppermann.com. Pushing to `main` deploys through GitHub Pages.
 
 - **Recipe format**: read [`docs/recipe-format.md`](docs/recipe-format.md) before adding, converting or editing anything in `recipes/`.
+- **Translation**: read [`docs/translation.md`](docs/translation.md) (rules and baking glossary) when writing or updating the English or German version of a recipe.
 - **Checks**: a change is done when `npm test` and `npm run build` both pass. The build also validates every recipe.
 - **Scaling math** lives in `src/lib/scale.ts` and runs both at build time and in the browser. Change it together with `tests/scale.test.ts`.

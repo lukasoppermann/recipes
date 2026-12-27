@@ -33,7 +33,7 @@ const scale = z.discriminatedUnion('by', [
 ]);
 
 const recipes = defineCollection({
-  loader: glob({ pattern: '*.md', base: './recipes' }),
+  loader: glob({ pattern: '{de,en}/*.md', base: './recipes' }),
   schema: z.strictObject({
     title: z.string().min(1),
     description: z.string().optional(),

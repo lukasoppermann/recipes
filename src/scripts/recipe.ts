@@ -22,15 +22,13 @@ interface RecipeData {
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
-type Field = HTMLInputElement | HTMLSelectElement;
-
-function setError(input: Field, message: string) {
+function setError(input: HTMLInputElement, message: string) {
   input.setAttribute('aria-invalid', String(Boolean(message)));
   const error = $(`${input.id}-error`);
   if (error) error.textContent = message;
 }
 
-function readNumber(input: Field, integer: boolean, errors: RecipeData['errors']): number | null {
+function readNumber(input: HTMLInputElement, integer: boolean, errors: RecipeData['errors']): number | null {
   const value = Number(input.value.replace(',', '.'));
   const ok = integer ? isPositiveInteger(value) : isPositiveNumber(value);
   setError(input, ok ? '' : integer ? errors.whole : errors.number);
@@ -68,7 +66,8 @@ export function initRecipe() {
   const data = JSON.parse($('recipe-data')!.textContent!) as RecipeData;
   const form = $<HTMLFormElement>('scaler')!;
   const amount = $<HTMLInputElement>('amount');
-  const diameter = $<HTMLSelectElement>('diameter');
+  const diameter = $<HTMLInputElement>('diameter');
+  const presets = $<HTMLSelectElement>('diameter-presets');
   const count = $<HTMLInputElement>('count');
   const border = $<HTMLInputElement>('border');
   const amounts = [...document.querySelectorAll<HTMLElement>('[data-amount]')];
@@ -100,7 +99,7 @@ export function initRecipe() {
     }
   }
 
-  const fields = [amount, diameter, count].filter((f): f is Field => f !== null);
+  const fields = [amount, diameter, count].filter((f): f is HTMLInputElement => f !== null);
   const checkboxes = () => [...document.querySelectorAll<HTMLInputElement>('.ingredients input, .checklist input')];
 
   function save() {
@@ -115,10 +114,7 @@ export function initRecipe() {
     if (!saved) return;
     for (const field of fields) {
       const value = saved.inputs?.[field.id];
-      if (typeof value !== 'string' || !value) continue;
-      // A saved pan size must still be one of the dropdown options.
-      if (field instanceof HTMLSelectElement && ![...field.options].some((o) => o.value === value)) continue;
-      field.value = value;
+      if (typeof value === 'string' && value) field.value = value;
     }
     if (border && typeof saved.inputs?.border === 'boolean') border.checked = saved.inputs.border;
     const boxes = checkboxes();
@@ -131,6 +127,15 @@ export function initRecipe() {
     save();
   });
   form.addEventListener('submit', (e) => e.preventDefault());
+
+  // Picking a common size fills the diameter field, which stays editable.
+  presets?.addEventListener('change', () => {
+    if (!presets.value || !diameter) return;
+    diameter.value = presets.value;
+    presets.value = '';
+    update();
+    save();
+  });
   document.addEventListener('change', (event) => {
     if ((event.target as HTMLElement).closest('.ingredients, .checklist')) save();
   });
@@ -150,10 +155,7 @@ export function initRecipe() {
   // Back to the amounts the recipe is written for, with no checkmarks.
   $('reset-recipe')?.addEventListener('click', () => {
     for (const field of fields) {
-      field.value =
-        field instanceof HTMLSelectElement
-          ? ([...field.options].find((o) => o.defaultSelected)?.value ?? field.value)
-          : field.defaultValue;
+      field.value = field.defaultValue;
       setError(field, '');
     }
     if (border) border.checked = border.defaultChecked;

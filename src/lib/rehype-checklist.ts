@@ -9,7 +9,7 @@ interface Node {
   children?: Node[];
 }
 
-const STEP_HEADING = /^(steps|method|instructions)$/i;
+const STEP_HEADING = /^(steps|method|instructions|zubereitung|anleitung)$/i;
 
 function textOf(node: Node): string {
   if (node.type === 'text') return node.value ?? '';

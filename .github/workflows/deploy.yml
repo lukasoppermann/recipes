@@ -28,9 +28,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Project sites live under /<repo-name>/. Remove BASE_PATH for a custom domain.
-          SITE_URL: https://${{ github.repository_owner }}.github.io
-          BASE_PATH: /${{ github.event.repository.name }}
+          SITE_URL: https://recipes.lukasoppermann.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

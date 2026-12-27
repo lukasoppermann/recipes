@@ -11,7 +11,7 @@ npm test        # scaling and validation tests
 npm run build   # static site in dist/
 ```
 
-Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. In the repo settings, set **Pages → Source** to **GitHub Actions**.
+Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`, served at https://recipes.lukasoppermann.com. The custom domain is set in the repo's Pages settings, and DNS has a `CNAME` record from `recipes` to `lukasoppermann.github.io`.
 
 ## Writing a recipe
 

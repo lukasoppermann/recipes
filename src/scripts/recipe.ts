@@ -142,9 +142,20 @@ export function initRecipe() {
     });
   });
 
-  $('clear-checks')?.addEventListener('click', () => {
+  // Back to the amounts the recipe is written for, with no checkmarks.
+  $('reset-recipe')?.addEventListener('click', () => {
+    for (const field of fields) {
+      field.value = field.defaultValue;
+      setError(field, '');
+    }
+    if (border) border.checked = border.defaultChecked;
     for (const box of checkboxes()) box.checked = false;
-    save();
+    update();
+    try {
+      localStorage.removeItem(stateKey(data.slug));
+    } catch {
+      // Storage blocked; nothing was saved.
+    }
   });
 
   // Tapping a step's text toggles it, except on links.

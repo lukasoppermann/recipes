@@ -78,6 +78,7 @@ const clientData = {
     </header>
 
     <div class="layout">
+      <div class="panel-column">
       <aside class="panel" aria-labelledby="ingredients-heading">
         <form class="scaler" id="scaler" novalidate autocomplete="off">
           <h2 id="ingredients-heading">{t.ingredients}</h2>
@@ -161,8 +162,9 @@ const clientData = {
           )
         }
         <IngredientList groups={data.ingredients} scaleGroup="main" heading={crust ? t.filling : undefined} lang={lang} />
-        <button type="button" class="link-button clear-checks" id="clear-checks">{t.clearChecks}</button>
       </aside>
+        <button type="button" class="reset" id="reset-recipe">{t.resetRecipe}</button>
+      </div>
 
       <div class="method">
         {
@@ -373,18 +375,21 @@ const clientData = {
   }
 
 
-  .clear-checks {
-    margin-top: 1rem;
-    font-family: var(--font-ui);
+  .reset {
+    display: block;
+    margin: 0.9rem auto 0;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent);
+    font: 0.88rem var(--font-ui);
+    cursor: pointer;
+    transition: background 0.2s;
   }
 
-  .link-button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--accent);
-    font-size: 0.85rem;
-    cursor: pointer;
+  .reset:hover {
+    background: var(--accent-soft);
   }
 
   .method {

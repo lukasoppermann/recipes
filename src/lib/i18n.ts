@@ -34,7 +34,7 @@ const en = {
   crustBorder: 'cm crust border',
   crust: 'Crust',
   filling: 'Filling',
-  clearChecks: 'Clear checkmarks',
+  resetRecipe: 'Reset recipe',
   errorNumber: 'Enter a number above 0.',
   errorWhole: 'Enter a whole number above 0.',
 };
@@ -71,7 +71,7 @@ const de: Strings = {
   crustBorder: 'cm Rand',
   crust: 'Boden',
   filling: 'Füllung',
-  clearChecks: 'Häkchen entfernen',
+  resetRecipe: 'Rezept zurücksetzen',
   errorNumber: 'Gib eine Zahl größer 0 ein.',
   errorWhole: 'Gib eine ganze Zahl größer 0 ein.',
 };

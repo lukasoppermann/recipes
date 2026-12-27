@@ -67,7 +67,6 @@ export function initRecipe() {
   const form = $<HTMLFormElement>('scaler')!;
   const amount = $<HTMLInputElement>('amount');
   const diameter = $<HTMLInputElement>('diameter');
-  const presets = $<HTMLSelectElement>('diameter-presets');
   const count = $<HTMLInputElement>('count');
   const border = $<HTMLInputElement>('border');
   const amounts = [...document.querySelectorAll<HTMLElement>('[data-amount]')];
@@ -90,7 +89,28 @@ export function initRecipe() {
     return { main, crust };
   }
 
+  // Keeps each grey unit right behind its number.
+  const affixes = [...document.querySelectorAll<HTMLElement>('[data-affix]')].map((el) => ({
+    input: el.querySelector('input')!,
+    ghost: el.querySelector<HTMLElement>('.ghost')!,
+    suffix: el.querySelector<HTMLElement>('.suffix')!,
+  }));
+  function syncAffixes() {
+    for (const { input, ghost, suffix } of affixes) {
+      ghost.textContent = input.value;
+      // Centered fields reserve the unit's width on the right so number and unit center together.
+      if (suffix.parentElement!.classList.contains('centered')) {
+        const unit = suffix.lastChild as Text;
+        const range = document.createRange();
+        range.selectNode(unit);
+        input.style.paddingRight = `calc(0.6rem + ${range.getBoundingClientRect().width}px)`;
+        input.style.paddingLeft = '0.6rem';
+      }
+    }
+  }
+
   function update() {
+    syncAffixes();
     const f = factors();
     if (!f) return;
     for (const el of amounts) {
@@ -128,16 +148,9 @@ export function initRecipe() {
   });
   form.addEventListener('submit', (e) => e.preventDefault());
 
-  // Picking a common size fills the diameter field, which stays editable.
-  presets?.addEventListener('change', () => {
-    if (!presets.value || !diameter) return;
-    diameter.value = presets.value;
-    presets.value = '';
+  initPanMenu(() => {
     update();
     save();
-  });
-  document.addEventListener('change', (event) => {
-    if ((event.target as HTMLElement).closest('.ingredients, .checklist')) save();
   });
 
   form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
@@ -189,4 +202,64 @@ export function initRecipe() {
 
   restore();
   update();
+}
+
+// Dropdown of common pan sizes. Picking one fills the diameter field, which stays editable.
+function initPanMenu(onPick: () => void) {
+  const combo = $('diameter-combo');
+  if (!combo) return;
+  const input = combo.querySelector('input')!;
+  const toggle = combo.querySelector<HTMLButtonElement>('.combo-toggle')!;
+  const menu = combo.querySelector<HTMLElement>('.combo-menu')!;
+  const options = [...menu.querySelectorAll<HTMLElement>('[role="option"]')];
+
+  const isOpen = () => !menu.hidden;
+  function open() {
+    const current = Number(input.value.replace(',', '.'));
+    for (const o of options) o.setAttribute('aria-selected', String(Number(o.dataset.value) === current));
+    menu.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    (options.find((o) => o.getAttribute('aria-selected') === 'true') ?? options[0])?.focus();
+  }
+  function close(focusToggle = false) {
+    if (!isOpen()) return;
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    if (focusToggle) toggle.focus();
+  }
+  function pick(option: HTMLElement) {
+    input.value = option.dataset.value!;
+    close();
+    input.focus();
+    onPick();
+  }
+
+  toggle.addEventListener('click', () => (isOpen() ? close() : open()));
+  toggle.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      open();
+    }
+  });
+  menu.addEventListener('click', (e) => {
+    const option = (e.target as HTMLElement).closest<HTMLElement>('[role="option"]');
+    if (option) pick(option);
+  });
+  menu.addEventListener('keydown', (e) => {
+    const i = options.indexOf(document.activeElement as HTMLElement);
+    if (e.key === 'ArrowDown') options[Math.min(i + 1, options.length - 1)].focus();
+    else if (e.key === 'ArrowUp') options[Math.max(i - 1, 0)].focus();
+    else if (e.key === 'Home') options[0].focus();
+    else if (e.key === 'End') options[options.length - 1].focus();
+    else if ((e.key === 'Enter' || e.key === ' ') && i >= 0) pick(options[i]);
+    else if (e.key === 'Escape') close(true);
+    else {
+      if (e.key === 'Tab') close();
+      return;
+    }
+    e.preventDefault();
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!combo.contains(e.target as Node)) close();
+  });
 }

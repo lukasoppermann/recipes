@@ -24,9 +24,9 @@ ingredients:
 
 ### Teig
 
-1. **Butter und Zucker cremig rühren:** Weiche Butter und Zucker glatt rühren, dabei aber kaum Luft einschlagen.
+1. **Butter und Zucker cremig rühren:** Weiche Butter und feinen Zucker glatt rühren, dabei aber kaum Luft einschlagen.
 2. **Eigelb zugeben:** Eigelb, Zitronenabrieb und Vanille unterrühren.
-3. **Mehl einarbeiten:** Mehl, Mandeln und Salz zusammen sieben. Unter die Buttermischung heben, bis sich gerade ein Teig bildet. Nicht kneten.
+3. **Mehl einarbeiten:** Mehl, Mandeln, Backpulver und Salz zusammen sieben. Unter die Buttermischung heben, bis sich gerade ein Teig bildet. Nicht kneten.
 
 ### Ausrollen & Kühlen
 

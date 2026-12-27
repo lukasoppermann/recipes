@@ -56,8 +56,8 @@ export interface TranslatableRecipe {
   data: { scale: Scale; crust?: string; ingredients: { title: string | null; items: Ingredient[] }[] };
 }
 
-// Spoon units are the only units that change name between languages.
-const UNIT_ALIASES: Record<string, string> = { tl: 'tsp', el: 'tbsp' };
+// Spoon and pinch units are the only units that change name between languages.
+const UNIT_ALIASES: Record<string, string> = { tl: 'tsp', el: 'tbsp', 'msp.': 'pinch' };
 const sameUnit = (a: string, b: string) => {
   const norm = (u: string) => UNIT_ALIASES[u.toLowerCase()] ?? u.toLowerCase();
   return norm(a) === norm(b);

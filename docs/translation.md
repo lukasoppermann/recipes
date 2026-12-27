@@ -4,7 +4,7 @@ Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The fi
 
 ## Rules
 
-- **Numbers stay identical.** Amounts, units, temperatures, times and sizes are copied as written. Grams stay grams and °C stays °C in both languages. The only unit that changes is the spoon: `TL` ↔ `tsp`, `EL` ↔ `tbsp`. The build fails when ingredient amounts or units differ.
+- **Numbers stay identical.** Amounts, units, temperatures, times and sizes are copied as written. Grams stay grams and °C stays °C in both languages. The only units that change are spoons and pinches: `TL` ↔ `tsp`, `EL` ↔ `tbsp`, `Msp.` ↔ `pinch`. The build fails when ingredient amounts or units differ.
 - **Same structure.** Same ingredient groups in the same order, same number of lines, same steps, same `###` stages, notes and photos.
 - **Step heading:** `## Zubereitung` in German, `## Method` in English.
 - **Categories and tags:** reuse the existing spelling in that language (check the other files in the folder). Tags are lowercase.
@@ -47,3 +47,7 @@ Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The fi
 | Boden | crust | For cakes and tarts. Mürbeteig → shortcrust pastry. |
 | Füllung | filling | |
 | Std. / Min. | h / min | |
+| Msp. (Messerspitze) | pinch | Unit; the build treats them as equal. |
+| Tartring | tart ring | |
+| Ober-/Unterhitze | top and bottom heat | Umluft → fan oven. |
+| Sablé | sablé | French shortbread-style pastry. |

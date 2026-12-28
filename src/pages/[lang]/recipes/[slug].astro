@@ -292,13 +292,9 @@ const clientData = {
 
 
 
-  /* Ingredients, reset and method are joined cards: a 2px seam, with the
-     small corner cuts forming notches where they meet. The drop-shadow
-     follows the clipped outline of all of them. */
   .layout {
     display: grid;
-    gap: 2px;
-    filter: drop-shadow(0 8px 20px rgb(22 21 20 / 0.12)) drop-shadow(0 1px 2px rgb(22 21 20 / 0.08));
+    gap: 2rem;
     animation: rise 0.5s var(--ease) both;
   }
 
@@ -306,7 +302,13 @@ const clientData = {
     .layout {
       grid-template-columns: 22rem 1fr;
       align-items: start;
+      gap: 3rem;
     }
+  }
+
+  /* Card and reset tab are clipped shapes; drop-shadow follows the clipped outline of both. */
+  .panel-column {
+    filter: drop-shadow(0 8px 20px rgb(22 21 20 / 0.12)) drop-shadow(0 1px 2px rgb(22 21 20 / 0.08));
   }
 
   /* Large cut top-right, small cuts on the other corners. */
@@ -594,26 +596,7 @@ const clientData = {
   }
 
   .method {
-    --s: 7px;
-    min-width: 0;
-    padding: 1.5rem 1.25rem 2rem;
-    background: var(--surface);
-    clip-path: polygon(
-      var(--s) 0,
-      calc(100% - var(--s)) 0,
-      100% var(--s),
-      100% calc(100% - var(--s)),
-      calc(100% - var(--s)) 100%,
-      var(--s) 100%,
-      0 calc(100% - var(--s)),
-      0 var(--s)
-    );
-  }
-
-  @media (min-width: 40rem) {
-    .method {
-      padding: 2rem 2.5rem 2.5rem;
-    }
+    max-width: 42rem;
   }
 
   .method > :first-child > :global(h2:first-child) {

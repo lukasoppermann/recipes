@@ -38,7 +38,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--ink);
   color: var(--ink);
   font: 1.0625rem/1.6 var(--font-text);
   font-feature-settings: 'ss01', 'tnum' 0;
@@ -161,18 +161,13 @@ select {
   max-width: 72rem;
   margin: 0 auto;
   position: relative;
-  padding: 1.1rem 1.25rem 0.9rem;
+  padding: 1.1rem 1.25rem;
+  color: var(--paper);
   font-family: var(--font-mono);
 }
 
-.site-header::after {
-  content: '';
-  position: absolute;
-  right: 1.25rem;
-  bottom: 0;
-  left: 1.25rem;
-  height: 1px;
-  background: var(--ink);
+.site-header :focus-visible {
+  outline-color: var(--paper);
 }
 
 .brand {
@@ -180,7 +175,7 @@ select {
   align-items: center;
   gap: 0.6rem;
   margin-right: auto;
-  color: var(--ink);
+  color: var(--paper);
   font: 400 1.55rem/1 var(--font-display);
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -195,7 +190,7 @@ select {
 }
 
 .site-header nav a {
-  color: var(--ink);
+  color: var(--paper);
   text-decoration: none;
 }
 
@@ -207,7 +202,7 @@ select {
 
 .site-header .langs {
   gap: 0;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--paper);
 }
 
 .site-header .langs a {
@@ -217,18 +212,37 @@ select {
 
 .site-header .langs a:hover {
   text-decoration: none;
-  background: var(--accent-soft);
+  background: rgb(255 255 255 / 14%);
 }
 
 .site-header .langs a[aria-current='page'] {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
 }
 
+/* The page content sits on one sand "slide" on the black background. */
 main {
+  --s: 7px;
   max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1.25rem 4rem;
+  margin: 0 0.75rem 0.75rem;
+  padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
+  background: var(--paper);
+  clip-path: polygon(
+    var(--s) 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% calc(100% - var(--s)),
+    calc(100% - var(--s)) 100%,
+    var(--s) 100%,
+    0 calc(100% - var(--s)),
+    0 var(--s)
+  );
+}
+
+@media (min-width: 74rem) {
+  main {
+    margin-inline: auto;
+  }
 }
 
 /* Photos get a slightly flatter, cooler print look. */

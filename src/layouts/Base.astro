@@ -26,7 +26,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? t.siteDescription} />
-    <meta name="theme-color" content="#efe5d3" />
+    <meta name="theme-color" content="#161514" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     {LANGS.filter((l) => l !== lang).map((l) => <link rel="alternate" hreflang={l} href={href(l, path)} />)}
     <title>{pageTitle}</title>

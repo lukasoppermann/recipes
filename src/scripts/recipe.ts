@@ -137,7 +137,7 @@ export function initRecipe() {
     if (border && typeof saved.inputs?.border === 'boolean') border.checked = saved.inputs.border;
     const boxes = checkboxes();
     for (const box of boxes) box.checked = false;
-    for (const i of saved.checks) if (boxes[i]) boxes[i].checked = true;
+    for (const i of saved.checks) if (boxes[i] && !boxes[i].disabled) boxes[i].checked = true;
   }
 
   form.addEventListener('input', () => {
@@ -185,7 +185,7 @@ export function initRecipe() {
     const body = target.closest('.check-body');
     if (!body || target.closest('a')) return;
     const box = body.previousElementSibling as HTMLInputElement | null;
-    if (box?.type === 'checkbox') {
+    if (box?.type === 'checkbox' && !box.disabled) {
       box.checked = !box.checked;
       save();
     }

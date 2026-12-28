@@ -113,6 +113,27 @@ Another pan recipe can embed it with `crust: <slug>`. The crust's ingredients an
 
 The build fails if the slug doesn't exist, points to a recipe that isn't a crust, or the crust embeds another crust.
 
+## Experiments
+
+To try a change while keeping the original visible, strike the old line through with `~~…~~` and put the new line directly below it. The struck line stays on the page, crossed out, with a disabled checkbox.
+
+```yaml
+Hauptteig:
+  - ~~255 g | Roggenmehl 1150~~
+  - 280 g | Roggenmehl 1150
+```
+
+```markdown
+9. ~~Bei 220 °C ca. 60 Minuten backen.~~
+10. Bei 230 °C ca. 55 Minuten backen.
+```
+
+- Strike the **whole** ingredient line or the whole step text. Striking only part of a step (`~~176 g~~ 130 g`) is just styled text; the step stays active.
+- Struck amounts still scale, so they show what the old amount would be at the chosen size.
+- A `grams` base counts only the lines that aren't struck through. Update `base` when an experiment changes the dough weight.
+- To go back to the original, delete the new line and remove the `~~`.
+- Strike the same lines in both languages; the build fails otherwise.
+
 ## Photos and tables
 
 Put photos in `recipes/images/`, shared by both languages, and reference them relatively (`../images/…`). Photos work anywhere in the body, including inside a step: indent the image under the step, with a blank line before it. An italic line right after the image becomes its caption.

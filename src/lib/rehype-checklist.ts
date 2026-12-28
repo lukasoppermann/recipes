@@ -22,6 +22,17 @@ function prefixFor(file: { path?: string; history?: string[] } | undefined, fall
   return (name ?? `doc${fallback}`).replace(/[^a-z0-9-]/gi, '-').toLowerCase();
 }
 
+const isBlank = (node: Node) => node.type === 'text' && !node.value?.trim();
+
+/** A step whose whole text is ~~struck through~~ (nested detail lists may follow). */
+function isStruck(item: Node): boolean {
+  const children = (item.children ?? []).filter((c) => !isBlank(c));
+  const first = children[0];
+  if (!first) return false;
+  const inline = first.tagName === 'p' ? (first.children ?? []).filter((c) => !isBlank(c)) : children.filter((c) => c.tagName !== 'ul' && c.tagName !== 'ol');
+  return inline.length > 0 && inline.every((c) => c.tagName === 'del');
+}
+
 let documents = 0;
 
 export function rehypeChecklist() {
@@ -42,13 +53,15 @@ export function rehypeChecklist() {
       node.children = (node.children ?? []).map((item) => {
         if (item.type !== 'element' || item.tagName !== 'li') return item;
         const id = `step-${prefix}-${++step}`;
+        const struck = isStruck(item);
         return {
           ...item,
+          properties: struck ? { ...item.properties, className: ['struck'] } : item.properties,
           children: [
             {
               type: 'element',
               tagName: 'input',
-              properties: { type: 'checkbox', id, ariaLabelledBy: `${id}-text`, autoComplete: 'off' },
+              properties: { type: 'checkbox', id, ariaLabelledBy: `${id}-text`, autoComplete: 'off', disabled: struck },
               children: [],
             },
             {

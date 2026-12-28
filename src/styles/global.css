@@ -312,6 +312,32 @@ main {
   text-decoration-color: color-mix(in srgb, var(--done) 60%, transparent);
 }
 
+/* Struck-through lines: replaced while experimenting, kept for reference. */
+
+.ingredients li.struck span,
+.checklist > li.struck > .check-body {
+  color: var(--done);
+  cursor: default;
+}
+
+.ingredients li.struck label {
+  cursor: default;
+}
+
+.ingredients li.struck > label > span,
+.checklist > li.struck del {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--done) 70%, transparent);
+}
+
+.checklist input:disabled,
+.ingredients input:disabled {
+  border-style: dashed;
+  border-color: var(--line);
+  background: transparent;
+  cursor: default;
+}
+
 /* Recipe body Markdown */
 
 .prose h2 {

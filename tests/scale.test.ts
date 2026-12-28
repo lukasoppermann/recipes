@@ -12,6 +12,8 @@ test('parses scalable and fixed ingredient lines', () => {
   assert.equal((parseIngredient('1 1/2 tsp | salt') as { amount: number }).amount, 1.5);
   assert.equal((parseIngredient('0,5 l | milk') as { amount: number }).amount, 0.5);
   assert.deepEqual(parseIngredient('salt to taste'), { kind: 'text', text: 'salt to taste' });
+  assert.deepEqual(parseIngredient('~~255 g | Roggenmehl~~'), { kind: 'amount', amount: 255, unit: 'g', name: 'Roggenmehl', struck: true });
+  assert.deepEqual(parseIngredient('~~Salz nach Geschmack~~'), { kind: 'text', text: 'Salz nach Geschmack', struck: true });
   assert.throws(() => parseIngredient('some | flour'));
   assert.throws(() => parseIngredient('0 g | flour'));
 });
@@ -109,6 +111,12 @@ test('translations must exist and keep every amount and unit', () => {
   assert.match(errors, /line 2: one has an amount/);
   assert.match(errors, /missing translation recipes\/en\/only-german\.md/);
   assert.match(errors, /loose\.md: put recipes in/);
+
+  const struck = findTranslationErrors(
+    [bread('de/zopf', [['~~500 g | Mehl~~'], ['520 g | Mehl']]), bread('en/zopf', [['500 g | flour'], ['520 g | flour']])],
+    ['en', 'de'],
+  ).join('\n');
+  assert.match(struck, /line 1: struck through in only one language/);
 });
 
 test('turns only lists under a Steps heading into checklists', () => {
@@ -132,4 +140,24 @@ test('turns only lists under a Steps heading into checklists', () => {
   assert.deepEqual(steps.properties.className, ['checklist']);
   assert.equal(steps.children[0].children[0].tagName, 'input');
   assert.equal(steps.children[1].children[0].properties.id, 'step-bread-2');
+});
+
+test('a fully struck-through step gets a disabled checkbox; partly struck stays active', () => {
+  const el = (tagName: string, children: object[] = []) => ({ type: 'element', tagName, properties: {}, children });
+  const text = (value: string) => ({ type: 'text', value });
+  const tree = {
+    type: 'root',
+    children: [
+      el('h2', [text('Steps')]),
+      el('ol', [
+        el('li', [el('del', [text('Bake 50 min')])]),
+        el('li', [text('Bake 60 min')]),
+        el('li', [text('Use '), el('del', [text('176 g')]), text(' 130 g water')]),
+      ]),
+    ],
+  };
+  rehypeChecklist()(tree as never, { path: '/x/bread.md' });
+  const items = (tree.children[1] as { children: { properties: { className?: string[] }; children: { properties: { disabled?: boolean } }[] }[] }).children;
+  assert.deepEqual(items.map((li) => li.children[0].properties.disabled), [true, false, false]);
+  assert.deepEqual(items[0].properties.className, ['struck']);
 });

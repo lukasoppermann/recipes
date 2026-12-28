@@ -6,6 +6,7 @@ Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The fi
 
 - **Numbers stay identical.** Amounts, units, temperatures, times and sizes are copied as written. Grams stay grams and °C stays °C in both languages. The only units that change are spoons and pinches: `TL` ↔ `tsp`, `EL` ↔ `tbsp`, `Msp.` ↔ `pinch`. The build fails when ingredient amounts or units differ.
 - **Same structure.** Same ingredient groups in the same order, same number of lines, same steps, same `###` stages, notes and photos.
+- **Struck-through lines** (`~~…~~`, see [Experiments](recipe-format.md#experiments)) are struck in both files.
 - **Step heading:** `## Zubereitung` in German, `## Method` in English.
 - **Categories and tags:** reuse the existing spelling in that language (check the other files in the folder). Tags are lowercase.
 - **Contradictions** in the source (e.g. a step amount that doesn't match the ingredient list) are translated as written and reported to the author, never silently fixed.

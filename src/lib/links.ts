@@ -48,7 +48,7 @@ export function findLinkErrors(recipes: LinkableRecipe[]): string[] {
   return errors;
 }
 
-type Ingredient = { kind: 'amount'; amount: number; unit: string; name: string } | { kind: 'text'; text: string };
+type Ingredient = ({ kind: 'amount'; amount: number; unit: string; name: string } | { kind: 'text'; text: string }) & { struck?: true };
 
 export interface TranslatableRecipe {
   /** "<lang>/<slug>", as the collection loader builds it from the file path. */
@@ -104,7 +104,8 @@ export function findTranslationErrors(recipes: TranslatableRecipe[], langs: read
         group.items.forEach((x, i) => {
           const y = otherItems[i];
           const line = `${where}: ingredient group ${g + 1}, line ${i + 1}`;
-          if (x.kind !== y.kind) errors.push(`${line}: one has an amount, the other doesn't.`);
+          if (Boolean(x.struck) !== Boolean(y.struck)) errors.push(`${line}: struck through in only one language.`);
+          else if (x.kind !== y.kind) errors.push(`${line}: one has an amount, the other doesn't.`);
           else if (x.kind === 'amount' && y.kind === 'amount' && (x.amount !== y.amount || !sameUnit(x.unit, y.unit)))
             errors.push(`${line}: "${x.amount} ${x.unit}" ≠ "${y.amount} ${y.unit}".`);
         });

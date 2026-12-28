@@ -311,11 +311,21 @@ const clientData = {
     filter: drop-shadow(0 8px 20px rgb(22 21 20 / 0.12)) drop-shadow(0 1px 2px rgb(22 21 20 / 0.08));
   }
 
-  /* Only the top-right corner is cut. */
+  /* Large cut top-right, small cuts on the other corners. */
   .panel {
+    --s: 7px;
     padding: 0 1.25rem 1.25rem;
     background: var(--surface);
-    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
+    clip-path: polygon(
+      var(--s) 0,
+      calc(100% - var(--chamfer)) 0,
+      100% var(--chamfer),
+      100% calc(100% - var(--s)),
+      calc(100% - var(--s)) 100%,
+      var(--s) 100%,
+      0 calc(100% - var(--s)),
+      0 var(--s)
+    );
   }
 
   /* Orange control block at the top of the ingredient sheet. */
@@ -545,12 +555,15 @@ const clientData = {
   }
 
 
-  /* Tab hanging off the card, slanted on the right like the spec-sheet tabs. */
+  /* Second block under the card; the small corner cuts of both form a notch at the seam. */
   .reset {
+    --s: 7px;
     display: block;
-    min-height: 2.75rem;
-    margin: -1px 0 0;
-    padding: 0.65rem 2.75rem 0.75rem 1.25rem;
+    width: 100%;
+    min-height: 3rem;
+    margin: 2px 0 0;
+    padding: 0.75rem 1.25rem;
+    text-align: left;
     border: 0;
     background: var(--surface);
     color: var(--ink);
@@ -558,7 +571,16 @@ const clientData = {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     cursor: pointer;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
+    clip-path: polygon(
+      var(--s) 0,
+      calc(100% - var(--s)) 0,
+      100% var(--s),
+      100% calc(100% - var(--s)),
+      calc(100% - var(--s)) 100%,
+      var(--s) 100%,
+      0 calc(100% - var(--s)),
+      0 var(--s)
+    );
     transition: background 0.2s;
   }
 

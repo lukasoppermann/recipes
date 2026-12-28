@@ -581,11 +581,14 @@ const clientData = {
       0 calc(100% - var(--s)),
       0 var(--s)
     );
-    transition: background 0.2s;
+    transition:
+      background 0.2s,
+      color 0.2s;
   }
 
   .reset:hover {
-    background: var(--accent-soft);
+    background: var(--accent);
+    color: #fff;
   }
 
   .reset:focus-visible {

@@ -306,11 +306,16 @@ const clientData = {
     }
   }
 
-  /* Only the top-left corner is cut. */
+  /* Card and reset tab are clipped shapes; drop-shadow follows the clipped outline of both. */
+  .panel-column {
+    filter: drop-shadow(0 8px 20px rgb(22 21 20 / 0.12)) drop-shadow(0 1px 2px rgb(22 21 20 / 0.08));
+  }
+
+  /* Only the top-right corner is cut. */
   .panel {
     padding: 0 1.25rem 1.25rem;
     background: var(--surface);
-    clip-path: polygon(var(--chamfer) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer));
+    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
   }
 
   /* Orange control block at the top of the ingredient sheet. */
@@ -540,25 +545,29 @@ const clientData = {
   }
 
 
+  /* Tab hanging off the card, slanted on the right like the spec-sheet tabs. */
   .reset {
     display: block;
-    width: 100%;
     min-height: 2.75rem;
-    margin: 0.75rem 0 0;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    background: transparent;
+    margin: -1px 0 0;
+    padding: 0.65rem 2.75rem 0.75rem 1.25rem;
+    border: 0;
+    background: var(--surface);
     color: var(--ink);
     font: 500 0.74rem var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     cursor: pointer;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
     transition: background 0.2s;
   }
 
   .reset:hover {
     background: var(--accent-soft);
+  }
+
+  .reset:focus-visible {
+    outline-offset: -4px;
   }
 
   .method {

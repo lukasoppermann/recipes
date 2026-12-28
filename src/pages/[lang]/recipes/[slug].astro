@@ -70,7 +70,7 @@ const clientData = {
           {data.tags.map((tag) => (
             <li>
               <a class="chip" href={`${href(lang)}?q=${encodeURIComponent(tag)}`}>
-                #{tag}
+                <span class="hash" aria-hidden="true">#</span>{tag}
               </a>
             </li>
           ))}
@@ -258,6 +258,10 @@ const clientData = {
   .tags .chip {
     text-decoration: none;
     font-size: 0.82rem;
+  }
+
+  .tags .hash {
+    color: var(--muted);
   }
 
   .tags .category {

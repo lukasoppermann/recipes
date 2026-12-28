@@ -88,7 +88,7 @@ export function initRecipe() {
   }
 
   // Keeps each grey unit right behind its number.
-  const affixes = [...document.querySelectorAll<HTMLElement>('[data-affix]')].map((el) => ({
+  const affixes = [...document.querySelectorAll<HTMLElement>('[data-affix]:has(.suffix)')].map((el) => ({
     input: el.querySelector('input')!,
     ghost: el.querySelector<HTMLElement>('.ghost')!,
     suffix: el.querySelector<HTMLElement>('.suffix')!,

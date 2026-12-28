@@ -28,7 +28,7 @@ Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The fi
 | einstufig / mehrstufig | single-stage / multi-stage | |
 | Gare | proof | Stückgare = final proof; Stockgare = bulk fermentation. |
 | Teigling | loaf | The shaped, unbaked dough. Use "dough" before shaping. |
-| rundwirken | shape into a round | Keep "(rundwirken)" in brackets on first use. |
+| rundwirken | shape a boule | A round loaf. |
 | langwirken | shape into a batard | |
 | Schluss | seam | The closed underside after shaping. |
 | Gärkorb | proofing basket | |

@@ -1,18 +1,23 @@
 :root {
-  --paper: #f5eee2;
-  --surface: #fbf7f0;
-  --ink: #2f2620;
-  --muted: #76685a;
-  --line: #e2d6c3;
-  --accent: #8a4b26;
-  --accent-soft: #efe0cc;
-  --done: #8b8070;
-  --danger: #a33a22;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgb(74 52 30 / 6%), 0 8px 24px -12px rgb(74 52 30 / 18%);
+  --paper: #efe5d3;
+  --surface: #f8f2e6;
+  --ink: #161514;
+  --muted: #5d564d;
+  --line: #161514;
+  --rule-soft: rgb(22 21 20 / 28%);
+  --accent: #e8571e;
+  --accent-hover: #f06a33;
+  --accent-soft: #f5d6c2;
+  --done: #6b645a;
+  --danger: #b3261e;
+  --radius: 0;
+  --chamfer: 14px;
+  --shadow: none;
+  --dots: radial-gradient(circle, rgb(22 21 20 / 30%) 1px, transparent 1.4px) 0 0 / 9px 9px;
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
-  --font-text: Charter, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-text: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui: var(--font-text);
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
@@ -36,22 +41,88 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 1.0625rem/1.6 var(--font-text);
+  font-feature-settings: 'ss01', 'tnum' 0;
   -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2,
-h3 {
+/* Big, light serif for page titles; mono labels with a diamond and dotted leader for sections. */
+h1 {
   font-family: var(--font-display);
-  font-weight: 560;
-  line-height: 1.15;
+  font-weight: 340;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font: 600 0.78rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h2::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid currentColor;
+  rotate: 45deg;
+}
+
+h2::after {
+  content: '';
+  flex: 1;
+  min-width: 2rem;
+  height: 2px;
+  background: radial-gradient(circle, currentColor 0.9px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
+  opacity: 0.6;
+}
+
+h3 {
+  font-family: var(--font-text);
+  font-weight: 650;
+  line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
+/* Cut-off corners with a 1px ink outline, like a punched spec card. */
+.sheet {
+  --c: var(--chamfer);
+  border: 1px solid var(--ink);
+  background-image:
+    linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--ink) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(to bottom left, transparent calc(50% - 0.75px), var(--ink) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(to bottom left, transparent calc(50% - 0.75px), var(--ink) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--ink) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+  background-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  background-size: var(--c) var(--c);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  clip-path: polygon(
+    var(--c) 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    var(--c) 100%,
+    0 calc(100% - var(--c)),
+    0 var(--c)
+  );
+}
+
 a {
-  color: var(--accent);
-  text-underline-offset: 0.18em;
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 img {
@@ -60,13 +131,14 @@ img {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -85,55 +157,72 @@ input {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  gap: 0.75rem 1.5rem;
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1.25rem 1.25rem 0.5rem;
-  font-family: var(--font-ui);
+  position: relative;
+  padding: 1.1rem 1.25rem 0.9rem;
+  font-family: var(--font-mono);
+}
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0;
+  left: 1.25rem;
+  height: 1px;
+  background: var(--ink);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--ink);
   margin-right: auto;
-  font: 600 1.4rem/1 var(--font-display);
+  color: var(--ink);
+  font: 400 1.55rem/1 var(--font-display);
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
 .site-header nav {
   display: flex;
-  gap: 1.1rem;
-  font-size: 0.95rem;
+  gap: 1.25rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .site-header nav a {
-  color: var(--muted);
+  color: var(--ink);
   text-decoration: none;
 }
 
 .site-header nav a:hover {
-  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
 }
 
 .site-header .langs {
   gap: 0;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  border: 1px solid var(--ink);
 }
 
 .site-header .langs a {
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  line-height: 1;
+}
+
+.site-header .langs a:hover {
+  text-decoration: none;
+  background: var(--accent-soft);
 }
 
 .site-header .langs a[aria-current='page'] {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 main {
@@ -142,14 +231,9 @@ main {
   padding: 0 1.25rem 4rem;
 }
 
-/* Photos get a light warm tone, not a fake paper effect. */
+/* Photos get a slightly flatter, cooler print look. */
 .photo {
-  filter: sepia(0.22) saturate(0.88) contrast(0.98);
-  transition: filter 0.5s var(--ease);
-}
-
-.photo:hover {
-  filter: none;
+  filter: saturate(0.85) contrast(1.05);
 }
 
 /* Shared chips and buttons */
@@ -157,12 +241,15 @@ main {
 .chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
+  min-height: 2rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
   color: var(--ink);
-  font: 0.9rem/1.2 var(--font-ui);
+  font: 500 0.74rem/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
     background 0.2s,
@@ -171,13 +258,12 @@ main {
 }
 
 .chip:hover {
-  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .chip[aria-pressed='true'] {
   background: var(--ink);
-  border-color: var(--ink);
-  color: var(--surface);
+  color: var(--paper);
 }
 
 .tag {
@@ -188,13 +274,13 @@ main {
 .fav {
   display: inline-grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -202,8 +288,8 @@ main {
   width: 1.4rem;
   height: 1.4rem;
   fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
+  stroke: var(--ink);
+  stroke-width: 1.6;
   transition:
     fill 0.2s,
     transform 0.3s var(--ease);
@@ -211,6 +297,10 @@ main {
 
 .fav[aria-pressed='true'] {
   color: var(--accent);
+}
+
+.fav[aria-pressed='true'] svg {
+  stroke: var(--ink);
 }
 
 .fav[aria-pressed='true'] svg {
@@ -237,32 +327,44 @@ main {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--ink);
+  counter-reset: step;
 }
 
 .checklist > li {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 1.9rem auto 1fr;
   gap: 0.75rem;
   align-items: start;
-  padding: 0.55rem 0;
-  border-bottom: 1px dashed var(--line);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+  counter-increment: step;
+}
+
+/* Step number in the first column, like a numbered spec row. */
+.checklist > li::before {
+  content: counter(step, decimal-leading-zero);
+  padding-top: 0.28rem;
+  color: var(--muted);
+  font: 500 0.78rem/1.2 var(--font-mono);
 }
 
 .checklist > li:last-child {
-  border-bottom: 0;
+  border-bottom: 1px solid var(--ink);
 }
 
 .checklist input[type='checkbox'],
-.ingredients input[type='checkbox'] {
+.ingredients input[type='checkbox'],
+.toggle input[type='checkbox'] {
   appearance: none;
   display: grid;
   place-items: center;
-  width: 1.3rem;
-  height: 1.3rem;
-  margin: 0.2rem 0 0;
-  border: 1.5px solid var(--muted);
-  border-radius: 6px;
-  background: var(--surface);
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.15rem 0 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
   cursor: pointer;
   transition:
     background 0.2s,
@@ -270,25 +372,28 @@ main {
 }
 
 .checklist input[type='checkbox']::after,
-.ingredients input[type='checkbox']::after {
+.ingredients input[type='checkbox']::after,
+.toggle input[type='checkbox']::after {
   content: '';
   width: 0.35rem;
   height: 0.65rem;
   margin-top: -0.15rem;
-  border: solid var(--surface);
+  border: solid var(--paper);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
   transition: transform 0.2s var(--ease);
 }
 
 .checklist input:checked,
-.ingredients input:checked {
-  background: var(--accent);
-  border-color: var(--accent);
+.ingredients input:checked,
+.toggle input:checked {
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 .checklist input:checked::after,
-.ingredients input:checked::after {
+.ingredients input:checked::after,
+.toggle input:checked::after {
   transform: rotate(45deg) scale(1);
 }
 
@@ -309,7 +414,8 @@ main {
 .ingredients input:checked + span {
   color: var(--done);
   text-decoration: line-through;
-  text-decoration-color: color-mix(in srgb, var(--done) 60%, transparent);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
 }
 
 /* Struck-through lines: replaced while experimenting, kept for reference. */
@@ -327,13 +433,13 @@ main {
 .ingredients li.struck > label > span,
 .checklist > li.struck del {
   text-decoration: line-through;
-  text-decoration-color: color-mix(in srgb, var(--done) 70%, transparent);
+  text-decoration-color: var(--done);
 }
 
 .checklist input:disabled,
 .ingredients input:disabled {
   border-style: dashed;
-  border-color: var(--line);
+  border-color: var(--rule-soft);
   background: transparent;
   cursor: default;
 }
@@ -341,13 +447,12 @@ main {
 /* Recipe body Markdown */
 
 .prose h2 {
-  margin: 2.2rem 0 0.8rem;
-  font-size: 1.5rem;
+  margin: 2.4rem 0 1rem;
 }
 
 .prose h3 {
-  margin: 1.6rem 0 0.5rem;
-  font-size: 1.15rem;
+  margin: 1.8rem 0 0.6rem;
+  font-size: 1.2rem;
 }
 
 .prose ol:not(.checklist) li,
@@ -357,15 +462,15 @@ main {
 
 .prose img {
   display: block;
-  border-radius: var(--radius);
-  filter: sepia(0.22) saturate(0.88);
+  border: 1px solid var(--ink);
+  filter: saturate(0.85) contrast(1.05);
 }
 
 .prose p:has(> img) em {
   display: block;
   margin-top: 0.35rem;
   color: var(--muted);
-  font: 0.75rem/1.4 var(--font-ui);
+  font: 0.72rem/1.4 var(--font-mono);
   font-style: normal;
 }
 
@@ -380,28 +485,39 @@ main {
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
+  border-top: 1px solid var(--ink);
   font: 0.95rem/1.4 var(--font-ui);
 }
 
 .prose th,
 .prose td {
   padding: 0.5rem 0.8rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--rule-soft);
   text-align: left;
   white-space: nowrap;
 }
 
 .prose th {
-  color: var(--muted);
-  font-weight: 600;
+  border-bottom-color: var(--ink);
+  font: 600 0.72rem/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .prose blockquote {
   margin: 1.2rem 0;
-  padding: 0.6rem 1rem;
-  border-left: 3px solid var(--accent);
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
   background: var(--accent-soft);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--ink);
+}
+
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

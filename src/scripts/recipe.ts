@@ -17,21 +17,19 @@ interface RecipeData {
   ownBorder: boolean | null;
   crust: CrustPan | null;
   lang: 'en' | 'de';
-  errors: { number: string; whole: string };
 }
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
-function setError(input: HTMLInputElement, message: string) {
-  input.setAttribute('aria-invalid', String(Boolean(message)));
-  const error = $(`${input.id}-error`);
-  if (error) error.textContent = message;
+// Invalid input only gets a red outline; the last valid amounts stay visible.
+function setInvalid(input: HTMLInputElement, invalid: boolean) {
+  input.setAttribute('aria-invalid', String(invalid));
 }
 
-function readNumber(input: HTMLInputElement, integer: boolean, errors: RecipeData['errors']): number | null {
+function readNumber(input: HTMLInputElement, integer: boolean): number | null {
   const value = Number(input.value.replace(',', '.'));
   const ok = integer ? isPositiveInteger(value) : isPositiveNumber(value);
-  setError(input, ok ? '' : integer ? errors.whole : errors.number);
+  setInvalid(input, !ok);
   return ok ? value : null;
 }
 
@@ -74,11 +72,11 @@ export function initRecipe() {
   // Returns null while any input is invalid, so the last valid amounts stay visible.
   function factors(): { main: number; crust: number } | null {
     if (data.by !== 'pan') {
-      const value = readNumber(amount!, false, data.errors);
+      const value = readNumber(amount!, false);
       return value === null ? null : { main: ratioFactor(value, data.base!), crust: 1 };
     }
-    const d = readNumber(diameter!, false, data.errors);
-    const n = readNumber(count!, true, data.errors);
+    const d = readNumber(diameter!, false);
+    const n = readNumber(count!, true);
     if (d === null || n === null) return null;
     const withBorder = border?.checked ?? false;
     const main =
@@ -169,7 +167,7 @@ export function initRecipe() {
   $('reset-recipe')?.addEventListener('click', () => {
     for (const field of fields) {
       field.value = field.defaultValue;
-      setError(field, '');
+      setInvalid(field, false);
     }
     if (border) border.checked = border.defaultChecked;
     for (const box of checkboxes()) box.checked = false;

@@ -36,8 +36,6 @@ const en = {
   crust: 'Crust',
   filling: 'Filling',
   resetRecipe: 'Reset recipe',
-  errorNumber: 'Enter a number above 0.',
-  errorWhole: 'Enter a whole number above 0.',
 };
 
 export type Strings = typeof en;
@@ -74,8 +72,6 @@ const de: Strings = {
   crust: 'Boden',
   filling: 'Füllung',
   resetRecipe: 'Rezept zurücksetzen',
-  errorNumber: 'Gib eine Zahl größer 0 ein.',
-  errorWhole: 'Gib eine ganze Zahl größer 0 ein.',
 };
 
 export const ui: Record<Lang, Strings> = { en, de };

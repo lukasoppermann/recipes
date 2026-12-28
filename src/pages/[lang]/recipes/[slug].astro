@@ -49,7 +49,6 @@ const clientData = {
   ownBorder,
   crust: crustScale ? { diameter: crustScale.diameter, count: crustScale.count, border: crustScale.border! } : null,
   lang,
-  errors: { number: t.errorNumber, whole: t.errorWhole },
 };
 ---
 
@@ -98,11 +97,9 @@ const clientData = {
                     min="0"
                     step={scale.by === 'servings' ? 1 : 50}
                     value={scale.base}
-                    aria-describedby="amount-error"
                   />
                   <button type="button" data-step="1" aria-label={t.more}>+</button>
                 </div>
-                <p class="field-error" id="amount-error" />
               </div>
             )
           }
@@ -122,7 +119,6 @@ const clientData = {
                           min="0"
                           step="0.5"
                           value={scale.diameter}
-                          aria-describedby="diameter-error"
                         />
                         <span class="suffix" aria-hidden="true"><span class="ghost" />{'\u00a0cm'}</span>
                       </div>
@@ -144,7 +140,6 @@ const clientData = {
                         ))}
                       </ul>
                     </div>
-                    <p class="field-error" id="diameter-error" />
                   </div>
                   <div class="field">
                     <label for="count">{t.panCount}</label>
@@ -158,13 +153,11 @@ const clientData = {
                           min="1"
                           step="1"
                           value={scale.count}
-                          aria-describedby="count-error"
                         />
                         <span class="suffix" aria-hidden="true"><span class="ghost" />{'\u00a0×'}</span>
                       </div>
                       <button type="button" data-step="1" aria-label={t.morePans}>+</button>
                     </div>
-                    <p class="field-error" id="count-error" />
                   </div>
                 </div>
                 {showBorder && (
@@ -491,17 +484,6 @@ const clientData = {
   .stepper button:last-child {
     border-left: 0;
     border-radius: 0 10px 10px 0;
-  }
-
-  .field-error {
-    min-height: 0;
-    margin: 0.25rem 0 0;
-    color: var(--danger);
-    font-size: 0.8rem;
-  }
-
-  .field-error:empty {
-    display: none;
   }
 
   .toggle {

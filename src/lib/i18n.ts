@@ -6,6 +6,7 @@ export const LANG_NAMES: Record<Lang, string> = { en: 'English', de: 'Deutsch' }
 
 const en = {
   siteTitle: 'Recipes',
+  otherTheme: 'Switch to technical design',
   siteDescription: 'Bread, cakes and everyday cooking.',
   allRecipes: 'All recipes',
   favorites: 'Favorites',
@@ -42,6 +43,7 @@ export type Strings = typeof en;
 
 const de: Strings = {
   siteTitle: 'Rezepte',
+  otherTheme: 'Zum technischen Design wechseln',
   siteDescription: 'Brot, Kuchen und Alltagsküche.',
   allRecipes: 'Alle Rezepte',
   favorites: 'Favoriten',

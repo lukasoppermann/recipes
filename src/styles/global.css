@@ -416,3 +416,14 @@ main {
     navigation: none;
   }
 }
+
+.site-footer {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--muted, inherit);
+}

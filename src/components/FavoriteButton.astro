@@ -9,8 +9,6 @@ const { slug, title, label } = Astro.props;
 
 <button class="fav" type="button" data-fav={slug} aria-pressed="false" aria-label={`${label}: ${title}`}>
   <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path
-      d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2Z"
-      stroke-linejoin="round"></path>
+    <path d="M12 20 3.5 11.5V6.5L6.5 3.5H9.5L12 6 14.5 3.5H17.5L20.5 6.5V11.5Z" stroke-linejoin="miter"></path>
   </svg>
 </button>

@@ -12,6 +12,13 @@ const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const recipes = await getRecipes(lang);
 const categories = [...new Set(recipes.map((r) => r.data.category))].sort((a, b) => a.localeCompare(b, lang));
+// Line drawing for the card figure, picked from the category name (recipes have no photos yet).
+function glyph(category: string): 'dome' | 'rings' | 'circles' {
+  const c = category.toLowerCase();
+  if (/brot|bread|brötchen|roll/.test(c)) return 'dome';
+  if (/tart|kuchen|cake|torte|pie/.test(c)) return 'rings';
+  return 'circles';
+}
 const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavorites, noMatches: t.noMatches };
 ---
 
@@ -42,18 +49,47 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     {
       recipes.map((r, i) => (
         <li
-          class="card sheet"
+          class="card"
           style={`--i:${Math.min(i, 12)}`}
           data-slug={r.slug}
           data-category={r.data.category}
           data-search={[r.data.title, r.data.category, ...r.data.tags].join(' ').toLowerCase()}
         >
           <a class="card-link" href={href(lang, `recipes/${r.slug}/`)}>
-            <span class="card-text">
-              <span class="card-meta">
-                {r.data.category}
+            <span class="card-top cut">
+              <span class="card-head">
+                <span class="card-title">{r.data.title}</span>
+                <span class="card-num" aria-hidden="true"></span>
               </span>
-              <span class="card-title">{r.data.title}</span>
+              <span class="card-figure">
+                <svg viewBox="0 0 120 100" aria-hidden="true">
+                  {glyph(r.data.category) === 'dome' && (
+                    <g>
+                      {[48, 39, 30, 21].map((rx) => (
+                        <path d={`M${60 - rx} 78a${rx} ${rx * 1.05} 0 0 1 ${rx * 2} 0`} />
+                      ))}
+                      <path d="M8 78h104" />
+                    </g>
+                  )}
+                  {glyph(r.data.category) === 'rings' && (
+                    <g>
+                      {[40, 31, 22, 13].map((rad) => (
+                        <circle cx="60" cy="50" r={rad} />
+                      ))}
+                    </g>
+                  )}
+                  {glyph(r.data.category) === 'circles' && (
+                    <g>
+                      <circle cx="60" cy="38" r="22" />
+                      <circle cx="47" cy="60" r="22" />
+                      <circle cx="73" cy="60" r="22" />
+                    </g>
+                  )}
+                </svg>
+              </span>
+            </span>
+            <span class="card-bottom cut">
+              <span class="card-meta">{r.data.category}</span>
               {r.data.description && <span class="card-desc">{r.data.description}</span>}
             </span>
           </a>
@@ -192,85 +228,131 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: 1rem;
+    gap: var(--seam);
     margin: 0;
     padding: 0;
     list-style: none;
     counter-reset: card;
   }
 
-  /* Hidden cards don't count, so visible cards are always numbered 001, 002, … */
+  /* Each card is two cut-corner pieces: title + figure on top, description below.
+     Favorited cards turn accent orange. Hidden cards don't count, so numbers stay 001, 002, … */
   .card {
+    --top: var(--paper);
+    --bottom: var(--paper);
     position: relative;
-    background-color: var(--surface);
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
     counter-increment: card;
     animation: rise 0.5s var(--ease) both;
     animation-delay: calc(var(--i) * 40ms);
-    transition: background-color 0.2s;
   }
 
-  .card:hover {
-    background-color: var(--accent);
+  .card:has(:global(.fav[aria-pressed='true'])) {
+    --top: var(--accent);
+    --bottom: color-mix(in srgb, var(--accent) 86%, #000);
   }
 
+  /* Subgrid keeps tops and bottoms the same height across a row, so figures line up. */
   .card-link {
-    display: block;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
     color: inherit;
     text-decoration: none;
   }
 
-  .card-text {
+  .card-bottom {
+    display: block;
+  }
+
+  .card-top {
+    --cut-bg: var(--top);
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.4rem 1.6rem;
+  }
+
+  .card-bottom {
+    --cut-bg: var(--bottom);
+    padding: 1.1rem 3.5rem 1.3rem 1.4rem;
+  }
+
+  .card-link:hover .card-top {
+    --cut-bg: color-mix(in srgb, var(--top) 92%, var(--accent));
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-title {
+    font: 650 clamp(1.5rem, 2.4vw, 1.85rem)/1.1 var(--font-text);
+    letter-spacing: -0.025em;
+  }
+
+  .card-num::before {
+    content: '0' counter(card, decimal-leading-zero);
+    color: color-mix(in srgb, var(--ink) 35%, transparent);
+    font: 500 0.78rem/1 var(--font-mono);
+  }
+
+  /* Framed figure: corner brackets over a faint dot texture. */
+  .card-figure {
+    position: relative;
+    margin-top: auto;
     display: grid;
-    gap: 0.4rem;
-    padding: 0 1.1rem 1.1rem;
+    place-items: center;
+    aspect-ratio: 5 / 4;
+    background: radial-gradient(circle, rgb(22 21 20 / 14%) 0.8px, transparent 1.2px) 0 0 / 6px 6px;
+  }
+
+  .card-figure::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--ink);
+    mask:
+      linear-gradient(#000 0 0) top left / 14px 14px no-repeat,
+      linear-gradient(#000 0 0) top right / 14px 14px no-repeat,
+      linear-gradient(#000 0 0) bottom left / 14px 14px no-repeat,
+      linear-gradient(#000 0 0) bottom right / 14px 14px no-repeat;
+  }
+
+  .card-figure svg {
+    width: 72%;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.4;
   }
 
   .card-meta {
-    display: flex;
-    gap: 0.75rem;
-    margin: 0 -1.1rem 0.6rem;
-    padding: 0.85rem 3.25rem 0.6rem 1.1rem;
-    border-bottom: 1px solid var(--ink);
-    font: 500 0.72rem/1.3 var(--font-mono);
+    display: block;
+    margin-bottom: 0.45rem;
+    font: 600 0.7rem/1.3 var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  .card-meta::before {
-    content: '0' counter(card, decimal-leading-zero);
-    color: var(--muted);
-  }
-
-  .card:hover .card-meta::before {
-    color: var(--ink);
-  }
-
-  .card-title {
-    font: 650 1.35rem/1.15 var(--font-text);
-    letter-spacing: -0.015em;
-  }
-
   .card-desc {
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.4;
+    display: block;
+    font-size: 0.98rem;
+    line-height: 1.45;
   }
 
-  .card:hover .card-desc {
-    color: var(--ink);
-  }
-
-  /* Dot strip along the bottom edge. */
-  .card-text::after {
-    content: '';
-    height: 1.5rem;
-    margin-top: 0.6rem;
-    background: var(--dots);
-  }
-
+  /* Heart sits in the description piece, where the reference has its dotted grip. */
   .card :global(.fav) {
     position: absolute;
-    top: 0.1rem;
-    right: 0.35rem;
+    right: 0.6rem;
+    bottom: 0.7rem;
+  }
+
+  .card :global(.fav[aria-pressed='true']) {
+    color: var(--ink);
   }
 </style>

@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "test": "node --test \"tests/**/*.test.ts\"",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "build:all": "astro build && bash scripts/build-classic.sh"
   },
   "type": "module",
   "dependencies": {

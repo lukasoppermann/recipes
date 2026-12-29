@@ -29,6 +29,23 @@ jobs:
         run: npm run build
         env:
           SITE_URL: https://recipes.lukasoppermann.com
+          ALT_BASE_PATH: /classic/
+      # The classic design lives on its own branch and is built into /classic/ with the recipes from main.
+      - uses: actions/checkout@v4
+        with:
+          ref: classic
+          path: classic-src
+      - name: Build classic design
+        working-directory: classic-src
+        run: |
+          rm -rf recipes && cp -R ../recipes recipes
+          npm ci
+          npm run build
+          mv dist ../dist/classic
+        env:
+          SITE_URL: https://recipes.lukasoppermann.com
+          BASE_PATH: /classic/
+          ALT_BASE_PATH: /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -18,12 +18,22 @@ const pageTitle = title ? `${title} · ${t.siteTitle}` : t.siteTitle;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // The other design is deployed next to this one (see the Pages workflow); the footer links to the same page there.
 const altBase = (process.env.ALT_BASE_PATH ?? '/').replace(/\/?$/, '/');
+const altUrl = `${altBase}${lang}/${path}`;
+const design = 'classic';
+const otherDesign = 'technical';
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline define:vars={{ altUrl, design }}>
+      // Open the design the reader last chose (saved by the footer link).
+      try {
+        const saved = localStorage.getItem('design');
+        if (saved && saved !== design) location.replace(altUrl + location.search + location.hash);
+      } catch {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? t.siteDescription} />
     <meta name="theme-color" content="#f3ece0" />
@@ -59,7 +69,7 @@ const altBase = (process.env.ALT_BASE_PATH ?? '/').replace(/\/?$/, '/');
       <slot />
     </main>
     <footer class="site-footer">
-      <a href={`${altBase}${lang}/${path}`}>{t.otherTheme}</a>
+      <a href={altUrl} data-design={otherDesign} onclick="try { localStorage.setItem('design', this.dataset.design) } catch {}">{t.otherTheme}</a>
     </footer>
     <script>
       // Keep the favorites view when switching language. Search words and categories are language-specific.

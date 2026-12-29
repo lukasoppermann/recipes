@@ -14,6 +14,7 @@ test('parses scalable and fixed ingredient lines', () => {
   assert.deepEqual(parseIngredient('salt to taste'), { kind: 'text', text: 'salt to taste' });
   assert.deepEqual(parseIngredient('~~255 g | Roggenmehl~~'), { kind: 'amount', amount: 255, unit: 'g', name: 'Roggenmehl', struck: true });
   assert.deepEqual(parseIngredient('~~Salz nach Geschmack~~'), { kind: 'text', text: 'Salz nach Geschmack', struck: true });
+  assert.deepEqual(parseIngredient('<ins>20 g | Honig</ins>'), { kind: 'amount', amount: 20, unit: 'g', name: 'Honig', added: true });
   assert.throws(() => parseIngredient('some | flour'));
   assert.throws(() => parseIngredient('0 g | flour'));
 });
@@ -142,7 +143,7 @@ test('turns only lists under a Steps heading into checklists', () => {
   assert.equal(steps.children[1].children[0].properties.id, 'step-bread-2');
 });
 
-test('a fully struck-through step gets a disabled checkbox; partly struck stays active', () => {
+test('a fully struck-through step gets a disabled checkbox, partly struck stays active, <ins> marks added', () => {
   const el = (tagName: string, children: object[] = []) => ({ type: 'element', tagName, properties: {}, children });
   const text = (value: string) => ({ type: 'text', value });
   const tree = {
@@ -153,11 +154,15 @@ test('a fully struck-through step gets a disabled checkbox; partly struck stays 
         el('li', [el('del', [text('Bake 50 min')])]),
         el('li', [text('Bake 60 min')]),
         el('li', [text('Use '), el('del', [text('176 g')]), text(' 130 g water')]),
+        el('li', [el('ins', [text('Bake 55 min')])]),
+        el('li', [{ type: 'raw', value: '<ins>' }, text('Bake 50 min'), { type: 'raw', value: '</ins>' }]),
       ]),
     ],
   };
   rehypeChecklist()(tree as never, { path: '/x/bread.md' });
   const items = (tree.children[1] as { children: { properties: { className?: string[] }; children: { properties: { disabled?: boolean } }[] }[] }).children;
-  assert.deepEqual(items.map((li) => li.children[0].properties.disabled), [true, false, false]);
+  assert.deepEqual(items.map((li) => li.children[0].properties.disabled), [true, false, false, false, false]);
   assert.deepEqual(items[0].properties.className, ['struck']);
+  assert.deepEqual(items[3].properties.className, ['added']);
+  assert.deepEqual(items[4].properties.className, ['added']);
 });

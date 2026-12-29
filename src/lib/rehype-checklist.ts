@@ -24,13 +24,17 @@ function prefixFor(file: { path?: string; history?: string[] } | undefined, fall
 
 const isBlank = (node: Node) => node.type === 'text' && !node.value?.trim();
 
-/** A step whose whole text is ~~struck through~~ (nested detail lists may follow). */
-function isStruck(item: Node): boolean {
+/** A step whose whole text is wrapped in one inline tag: `del` (~~struck~~) or `ins` (added). */
+function isWrappedIn(item: Node, tagName: 'del' | 'ins'): boolean {
   const children = (item.children ?? []).filter((c) => !isBlank(c));
-  const first = children[0];
-  if (!first) return false;
-  const inline = first.tagName === 'p' ? (first.children ?? []).filter((c) => !isBlank(c)) : children.filter((c) => c.tagName !== 'ul' && c.tagName !== 'ol');
-  return inline.length > 0 && inline.every((c) => c.tagName === 'del');
+  const head = children[0];
+  if (!head) return false;
+  const inline = head.tagName === 'p' ? (head.children ?? []).filter((c) => !isBlank(c)) : children.filter((c) => c.tagName !== 'ul' && c.tagName !== 'ol');
+  if (inline.length > 0 && inline.every((c) => c.tagName === tagName)) return true;
+  // Markdown passes inline HTML through as raw nodes: <ins>, text…, </ins>.
+  const first = inline[0];
+  const last = inline[inline.length - 1];
+  return inline.length > 2 && first.type === 'raw' && first.value?.trim() === `<${tagName}>` && last.type === 'raw' && last.value?.trim() === `</${tagName}>`;
 }
 
 let documents = 0;
@@ -53,10 +57,11 @@ export function rehypeChecklist() {
       node.children = (node.children ?? []).map((item) => {
         if (item.type !== 'element' || item.tagName !== 'li') return item;
         const id = `step-${prefix}-${++step}`;
-        const struck = isStruck(item);
+        const struck = isWrappedIn(item, 'del');
+        const mark = struck ? 'struck' : isWrappedIn(item, 'ins') ? 'added' : null;
         return {
           ...item,
-          properties: struck ? { ...item.properties, className: ['struck'] } : item.properties,
+          properties: mark ? { ...item.properties, className: [mark] } : item.properties,
           children: [
             {
               type: 'element',

@@ -5,10 +5,14 @@ export const BORDER_CM = 3;
 /** Pan diameters (cm) offered in the size dropdown, plus the recipe's own size. */
 export const PAN_SIZES = [7, 13, 26];
 
-/** `struck` marks a line replaced while experimenting: shown crossed out, not cooked. */
+/**
+ * Experiment marks: `struck` is a line replaced or removed (shown crossed out, not cooked);
+ * `added` is a line being tried out (highlighted).
+ */
+type Marks = { struck?: true; added?: true };
 export type Ingredient =
-  | { kind: 'amount'; amount: number; unit: string; name: string; struck?: true }
-  | { kind: 'text'; text: string; struck?: true };
+  | ({ kind: 'amount'; amount: number; unit: string; name: string } & Marks)
+  | ({ kind: 'text'; text: string } & Marks);
 
 export interface Pan {
   diameter: number;
@@ -33,11 +37,13 @@ export function parseAmount(raw: string): number {
 /**
  * "500 g | wheat flour" scales; "2 | eggs" scales without a unit.
  * Lines without a pipe, like "salt to taste", stay as written.
- * A line wrapped in ~~…~~ is struck through.
+ * A line wrapped in ~~…~~ is struck through; one wrapped in <ins>…</ins> is added.
  */
 export function parseIngredient(raw: string): Ingredient {
   const struck = raw.trim().match(/^~~(.+)~~$/);
   if (struck) return { ...parseIngredient(struck[1]), struck: true };
+  const added = raw.trim().match(/^<ins>(.+)<\/ins>$/);
+  if (added) return { ...parseIngredient(added[1]), added: true };
   const line = raw;
   const pipe = line.indexOf('|');
   if (pipe === -1) return { kind: 'text', text: line.trim() };

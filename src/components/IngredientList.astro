@@ -21,7 +21,7 @@ const { groups, scaleGroup, heading, lang } = Astro.props;
         {group.title && <h4 class="group-heading">{group.title}</h4>}
         <ul class="ingredients">
           {group.items.map((item) => (
-            <li class:list={{ struck: item.struck }}>
+            <li class:list={{ struck: item.struck, added: item.added }}>
               <label>
                 <input type="checkbox" autocomplete="off" disabled={item.struck} />
                 <span>

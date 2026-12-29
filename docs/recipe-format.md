@@ -115,24 +115,30 @@ The build fails if the slug doesn't exist, points to a recipe that isn't a crust
 
 ## Experiments
 
-To try a change while keeping the original visible, strike the old line through with `~~…~~` and put the new line directly below it. The struck line stays on the page, crossed out, with a disabled checkbox.
+Mark what you're trying out, so the original stays visible:
+
+| Change | Write | Shows as |
+| --- | --- | --- |
+| Remove a line | `~~old line~~` | Crossed out, disabled checkbox |
+| Add a line | `<ins>new line</ins>` | Orange bar and a "Neu"/"New" label |
+| Change a line | `~~old line~~`, then `<ins>new line</ins>` directly below | Both of the above |
 
 ```yaml
 Hauptteig:
   - ~~255 g | Roggenmehl 1150~~
-  - 280 g | Roggenmehl 1150
+  - <ins>280 g | Roggenmehl 1150</ins>
 ```
 
 ```markdown
 9. ~~Bei 220 °C ca. 60 Minuten backen.~~
-10. Bei 230 °C ca. 55 Minuten backen.
+10. <ins>Bei 230 °C ca. 55 Minuten backen.</ins>
 ```
 
-- Strike the **whole** ingredient line or the whole step text. Striking only part of a step (`~~176 g~~ 130 g`) is just styled text; the step stays active.
+- Wrap the **whole** ingredient line or the whole step text. Marking only part of a step (`~~176 g~~ 130 g`) is just styled text; the step stays a normal step.
 - Struck amounts still scale, so they show what the old amount would be at the chosen size.
 - A `grams` base counts only the lines that aren't struck through. Update `base` when an experiment changes the dough weight.
-- To go back to the original, delete the new line and remove the `~~`.
-- Strike the same lines in both languages; the build fails otherwise.
+- To go back to the original, delete the new line and remove the `~~`. To keep an experiment, delete the struck line and remove the `<ins>` tags.
+- Mark the same lines in both languages; the build fails otherwise for ingredients.
 
 ## Photos and tables
 

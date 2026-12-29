@@ -36,7 +36,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <label>Corners <input type="range" min="0" max="40" step="1" value="6" data-var="--cut" /><output>6</output>px</label>
       <button type="button" data-tweak-reset>Reset</button>
     </div>
-    <header class="site-header">
+    <header class="site-header guides">
       <a class="brand" href={href(lang)}>{t.siteTitle}</a>
       <nav aria-label={t.mainNav}>
         <a href={href(lang)}>{t.allRecipes}</a>

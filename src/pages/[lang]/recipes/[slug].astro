@@ -597,11 +597,16 @@ const clientData = {
 
   @media (min-width: 40rem) {
     .method {
-      padding: 2rem 2.5rem 2.5rem;
+      padding: 1.25rem 2.5rem 2.5rem;
     }
   }
 
   .method > :first-child > :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  /* Line the method's first label up with "Zutaten" in the scaler card. */
+  .method > :first-child > :global(:first-child) {
     margin-top: 0;
   }
 

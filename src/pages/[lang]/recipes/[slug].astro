@@ -54,7 +54,7 @@ const clientData = {
 
 <Base lang={lang} path={`recipes/${recipe.slug}/`} title={data.title} description={data.description}>
   <article class="recipe">
-    <header class="hero">
+    <header class="hero cut guides">
       <div class="hero-text">
         <div class="title-row">
           <h1>{data.title}</h1>
@@ -78,10 +78,10 @@ const clientData = {
       </div>
     </header>
 
-    <div class="layout">
+    <div class="layout guides">
       <div class="panel-column">
       <aside class="panel" aria-labelledby="ingredients-heading">
-        <form class="scaler" id="scaler" novalidate autocomplete="off">
+        <form class="scaler cut guides" id="scaler" novalidate autocomplete="off">
           <h2 id="ingredients-heading">{t.ingredients}</h2>
 
           {
@@ -175,6 +175,7 @@ const clientData = {
             )
           }
         </form>
+        <div class="panel-body cut">
 
         {
           crust && (
@@ -187,11 +188,12 @@ const clientData = {
           )
         }
         <IngredientList groups={data.ingredients} scaleGroup="main" heading={crust ? t.filling : undefined} lang={lang} />
+        </div>
       </aside>
-        <button type="button" class="reset" id="reset-recipe">{t.resetRecipe}</button>
+        <button type="button" class="reset cut" id="reset-recipe">{t.resetRecipe}</button>
       </div>
 
-      <div class="method">
+      <div class="method cut">
         {
           crust && CrustContent && (
             <section class="component prose" aria-labelledby="crust-heading">
@@ -222,7 +224,9 @@ const clientData = {
 
 <style>
   .hero {
-    padding: 1.5rem 0 2rem;
+    --cut-bg: var(--paper);
+    margin-bottom: 2.75rem;
+    padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 3.5vw, 2.75rem) 2rem;
   }
 
 
@@ -235,34 +239,51 @@ const clientData = {
 
   h1 {
     margin: 0;
-    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    font-size: clamp(2.8rem, 9vw, 5.4rem);
     view-transition-name: recipe-title;
   }
 
+  .title-row {
+    padding-right: 5.5rem;
+  }
+
+  /* Heart sits in an orange tab hanging from the top edge of the title card. */
   .title-row :global(.fav) {
-    flex: none;
-    margin-top: 0.4rem;
+    position: absolute;
+    top: 0;
+    right: clamp(1rem, 2vw, 1.5rem);
+    width: 4.5rem;
+    height: 5.5rem;
+    place-items: end center;
+    padding-bottom: 1.1rem;
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .title-row :global(.fav svg) {
+    width: 1.6rem;
+    height: 1.6rem;
   }
 
   .lede {
-    max-width: 38rem;
-    margin: 0.75rem 0 0;
+    max-width: 36rem;
+    margin: 1rem 0 0;
     color: var(--muted);
     font-size: 1.15rem;
+    line-height: 1.45;
   }
 
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin: 1rem 0 0;
+    margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .tags .chip {
     text-decoration: none;
-    font-size: 0.82rem;
   }
 
   .tags .hash {
@@ -270,50 +291,54 @@ const clientData = {
   }
 
   .tags .category {
-    border-color: var(--accent-soft);
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--accent);
     font-weight: 600;
+  }
+
+  .tags .category:hover {
+    background: var(--accent-hover);
   }
 
 
 
 
+  /* Cards sit side by side and stacked, separated by a thin --seam gap. */
   .layout {
     display: grid;
-    gap: 2rem;
+    gap: var(--seam);
     animation: rise 0.5s var(--ease) both;
   }
 
   @media (min-width: 60rem) {
     .layout {
-      grid-template-columns: 22rem 1fr;
+      grid-template-columns: 24rem 1fr;
       align-items: start;
-      gap: 3rem;
     }
   }
 
+  .panel-column,
   .panel {
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    display: grid;
+    gap: var(--seam);
+    align-content: start;
   }
 
+  .panel-body {
+    --cut-bg: var(--surface);
+    padding: 0.5rem 1.25rem 1.5rem;
+  }
+
+  /* Orange control block at the top of the ingredient sheet. */
   .scaler {
+    --cut-bg: var(--accent);
     display: grid;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--line);
+    gap: 0.85rem;
+    padding: 1.25rem 1.25rem 1.1rem;
     font-family: var(--font-ui);
   }
 
-
   .scaler h2 {
     margin: 0;
-    font-size: 1.5rem;
   }
 
 
@@ -325,19 +350,21 @@ const clientData = {
 
   .field label {
     display: block;
-    margin-bottom: 0.25rem;
-    color: var(--muted);
-    font-size: 0.82rem;
+    margin-bottom: 0.3rem;
+    font: 500 0.7rem/1.3 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .field input {
     width: 100%;
     min-width: 0;
+    min-height: 2.75rem;
     padding: 0.5rem 0.6rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fff;
-    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--surface);
+    font: 500 1rem var(--font-mono);
   }
 
   /* Grey unit after the typed number. The ghost copies the value so the unit sits right behind it. */
@@ -365,7 +392,7 @@ const clientData = {
     padding: 0 0.6rem;
     overflow: hidden;
     color: var(--muted);
-    font-variant-numeric: tabular-nums;
+    font: 500 1rem var(--font-mono);
     white-space: pre;
     pointer-events: none;
   }
@@ -396,10 +423,15 @@ const clientData = {
     width: 2.3rem;
     padding: 0;
     border: 0;
-    border-radius: 0 9px 9px 0;
+    border-left: 1px solid var(--rule-soft);
+    border-radius: 0;
     background: transparent;
-    color: var(--muted);
+    color: var(--ink);
     cursor: pointer;
+  }
+
+  .combo-toggle:hover {
+    background: var(--accent-soft);
   }
 
   .combo-toggle svg {
@@ -423,20 +455,24 @@ const clientData = {
     right: 0;
     left: 0;
     margin: 0;
-    padding: 0.3rem;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: 0;
     background: var(--surface);
-    box-shadow: 0 10px 30px rgb(60 40 20 / 0.14);
+    box-shadow: 4px 4px 0 var(--ink);
     list-style: none;
     animation: menu-in 0.16s var(--ease);
   }
 
   .combo-menu li {
-    padding: 0.45rem 0.6rem;
-    border-radius: 8px;
-    font-variant-numeric: tabular-nums;
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--rule-soft);
+    font: 500 0.95rem var(--font-mono);
     cursor: pointer;
+  }
+
+  .combo-menu li:last-child {
+    border-bottom: 0;
   }
 
   .combo-menu li:hover,
@@ -446,8 +482,8 @@ const clientData = {
   }
 
   .combo-menu li[aria-selected='true'] {
-    color: var(--accent);
-    font-weight: 600;
+    background: var(--ink);
+    color: var(--paper);
   }
 
   @keyframes menu-in {
@@ -459,6 +495,8 @@ const clientData = {
 
   .field input[aria-invalid='true'] {
     border-color: var(--danger);
+    outline: 2px solid var(--danger);
+    outline-offset: -2px;
   }
 
   .stepper {
@@ -479,20 +517,24 @@ const clientData = {
 
   .stepper button {
     flex: none;
-    width: 2.4rem;
-    border: 1px solid var(--line);
+    width: 2.75rem;
+    border: 1px solid var(--ink);
+    border-radius: 0;
     background: var(--paper);
+    font: 500 1.1rem var(--font-mono);
     cursor: pointer;
+  }
+
+  .stepper button:hover {
+    background: var(--accent-soft);
   }
 
   .stepper button:first-child {
     border-right: 0;
-    border-radius: 10px 0 0 10px;
   }
 
   .stepper button:last-child {
     border-left: 0;
-    border-radius: 0 10px 10px 0;
   }
 
   .toggle {
@@ -504,34 +546,67 @@ const clientData = {
   }
 
   .toggle input {
-    width: 1.1rem;
-    height: 1.1rem;
-    accent-color: var(--accent);
+    margin: 0;
+  }
+
+  .toggle input:not(:checked) {
+    background: var(--surface);
   }
 
 
   .reset {
-    display: block;
-    margin: 0.9rem auto 0;
-    padding: 0.45rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--accent);
-    font: 0.88rem var(--font-ui);
+    --cut-bg: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 4.25rem;
+    padding: 1rem 1.25rem;
+    border: 0;
+    color: var(--ink);
+    font: 500 0.84rem var(--font-mono);
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: color 0.2s;
+  }
+
+  /* Vertical dotted grip on the right. */
+  .reset::after {
+    content: '';
+    width: 3px;
+    height: 1.4rem;
+    background: radial-gradient(circle, currentColor 1.1px, transparent 1.4px) 0 0 / 3px 5.5px repeat-y;
   }
 
   .reset:hover {
-    background: var(--accent-soft);
+    --cut-bg: var(--accent);
+    color: #fff;
+  }
+
+  .reset:focus-visible {
+    outline-offset: -4px;
   }
 
   .method {
-    max-width: 42rem;
+    --cut-bg: var(--paper);
+    min-width: 0;
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .method {
+      padding: 1.25rem 2.5rem 2.5rem;
+    }
   }
 
   .method > :first-child > :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  /* Line the method's first label up with "Zutaten" in the scaler card. */
+  .method > :first-child > :global(:first-child) {
     margin-top: 0;
   }
 
@@ -541,10 +616,5 @@ const clientData = {
 
   .component > h2 {
     margin-top: 0;
-    font-size: 1.25rem;
-  }
-
-  .component :global(h2) {
-    font-size: 1.15rem;
   }
 </style>

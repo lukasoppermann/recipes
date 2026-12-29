@@ -3,7 +3,6 @@ import '@fontsource-variable/fraunces/wght.css';
 import '@fontsource-variable/inter-tight/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
-import Loaf from '../components/Loaf.astro';
 import { LANGS, LANG_NAMES, href, ui, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -26,14 +25,19 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? t.siteDescription} />
-    <meta name="theme-color" content="#161514" />
+    <meta name="theme-color" content="#262523" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     {LANGS.filter((l) => l !== lang).map((l) => <link rel="alternate" hreflang={l} href={href(l, path)} />)}
     <title>{pageTitle}</title>
   </head>
   <body>
+    <div class="tweak" role="group" aria-label="Design controls">
+      <label>Gap <input type="range" min="0" max="32" step="1" value="6" data-var="--seam" /><output>6</output>px</label>
+      <label>Corners <input type="range" min="0" max="40" step="1" value="6" data-var="--cut" /><output>6</output>px</label>
+      <button type="button" data-tweak-reset>Reset</button>
+    </div>
     <header class="site-header">
-      <a class="brand" href={href(lang)}><Loaf />{t.siteTitle}</a>
+      <a class="brand" href={href(lang)}>{t.siteTitle}</a>
       <nav aria-label={t.mainNav}>
         <a href={href(lang)}>{t.allRecipes}</a>
         <a href={`${href(lang)}?show=favorites`}>{t.favorites}</a>
@@ -59,6 +63,31 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <slot />
     </main>
     <script>
+      // Design-preview controls: gap between cards and corner-cut size, kept across reloads.
+      const tweakKey = 'design:tweak';
+      const tweakInputs = document.querySelectorAll<HTMLInputElement>('.tweak input[data-var]');
+      const saved: Record<string, string> = JSON.parse(localStorage.getItem(tweakKey) ?? '{}');
+      const applyTweak = (input: HTMLInputElement) => {
+        document.documentElement.style.setProperty(input.dataset.var!, `${input.value}px`);
+        input.nextElementSibling!.textContent = input.value;
+      };
+      tweakInputs.forEach((input) => {
+        if (saved[input.dataset.var!]) input.value = saved[input.dataset.var!];
+        applyTweak(input);
+        input.addEventListener('input', () => {
+          applyTweak(input);
+          saved[input.dataset.var!] = input.value;
+          localStorage.setItem(tweakKey, JSON.stringify(saved));
+        });
+      });
+      document.querySelector('[data-tweak-reset]')!.addEventListener('click', () => {
+        localStorage.removeItem(tweakKey);
+        tweakInputs.forEach((input) => {
+          input.value = input.defaultValue;
+          applyTweak(input);
+        });
+      });
+
       // Keep the favorites view when switching language. Search words and categories are language-specific.
       document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) =>
         link.addEventListener('click', () => {

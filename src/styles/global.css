@@ -12,6 +12,10 @@
   --danger: #b3261e;
   --radius: 0;
   --chamfer: 14px;
+  --night: #262523;
+  --rule-night: rgb(255 255 255 / 13%);
+  --seam: 6px;
+  --cut: 6px;
   --shadow: none;
   --dots: radial-gradient(circle, rgb(22 21 20 / 30%) 1px, transparent 1.4px) 0 0 / 9px 9px;
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
@@ -37,8 +41,11 @@ html {
 }
 
 body {
+  position: relative;
+  min-height: 100vh;
   margin: 0;
-  background: var(--ink);
+  overflow-x: clip;
+  background: var(--night);
   color: var(--ink);
   font: 1.0625rem/1.6 var(--font-text);
   font-feature-settings: 'ss01', 'tnum' 0;
@@ -156,12 +163,11 @@ select {
 .site-header {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 0.75rem 1.5rem;
-  max-width: 72rem;
-  margin: 0 auto;
-  position: relative;
-  padding: 1.1rem 1.25rem;
+  width: min(72rem, 100% - 1.5rem);
+  margin: 2rem auto 2.75rem;
+  padding: 0.85rem 0;
+  border-block: 1px solid rgb(255 255 255 / 70%);
   color: var(--paper);
   font-family: var(--font-mono);
 }
@@ -170,15 +176,35 @@ select {
   outline-color: var(--paper);
 }
 
+/* Brand as a section label: diamond, name, dotted leader filling the row. */
 .brand {
-  display: inline-flex;
+  display: flex;
+  flex: 1;
   align-items: center;
-  gap: 0.6rem;
-  margin-right: auto;
+  gap: 0.75rem;
+  min-width: 0;
   color: var(--paper);
-  font: 400 1.55rem/1 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 600 0.74rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
   text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid currentColor;
+  rotate: 45deg;
+}
+
+.brand::after {
+  content: '';
+  flex: 1;
+  height: 0.5rem;
+  background: radial-gradient(circle, currentColor 0.8px, transparent 1px) 0 50% / 6px 4px repeat-x;
+  opacity: 0.7;
 }
 
 .site-header nav {
@@ -201,12 +227,11 @@ select {
 }
 
 .site-header .langs {
-  gap: 0;
-  border: 1px solid var(--paper);
+  gap: 0.25rem;
 }
 
 .site-header .langs a {
-  padding: 0.25rem 0.55rem;
+  padding: 0.3rem 0.55rem;
   line-height: 1;
 }
 
@@ -220,29 +245,101 @@ select {
   color: var(--ink);
 }
 
-/* The page content sits on one sand "slide" on the black background. */
 main {
-  --s: 7px;
-  max-width: 72rem;
-  margin: 0 0.75rem 0.75rem;
-  padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
-  background: var(--paper);
-  clip-path: polygon(
-    var(--s) 0,
-    calc(100% - var(--chamfer)) 0,
-    100% var(--chamfer),
-    100% calc(100% - var(--s)),
-    calc(100% - var(--s)) 100%,
-    var(--s) 100%,
-    0 calc(100% - var(--s)),
-    0 var(--s)
-  );
+  width: min(72rem, 100% - 1.5rem);
+  margin: 0 auto;
+  padding: 0 0 4rem;
 }
 
-@media (min-width: 74rem) {
-  main {
-    margin-inline: auto;
-  }
+/* Faint vertical guide lines along the content edges, full page height. */
+body::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: min(72rem, 100% - 1.5rem);
+  translate: -50% 0;
+  border-inline: 1px solid var(--rule-night);
+  pointer-events: none;
+}
+
+/* Horizontal guide lines across the whole page at the top and bottom of an element. */
+.guides {
+  position: relative;
+}
+
+.guides::before,
+.guides::after {
+  content: '';
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  height: 1px;
+  background: var(--rule-night);
+  pointer-events: none;
+}
+
+.guides::before {
+  top: 0;
+}
+
+.guides::after {
+  bottom: 0;
+}
+
+/* Card with cut corners. Painted with gradients (not clip-path) so popups inside aren't clipped.
+   --cut sets the corner size, --cut-bg the fill. */
+.cut {
+  --cut-bg: var(--paper);
+  --k: calc(var(--cut) * 0.7072);
+  background:
+    linear-gradient(135deg, transparent var(--k), var(--cut-bg) 0) top left / 51% 51% no-repeat,
+    linear-gradient(225deg, transparent var(--k), var(--cut-bg) 0) top right / 51% 51% no-repeat,
+    linear-gradient(315deg, transparent var(--k), var(--cut-bg) 0) bottom right / 51% 51% no-repeat,
+    linear-gradient(45deg, transparent var(--k), var(--cut-bg) 0) bottom left / 51% 51% no-repeat;
+}
+
+/* Design-preview controls bar. */
+.tweak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  width: min(72rem, 100% - 1.5rem);
+  margin: 0 auto;
+  padding: 0.6rem 0;
+  color: rgb(255 255 255 / 70%);
+  font: 500 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tweak label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tweak input {
+  width: 8rem;
+  accent-color: var(--accent);
+}
+
+.tweak output {
+  min-width: 1.5rem;
+  color: var(--paper);
+  text-align: right;
+}
+
+.tweak button {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 40%);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
 }
 
 /* Photos get a slightly flatter, cooler print look. */

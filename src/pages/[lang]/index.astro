@@ -16,7 +16,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 ---
 
 <Base lang={lang}>
-  <section class="intro">
+  <section class="intro cut guides">
     <h1>{t.heading}</h1>
     <label class="search">
       <span class="sr-only">{t.searchLabel}</span>
@@ -129,7 +129,9 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 
 <style>
   .intro {
-    padding: 3rem 0 1.75rem;
+    --cut-bg: var(--paper);
+    margin-bottom: 1.5rem;
+    padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 3.5vw, 2.75rem) 2.25rem;
   }
 
   .intro h1 {
@@ -181,7 +183,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   .status {
     min-height: 1.5rem;
     margin: 0 0 0.9rem;
-    color: var(--muted);
+    color: rgb(255 255 255 / 65%);
     font: 500 0.74rem/1.5 var(--font-mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;

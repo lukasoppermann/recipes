@@ -54,7 +54,7 @@ const clientData = {
 
 <Base lang={lang} path={`recipes/${recipe.slug}/`} title={data.title} description={data.description}>
   <article class="recipe">
-    <header class="hero">
+    <header class="hero cut guides">
       <div class="hero-text">
         <div class="title-row">
           <h1>{data.title}</h1>
@@ -81,7 +81,7 @@ const clientData = {
     <div class="layout">
       <div class="panel-column">
       <aside class="panel" aria-labelledby="ingredients-heading">
-        <form class="scaler" id="scaler" novalidate autocomplete="off">
+        <form class="scaler cut" id="scaler" novalidate autocomplete="off">
           <h2 id="ingredients-heading">{t.ingredients}</h2>
 
           {
@@ -175,6 +175,7 @@ const clientData = {
             )
           }
         </form>
+        <div class="panel-body cut">
 
         {
           crust && (
@@ -187,11 +188,12 @@ const clientData = {
           )
         }
         <IngredientList groups={data.ingredients} scaleGroup="main" heading={crust ? t.filling : undefined} lang={lang} />
+        </div>
       </aside>
-        <button type="button" class="reset" id="reset-recipe">{t.resetRecipe}</button>
+        <button type="button" class="reset cut" id="reset-recipe">{t.resetRecipe}</button>
       </div>
 
-      <div class="method">
+      <div class="method cut">
         {
           crust && CrustContent && (
             <section class="component prose" aria-labelledby="crust-heading">
@@ -222,7 +224,9 @@ const clientData = {
 
 <style>
   .hero {
-    padding: 2.5rem 0 2.25rem;
+    --cut-bg: var(--paper);
+    margin-bottom: 2.75rem;
+    padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 3.5vw, 2.75rem) 2rem;
   }
 
 
@@ -240,14 +244,20 @@ const clientData = {
   }
 
   .title-row {
-    justify-content: space-between;
+    padding-right: 5.5rem;
   }
 
+  /* Heart sits in an orange tab hanging from the top edge of the title card. */
   .title-row :global(.fav) {
-    flex: none;
-    width: 3.25rem;
-    height: 3.25rem;
-    margin-top: 0.5rem;
+    position: absolute;
+    top: 0;
+    right: clamp(1rem, 2vw, 1.5rem);
+    width: 4.5rem;
+    height: 5.5rem;
+    place-items: end center;
+    padding-bottom: 1.1rem;
+    background: var(--accent);
+    color: var(--ink);
   }
 
   .title-row :global(.fav svg) {
@@ -292,49 +302,38 @@ const clientData = {
 
 
 
+  /* Cards sit side by side and stacked, separated by a thin --seam gap. */
   .layout {
     display: grid;
-    gap: 2rem;
+    gap: var(--seam);
     animation: rise 0.5s var(--ease) both;
   }
 
   @media (min-width: 60rem) {
     .layout {
-      grid-template-columns: 22rem 1fr;
+      grid-template-columns: 24rem 1fr;
       align-items: start;
-      gap: 3rem;
     }
   }
 
-  /* Card and reset tab are clipped shapes; drop-shadow follows the clipped outline of both. */
-  .panel-column {
-    filter: drop-shadow(0 8px 20px rgb(22 21 20 / 0.12)) drop-shadow(0 1px 2px rgb(22 21 20 / 0.08));
+  .panel-column,
+  .panel {
+    display: grid;
+    gap: var(--seam);
+    align-content: start;
   }
 
-  /* Large cut top-right, small cuts on the other corners. */
-  .panel {
-    --s: 7px;
-    padding: 0 1.25rem 1.25rem;
-    background: var(--surface);
-    clip-path: polygon(
-      var(--s) 0,
-      calc(100% - var(--chamfer)) 0,
-      100% var(--chamfer),
-      100% calc(100% - var(--s)),
-      calc(100% - var(--s)) 100%,
-      var(--s) 100%,
-      0 calc(100% - var(--s)),
-      0 var(--s)
-    );
+  .panel-body {
+    --cut-bg: var(--surface);
+    padding: 0.5rem 1.25rem 1.5rem;
   }
 
   /* Orange control block at the top of the ingredient sheet. */
   .scaler {
+    --cut-bg: var(--accent);
     display: grid;
     gap: 0.85rem;
-    margin: 0 -1.25rem 1.25rem;
     padding: 1.25rem 1.25rem 1.1rem;
-    background: var(--accent);
     font-family: var(--font-ui);
   }
 
@@ -555,39 +554,34 @@ const clientData = {
   }
 
 
-  /* Second block under the card; the small corner cuts of both form a notch at the seam. */
   .reset {
-    --s: 7px;
-    display: block;
+    --cut-bg: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
-    min-height: 3rem;
-    margin: 2px 0 0;
+    min-height: 3.5rem;
     padding: 0.75rem 1.25rem;
-    text-align: left;
     border: 0;
-    background: var(--surface);
     color: var(--ink);
     font: 500 0.74rem var(--font-mono);
     letter-spacing: 0.08em;
+    text-align: left;
     text-transform: uppercase;
     cursor: pointer;
-    clip-path: polygon(
-      var(--s) 0,
-      calc(100% - var(--s)) 0,
-      100% var(--s),
-      100% calc(100% - var(--s)),
-      calc(100% - var(--s)) 100%,
-      var(--s) 100%,
-      0 calc(100% - var(--s)),
-      0 var(--s)
-    );
-    transition:
-      background 0.2s,
-      color 0.2s;
+    transition: color 0.2s;
+  }
+
+  /* Vertical dotted grip on the right. */
+  .reset::after {
+    content: '';
+    width: 3px;
+    height: 1.4rem;
+    background: radial-gradient(circle, currentColor 1.1px, transparent 1.4px) 0 0 / 3px 5.5px repeat-y;
   }
 
   .reset:hover {
-    background: var(--accent);
+    --cut-bg: var(--accent);
     color: #fff;
   }
 
@@ -596,7 +590,15 @@ const clientData = {
   }
 
   .method {
-    max-width: 42rem;
+    --cut-bg: var(--paper);
+    min-width: 0;
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .method {
+      padding: 2rem 2.5rem 2.5rem;
+    }
   }
 
   .method > :first-child > :global(h2:first-child) {

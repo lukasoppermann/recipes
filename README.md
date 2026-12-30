@@ -17,9 +17,12 @@ Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`
 
 Add each recipe twice, in `recipes/en/` and `recipes/de/`, with the same file name. The site is served at `/en/` (default; `/` redirects there) and `/de/`, with a language switch in the header. Translation rules and a glossary are in [`docs/translation.md`](docs/translation.md). The format (ingredients, steps, scaling, photos, embedded crusts) is documented in [`docs/recipe-format.md`](docs/recipe-format.md).
 
+To keep cooking trials, see [Version history](docs/recipe-format.md#version-history). For recipes you develop in ChatGPT, see [Save from your phone](docs/recipe-format.md#save-from-your-phone).
+
 ## Browsing
 
 - Search matches the title, category and tags.
 - Category chips filter the list. Links like `/de/?category=Brot` work too.
 - Each recipe remembers its size and checkmarks in this browser, across reloads and in both languages. "Reset recipe" below the ingredients restores the original size and clears all checks.
+- While a recipe is being tested, the newest trial opens at its normal URL. In the technical design, **Version history** opens the original and saved trials, each with its own size and checkmarks. When a recipe is finalized, only the final stays on the site.
 - Tap the heart to favorite a recipe. Favorites are saved in this browser only, with no sync between devices. They are shared across languages. See them all at `/en/?show=favorites`.

@@ -113,6 +113,27 @@ Another pan recipe can embed it with `crust: <slug>`. The crust's ingredients an
 
 The build fails if the slug doesn't exist, points to a recipe that isn't a crust, or the crust embeds another crust.
 
+## Version history
+
+Save only trials you want to keep. Each is a full recipe in both languages, not a diff. The published pair in `recipes/{en,de}/<slug>.md` is still the only recipe in the index.
+
+1. Before the first trial, copy the published English and German files to `recipes/versions/<slug>/{en,de}/original.md`. Add a short `versionNote` in each language, such as `Original recipe` and `Ursprüngliches Rezept`.
+2. Save each trial to `recipes/versions/<slug>/{en,de}/YYYY-MM-DD.md` with a translated `versionNote` describing what changed or how it turned out. If you save more than one trial in a day, use `YYYY-MM-DD-02.md`, then `YYYY-MM-DD-03.md`, etc. Leave older snapshots intact.
+3. Update the published pair to match the newest trial in the same PR, without `versionNote`. Adjust relative photo paths for the file location: snapshots use `../../../images/…` instead of `../images/…`. Linked crusts and photos remain shared; the snapshot doesn't freeze those files.
+4. To finalize, replace the published pair with the trial you chose or a newly written final recipe. Add an empty `recipes/versions/<slug>/FINAL` file in the same PR. Keep all snapshots in Git. The next deploy removes their pages and Version history links. Old links stop working; this doesn't remove public Git copies or caches.
+
+The technical design exposes the archive while testing. The classic design serves the same published recipe but doesn't have a separate history view.
+
+## Save from your phone
+
+Copy the recipe from ChatGPT into [a Copilot cloud session in GitHub Mobile](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-mobile) with this repository selected. This requires Copilot cloud access. You can paste the recipe below this prompt:
+
+### Prompt 1: Save a recipe trial
+
+> Open a pull request in `lukasoppermann/recipes` to save a trial of `<recipe slug>` dated `<YYYY-MM-DD>`. Read `docs/recipe-format.md` and `docs/translation.md`. Preserve the original and existing trials, update the English and German files together, and run `npm test` and `npm run build`. Do not merge. Trial note: `<what changed and how it went>`. Here is the full recipe: …
+
+To finalize, replace the request to save a trial with `Finalize <recipe slug> using <trial ID>` or paste the full new final recipe instead. Review the PR on your phone and merge it to publish. The regular ChatGPT GitHub connection is read-only; it cannot open the PR.
+
 ## Experiments
 
 Mark what you're trying out, so the original stays visible:

@@ -40,6 +40,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Guide lines run past the screen edges; clip them so the page never scrolls sideways.
+   `hidden` is the fallback for browsers without `clip`. */
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 body {
   position: relative;
   /* Keeps the header's top margin inside the body, so the guide lines reach the top edge. */

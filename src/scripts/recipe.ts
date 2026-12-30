@@ -179,6 +179,11 @@ export function initRecipe() {
     }
   });
 
+  // Ticking any ingredient or step saves it. These boxes sit outside the scaler form.
+  document.addEventListener('change', (event) => {
+    if ((event.target as HTMLElement).matches('.ingredients input, .checklist input')) save();
+  });
+
   // Tapping a step's text toggles it, except on links.
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Static Astro site that renders the Markdown recipes in `recipes/` to https://recipes.lukasoppermann.com. Pushing to `main` deploys through GitHub Pages.
+Static Astro site that renders the Markdown recipes in `recipes/` to https://recipes.lukasoppermann.com. Pushing to `main` deploys through Vercel (`vercel.json`).
 
 - **Recipe format**: read [`docs/recipe-format.md`](docs/recipe-format.md) before adding, converting or editing anything in `recipes/`.
 - **Translation**: read [`docs/translation.md`](docs/translation.md) (rules and baking glossary) when writing or updating the English or German version of a recipe.

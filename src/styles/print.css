@@ -239,6 +239,8 @@
   }
 
   .recipe:not(#_) .checklist > li::before,
+  .recipe:not(#_) .ingredients li.added::after,
+  .recipe:not(#_) .checklist > li.added::after,
   .recipe:not(#_) .ingredients li.added > label > span::after,
   .recipe:not(#_) .checklist > li.added > .check-body > :first-child::after {
     content: none;

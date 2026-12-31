@@ -37,8 +37,6 @@ const en = {
   crust: 'Crust',
   filling: 'Filling',
   resetRecipe: 'Reset recipe',
-  cookMode: 'Cook mode',
-  cookModeHint: 'Keeps the screen on while this recipe is open',
 };
 
 export type Strings = typeof en;
@@ -76,8 +74,6 @@ const de: Strings = {
   crust: 'Boden',
   filling: 'Füllung',
   resetRecipe: 'Rezept zurücksetzen',
-  cookMode: 'Kochmodus',
-  cookModeHint: 'Hält den Bildschirm an, solange das Rezept offen ist',
 };
 
 export const ui: Record<Lang, Strings> = { en, de };

@@ -11,6 +11,7 @@ git clone -q --depth=1 --branch classic https://github.com/lukasoppermann/recipe
 
 cd "$tmp/classic"
 rm -rf recipes && cp -R "$root/recipes" recipes
+cp "$root/src/content.config.ts" src/content.config.ts
 npm ci --silent
 BASE_PATH=/classic/ ALT_BASE_PATH=/ npx astro build --silent
 rm -rf "$root/dist/classic" && mv dist "$root/dist/classic"

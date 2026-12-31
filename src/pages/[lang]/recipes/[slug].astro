@@ -374,6 +374,11 @@ const clientData = {
     font-family: var(--font-ui);
   }
 
+  /* The layout already draws the guide along the scaler's top edge. */
+  .scaler::before {
+    content: none;
+  }
+
   .scaler h2 {
     margin: 0;
   }

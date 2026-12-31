@@ -464,6 +464,16 @@ body::before {
   border-bottom: 1px solid var(--ink);
 }
 
+@media screen and (max-width: 36rem) {
+  .checklist > li {
+    grid-template-columns: auto 1fr;
+  }
+
+  .checklist > li::before {
+    content: none;
+  }
+}
+
 .checklist input[type='checkbox'],
 .ingredients input[type='checkbox'],
 .toggle input[type='checkbox'] {
@@ -534,12 +544,21 @@ body::before {
   text-decoration-thickness: 2px;
 }
 
-/* Added lines: tried out while experimenting. Orange bar plus a "new" label. */
+/* Added lines: orange bar in the gutter plus a "new" label. */
 
 .ingredients li.added,
 .checklist > li.added {
-  box-shadow: inset 3px 0 0 var(--accent);
-  padding-left: 0.6rem;
+  position: relative;
+}
+
+.ingredients li.added::after,
+.checklist > li.added::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(100% + 0.375rem);
+  width: 3px;
+  background: var(--accent);
 }
 
 .ingredients li.added > label > span::after,
@@ -577,6 +596,7 @@ body::before {
 }
 
 .ingredients li.struck > label > span,
+.ingredients li.struck .qty [data-amount],
 .checklist > li.struck del {
   text-decoration: line-through;
   text-decoration-color: var(--done);
@@ -789,12 +809,8 @@ body::before {
     text-decoration: none;
   }
 
-  .ingredients li.added,
-  .checklist > li.added {
-    padding-left: 0;
-    box-shadow: none;
-  }
-
+  .ingredients li.added::after,
+  .checklist > li.added::after,
   .ingredients li.added > label > span::after,
   .checklist > li.added > .check-body > :first-child::after {
     content: none;

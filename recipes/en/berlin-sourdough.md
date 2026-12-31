@@ -2,7 +2,7 @@
 title: Berlin Sourdough (Overnight)
 description: Wheat sourdough with a wheat-only autolyse and a cold overnight proof, for Type 550 flour.
 cardTitle: Berlin Sourdough
-cardDescription: Cold overnight proof.
+cardDescription: Airy and crusty with a bold sourdough tang.
 category: Bread
 tags: [wheat, sourdough, autolyse, overnight]
 scale:

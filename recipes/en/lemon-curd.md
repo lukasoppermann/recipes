@@ -1,7 +1,7 @@
 ---
 title: Lemon Curd (Light)
 description: Fresh, tangy lemon curd with less butter.
-cardDescription: Tangy, with less butter.
+cardDescription: Bright, tangy and silky smooth.
 category: Curds
 tags: [lemon, curd, topping, cheesecake]
 scale:

@@ -2,7 +2,7 @@
 title: Mild Penne Rigate all’Arrabbiata
 description: A kid-friendly version with bold tomato and garlic flavour and just a hint of heat.
 cardTitle: Mild Penne Arrabbiata
-cardDescription: Tomato, garlic, gentle heat.
+cardDescription: Rich tomato and garlic, barely spicy.
 category: Pasta
 tags: [penne, tomatoes, garlic, arrabbiata]
 scale:

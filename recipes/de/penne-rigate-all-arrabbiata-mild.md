@@ -2,7 +2,7 @@
 title: Penne Rigate all’Arrabbiata – mild
 description: Kinderfreundliche Variante mit kräftigem Tomaten- und Knoblauchgeschmack und minimaler Schärfe.
 cardTitle: Milde Penne Arrabbiata
-cardDescription: Tomate, Knoblauch, mild.
+cardDescription: Tomatig, würzig, kaum scharf.
 category: Pasta
 tags: [penne, tomaten, knoblauch, arrabbiata]
 scale:

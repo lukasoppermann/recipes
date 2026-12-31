@@ -1,7 +1,7 @@
 ---
 title: Lemon Curd (Light)
 description: Frischer, säuerlicher Lemon Curd mit reduziertem Butteranteil.
-cardDescription: Säuerlich, mit weniger Butter.
+cardDescription: Frisch, säuerlich und seidig glatt.
 category: Curds
 tags: [zitrone, curd, topping, cheesecake]
 scale:

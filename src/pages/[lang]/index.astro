@@ -281,7 +281,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 
   .card:has(:global(.fav[aria-pressed='true'])) {
     --top: var(--accent);
-    --bottom: color-mix(in srgb, var(--accent) 86%, #000);
+    --bottom: var(--accent);
   }
 
   /* Subgrid keeps tops and bottoms the same height across a row, so figures line up. */

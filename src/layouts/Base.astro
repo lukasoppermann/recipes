@@ -3,6 +3,9 @@ import '@fontsource-variable/fraunces/wght.css';
 import '@fontsource-variable/inter-tight/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
+// Print styles live on main (src/styles/print.css); its scripts/build-classic.sh copies them in at deploy.
+// The glob loads the file when present, so a build of this branch alone works, just without print styles.
+import.meta.glob('../styles/print.css', { eager: true });
 import Loaf from '../components/Loaf.astro';
 import { LANGS, LANG_NAMES, href, ui, type Lang } from '../lib/i18n';
 

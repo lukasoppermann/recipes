@@ -222,9 +222,11 @@ const clientData = {
 <script>
   import { initFavoriteButtons } from '../../../scripts/favorites';
   import { initRecipe } from '../../../scripts/recipe';
+  import { initCookMode } from '../../../scripts/cook-mode';
 
   initFavoriteButtons();
   initRecipe();
+  initCookMode();
 </script>
 
 <style>
@@ -626,7 +628,7 @@ const clientData = {
     content: '';
     width: 3px;
     height: 1.4rem;
-    background: radial-gradient(circle, currentColor 1.1px, transparent 1.4px) 0 0 / 3px 5.5px repeat-y;
+    background: radial-gradient(circle, currentColor 1.1px, transparent 1.4px) 0 0 / 3px 5.5px space;
   }
 
   .reset:hover {

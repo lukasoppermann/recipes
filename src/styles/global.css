@@ -427,3 +427,107 @@ main {
 .site-footer a {
   color: var(--muted, inherit);
 }
+
+/* Paper: black on white, no photos, and empty checkboxes. */
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  :root {
+    --paper: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #000;
+    --line: #999;
+    --accent: #000;
+    --accent-soft: #fff;
+    --done: #000;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .site-header,
+  .site-footer,
+  .prose img,
+  .prose p:has(> img) em,
+  .checklist > li.struck,
+  .ingredients li.struck {
+    display: none;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .prose h2 {
+    margin: 6mm 0 2mm;
+  }
+
+  .checklist > li {
+    padding: 1.5mm 0;
+    border-bottom-style: solid;
+    break-inside: avoid;
+  }
+
+  .checklist input[type='checkbox'],
+  .ingredients input[type='checkbox'] {
+    width: 3.5mm;
+    height: 3.5mm;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+  }
+
+  .checklist input::after,
+  .ingredients input::after {
+    display: none;
+  }
+
+  .checklist input:checked + .check-body,
+  .ingredients input:checked + span {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .prose blockquote {
+    border-left-width: 1px;
+    border-radius: 0;
+    background: none;
+  }
+
+  .prose table {
+    display: table;
+    overflow-wrap: anywhere;
+  }
+
+  .prose th,
+  .prose td {
+    white-space: normal;
+  }
+
+  .prose tr {
+    break-inside: avoid;
+  }
+}

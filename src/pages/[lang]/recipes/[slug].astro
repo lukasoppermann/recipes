@@ -175,6 +175,7 @@ const clientData = {
             )
           }
         </form>
+        <p class="print-scale" id="print-scale"></p>
 
         {
           crust && (
@@ -546,5 +547,65 @@ const clientData = {
 
   .component :global(h2) {
     font-size: 1.15rem;
+  }
+
+  .print-scale {
+    display: none;
+  }
+
+  /* Paper: one column, title then ingredients then method, no controls. */
+  @media print {
+    .hero {
+      padding: 0 0 2mm;
+    }
+
+    h1 {
+      font-size: 24pt;
+      view-transition-name: none;
+    }
+
+    .lede {
+      margin-top: 2mm;
+      font-size: 11pt;
+    }
+
+    .tags,
+    .title-row :global(.fav),
+    .scaler > :not(h2),
+    .reset {
+      display: none;
+    }
+
+    .layout,
+    .scaler {
+      display: block;
+    }
+
+    .panel,
+    .scaler {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .panel {
+      background: none;
+      box-shadow: none;
+    }
+
+    .scaler h2 {
+      margin: 6mm 0 1mm;
+    }
+
+    .print-scale {
+      display: block;
+      margin: 0 0 2mm;
+      font: 500 9pt/1.4 var(--font-ui);
+    }
+
+    .method {
+      max-width: none;
+      margin-top: 6mm;
+    }
   }
 </style>

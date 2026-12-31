@@ -97,4 +97,20 @@ const { groups, scaleGroup, heading, lang } = Astro.props;
     display: inline-block;
     transition: opacity 0.2s;
   }
+
+  @media print {
+    label {
+      padding: 1.2mm 0;
+    }
+
+    .ingredients li {
+      border-bottom-style: solid;
+      break-inside: avoid;
+    }
+
+    .block-heading,
+    .group-heading {
+      break-after: avoid;
+    }
+  }
 </style>

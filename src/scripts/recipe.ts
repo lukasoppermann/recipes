@@ -107,6 +107,19 @@ export function initRecipe() {
     }
   }
 
+  // One text line for paper, since the form itself isn't printed. Only set from valid input.
+  const printScale = $('print-scale');
+  const units: Record<string, string> = { amount: data.by === 'grams' ? '\u00a0g' : '', diameter: '\u00a0cm', count: '' };
+  function syncPrintScale() {
+    if (!printScale) return;
+    const parts = fields.map((field) => {
+      const label = form.querySelector(`label[for="${field.id}"]`)?.textContent?.trim();
+      return `${label}: ${formatAmount(Number(field.value.replace(',', '.')), data.lang)}${units[field.id]}`;
+    });
+    if (border?.checked) parts.push(border.nextElementSibling!.textContent!.trim());
+    printScale.textContent = parts.join(' · ');
+  }
+
   function update() {
     syncAffixes();
     const f = factors();
@@ -115,6 +128,7 @@ export function initRecipe() {
       const factor = el.dataset.group === 'crust' ? f.crust : f.main;
       el.textContent = formatAmount(Number(el.dataset.amount) * factor, data.lang);
     }
+    syncPrintScale();
   }
 
   const fields = [amount, diameter, count].filter((f): f is HTMLInputElement => f !== null);

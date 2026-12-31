@@ -275,6 +275,10 @@
     text-decoration: none;
   }
 
+  .recipe:not(#_) .strike {
+    background: none;
+  }
+
   .recipe:not(#_) .check-body ul {
     padding-left: 1.1em;
     list-style: square;

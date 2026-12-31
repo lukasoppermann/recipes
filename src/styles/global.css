@@ -799,12 +799,25 @@ body::before {
   list-style: square;
 }
 
-.checklist input:checked + .check-body,
-.ingredients input:checked + span {
+/* Checked ingredients and steps: the strikethrough is a bar drawn left to right, line by line. */
+.strike {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 55% / 0% 2px;
+  transition: background-size 250ms var(--ease);
+}
+
+.ingredients input + span,
+.checklist input + .check-body {
+  transition: color 250ms var(--ease);
+}
+
+.ingredients input:checked + span,
+.checklist input:checked + .check-body {
   color: var(--done);
-  text-decoration: line-through;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+}
+
+.ingredients input:checked + span .strike,
+.checklist input:checked + .check-body .strike {
+  background-size: 100% 2px;
 }
 
 /* Added lines: orange bar in the gutter plus a "new" label. */
@@ -859,7 +872,6 @@ body::before {
 }
 
 .ingredients li.struck > label > span,
-.ingredients li.struck .qty [data-amount],
 .checklist > li.struck del {
   text-decoration: line-through;
   text-decoration-color: var(--done);

@@ -96,6 +96,25 @@ export function formatAmount(value: number, lang: 'en' | 'de' = 'en'): string {
   return lang === 'de' ? String(rounded).replace('.', ',') : String(rounded);
 }
 
+/** Metric weights and volumes read as decimals; counts, spoons and pinches read as fractions. */
+export function usesFractions(unit: string): boolean {
+  return !/^(m?g|kg|[mcd]?l)$/i.test(unit.trim());
+}
+
+const FRACTIONS: [number, string][] = [[1 / 4, '¼'], [1 / 3, '⅓'], [1 / 2, '½'], [2 / 3, '⅔'], [3 / 4, '¾']];
+
+/** Rounds to the nearest common fraction: 0.5 → "½", 1.7 → "1⅔". Values that would round to 0 keep a decimal. */
+export function formatFraction(value: number, lang: 'en' | 'de' = 'en'): string {
+  if (!Number.isFinite(value)) return '–';
+  if (value >= 10) return formatAmount(value, lang);
+  let whole = Math.floor(value);
+  const [part, glyph] = [[0, ''] as [number, string], ...FRACTIONS, [1, ''] as [number, string]].reduce((best, option) =>
+    Math.abs(value - whole - option[0]) < Math.abs(value - whole - best[0]) ? option : best);
+  if (part === 1) whole += 1;
+  if (whole === 0 && !glyph) return formatAmount(value, lang);
+  return `${whole || ''}${glyph}`;
+}
+
 export function isPositiveNumber(value: number): boolean {
   return Number.isFinite(value) && value > 0;
 }

@@ -76,7 +76,9 @@ test('checklist steps render linked amounts and exact portions while retaining p
   rehypeChecklist()(tree, file);
   const item = tree.children![1].children![0];
   assert.equal(item.properties?.dataRecipeTimer, 600);
-  assert.deepEqual(item.children![1].children, [
+  const [strike] = item.children![1].children!;
+  assert.deepEqual(strike.properties?.className, ['strike']);
+  assert.deepEqual(strike.children, [
     text('Add '),
     { ...el('span', text('200')), properties: { dataAmount: 200 } },
     text('\u202fg'),
@@ -85,6 +87,19 @@ test('checklist steps render linked amounts and exact portions while retaining p
     text('\u202fg'),
     text(' Wasser.'),
   ]);
+});
+
+test('step text, paragraphs and sub-bullets get strike wrappers; image-only lines do not', () => {
+  const tree = steps(el('li',
+    el('p', text('Shape the dough.')),
+    el('p', { type: 'element', tagName: 'img', properties: { src: 'a.jpg' }, children: [] }),
+    el('ul', el('li', text('Keep it taut.'))),
+  ));
+  rehypeChecklist()(tree, { path: '/en/bread.md' });
+  const [shape, image, details] = tree.children![1].children![0].children![1].children!;
+  assert.equal(shape.children![0].properties?.className?.toString(), 'strike');
+  assert.equal(image.children![0].tagName, 'img');
+  assert.equal(details.children![0].children![0].properties?.className?.toString(), 'strike');
 });
 
 test('invalid inline amounts fail with step context instead of silently scaling the wrong quantity', () => {

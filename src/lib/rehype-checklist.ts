@@ -1,7 +1,7 @@
 // Turns ordered/unordered lists under a "## Steps" heading into checklists.
 // Other lists in the recipe stay untouched.
 
-import { formatAmount, parseIngredient } from './scale.ts';
+import { formatAmount, formatFraction, parseIngredient, usesFractions } from './scale.ts';
 
 interface Node {
   type: string;
@@ -102,11 +102,12 @@ function inlineAmounts(node: Node, file: RecipeFile | undefined, lang: 'en' | 'd
     }
 
     const amount = portion ? written.amount : ingredient.amount;
+    const fraction = usesFractions(ingredient.unit);
     children.splice(i, 3, {
       type: 'element',
       tagName: 'span',
-      properties: { dataAmount: amount },
-      children: [{ type: 'text', value: formatAmount(amount, lang) }],
+      properties: { dataAmount: amount, ...(fraction && { dataFraction: true }) },
+      children: [{ type: 'text', value: fraction ? formatFraction(amount, lang) : formatAmount(amount, lang) }],
     }, ...(ingredient.unit ? [{ type: 'text', value: `\u202f${ingredient.unit}` }] : []));
   }
 }
@@ -125,6 +126,31 @@ function isWrappedIn(item: Node, tagName: 'del' | 'ins'): boolean {
 }
 
 let documents = 0;
+
+const BLOCK = new Set(['p', 'ul', 'ol', 'li', 'div', 'figure', 'blockquote', 'table', 'pre', 'h3', 'h4', 'h5', 'h6', 'hr']);
+const isInline = (node: Node) => !(node.type === 'element' && BLOCK.has(node.tagName ?? ''));
+
+/** Wraps each run of step text in `span.strike`, so a checked step's strikethrough can be drawn as a bar. Images stay unwrapped. */
+function wrapStrike(nodes: Node[]): Node[] {
+  const out: Node[] = [];
+  let run: Node[] = [];
+  const flush = () => {
+    if (run.some((n) => n.type !== 'comment' && !isBlank(n) && n.tagName !== 'img')) {
+      out.push({ type: 'element', tagName: 'span', properties: { className: ['strike'] }, children: run });
+    } else out.push(...run);
+    run = [];
+  };
+  for (const node of nodes) {
+    if (isInline(node)) {
+      run.push(node);
+      continue;
+    }
+    flush();
+    out.push({ ...node, children: wrapStrike(node.children ?? []) });
+  }
+  flush();
+  return out;
+}
 
 export function rehypeChecklist() {
   return (tree: Node, file?: RecipeFile) => {
@@ -169,7 +195,7 @@ export function rehypeChecklist() {
               type: 'element',
               tagName: 'div',
               properties: { id: `${id}-text`, className: ['check-body'] },
-              children: item.children ?? [],
+              children: wrapStrike(item.children ?? []),
             },
           ],
         };

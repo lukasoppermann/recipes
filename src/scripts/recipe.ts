@@ -1,6 +1,7 @@
 import {
   crustFactor,
   formatAmount,
+  formatFraction,
   isPositiveInteger,
   isPositiveNumber,
   panFactor,
@@ -131,7 +132,8 @@ export function initRecipe() {
     const f = factors();
     if (!f) return;
     for (const { el, isCrust } of amounts) {
-      el.textContent = formatAmount(Number(el.dataset.amount) * (isCrust ? f.crust : f.main), data.lang);
+      const value = Number(el.dataset.amount) * (isCrust ? f.crust : f.main);
+      el.textContent = el.dataset.fraction === undefined ? formatAmount(value, data.lang) : formatFraction(value, data.lang);
     }
     syncPrintScale();
   }

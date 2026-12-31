@@ -89,10 +89,10 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
               </span>
             </span>
             <span class="card-bottom cut">
-              <span class="card-copy">
-                <span class="card-meta">{r.data.category}</span>
-                {(r.data.cardDescription ?? r.data.description) && <>{' '}{r.data.cardDescription ?? r.data.description}</>}
-              </span>
+              <span class="card-meta">{r.data.category}</span>
+              {(r.data.cardDescription ?? r.data.description) && (
+                <span class="card-desc">{r.data.cardDescription ?? r.data.description}</span>
+              )}
             </span>
           </a>
           <FavoriteButton slug={r.slug} title={r.data.title} label={t.favorite} />
@@ -312,7 +312,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   }
 
   .card-title,
-  .card-copy {
+  .card-desc {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -359,12 +359,14 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   }
 
   .card-meta {
+    display: block;
+    margin-bottom: 0.35rem;
     font: 600 0.7rem/1.3 var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  .card-copy {
+  .card-desc {
     font-size: 0.875rem;
     line-height: 1.4;
     overflow-wrap: anywhere;
@@ -419,7 +421,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
       width: 48%;
     }
 
-    .card-copy {
+    .card-desc {
       font-size: 0.8125rem;
     }
 

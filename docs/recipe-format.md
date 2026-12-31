@@ -94,6 +94,8 @@ Numbers written in step text never scale. Keep every quantity the cook needs in 
 
 Lists outside the steps section stay normal lists.
 
+Do not add a separate timeline or schedule table to a recipe. Keep timing guidance in the relevant steps.
+
 ## Scaling
 
 Each recipe picks one mode. The category never decides it.

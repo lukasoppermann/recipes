@@ -6,7 +6,10 @@ const testTimerId = 'test-timer';
 const icons = {
   play: 'M8 5v14l11-7z',
   pause: 'M9 5v14m6-14v14',
-  reset: 'M3 12a9 9 0 1 1 9 9M3 6v6h6',
+  reset: [
+    'M3.84033 8.20357C4.59119 6.58966 5.80376 5.23464 7.32472 4.30986C8.84568 3.38509 10.6067 2.9321 12.3851 3.00818C14.1635 3.08426 15.8794 3.68599 17.3158 4.73728C18.7523 5.78856 19.8447 7.24219 20.455 8.91434C21.0652 10.5865 21.166 12.402 20.7444 14.1314C20.3228 15.8608 19.3979 17.4264 18.0866 18.6301C16.7753 19.8338 15.1365 20.6217 13.3774 20.894C11.6183 21.1663 9.81798 20.9109 8.20406 20.1601',
+    'M3 3V9H9',
+  ],
 };
 
 function button(text: string, icon?: keyof typeof icons) {
@@ -20,9 +23,12 @@ function button(text: string, icon?: keyof typeof icons) {
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(ns, 'path');
-  path.setAttribute('d', icons[icon]);
-  svg.append(path);
+  const paths = icon === 'reset' ? icons.reset : [icons[icon]];
+  for (const d of paths) {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
   el.append(svg);
   el.className = 'timer-icon';
   el.setAttribute('aria-label', text);

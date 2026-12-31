@@ -585,8 +585,19 @@ body::before {
   gap: 0.4rem 0.6rem;
   min-width: 0;
   padding: 0.25rem 0 0.5rem;
-  border-bottom: 1px solid var(--rule-soft);
+  border-bottom: 1px solid transparent;
   color: var(--ink);
+  position: relative;
+}
+
+.recipe-timer::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--rule-soft);
+  transform-origin: right center;
+  pointer-events: none;
 }
 
 #test-timer {
@@ -600,10 +611,11 @@ body::before {
 }
 
 .recipe-timer:is([data-status='running'], [data-status='paused']) {
-  --timer-inset: 0.6rem;
+  --timer-inset: 0.85rem;
   --timer-slide: calc(var(--check-size, 0rem) + var(--check-gap, 0rem) - var(--timer-inset));
   grid-column: 2 / -1;
   padding: var(--timer-inset);
+  isolation: isolate;
 }
 
 @media screen and (max-width: 36rem) {
@@ -612,9 +624,23 @@ body::before {
   }
 }
 
-.recipe-timer[data-status='running'] {
-  background: var(--accent);
-  border-bottom-color: var(--accent);
+.recipe-timer:is([data-status='running'], [data-status='paused'])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(45deg, transparent calc(var(--chamfer) * 0.7072), var(--accent) 0);
+  opacity: 0;
+}
+
+.recipe-timer[data-status='running']::after {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.recipe-timer[data-status='running']::before {
+  opacity: 1;
 }
 
 .recipe-timer[data-status='finished'] {
@@ -699,8 +725,12 @@ body::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .recipe-timer {
-    transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+  .recipe-timer::after {
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+  }
+
+  .recipe-timer::before {
+    transition: opacity 200ms var(--ease);
   }
 
   .recipe-timer :is(.timer-countdown, .timer-status, .timer-toggle) {

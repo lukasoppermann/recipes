@@ -574,6 +574,46 @@ body::before {
   margin-bottom: 0;
 }
 
+.recipe-timer {
+  grid-column: -2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.timer-countdown {
+  font: 600 1rem var(--font-mono);
+}
+
+.recipe-timer[data-status='finished'] .timer-countdown {
+  color: var(--danger);
+}
+
+.recipe-timer button {
+  min-height: 2rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: inherit;
+  font: 500 0.82rem var(--font-ui);
+  cursor: pointer;
+}
+
+.recipe-timer button:hover {
+  background: var(--accent-soft);
+}
+
+.recipe-timer .timer-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font: 500 0.78rem/1.35 var(--font-ui);
+}
+
 .check-body ul {
   padding-left: 1.1em;
   list-style: square;

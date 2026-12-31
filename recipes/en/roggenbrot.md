@@ -45,7 +45,7 @@ A cooked flour paste that keeps wholegrain breads moist: 1 part flour to 3–5 p
 1. Pour the hot water into the bowl, add the flour and salt, and put the sourdough and the Kochstück on top.
 2. Mix quickly by hand until you have a sticky, medium-firm dough (dough temperature about 30–32 °C).
 3. Every flour absorbs a different amount of water, so start with 10–30 g less water and add more until the dough has the consistency described.
-4. Cover the dough so it doesn't dry out and let it rest for 30 minutes at room temperature (about 20 °C).
+4. Cover the dough so it doesn't dry out and let it rest for 30 minutes at room temperature (about 20 °C). <!-- timer:30m -->
    - During this time the dough should rise a little (small air bubbles inside the dough).
 5. On a floured work surface, shape it into a boule without pressing.
    - Work your palm under the dough all the way around, lifting it slightly up towards the middle and pressing it down a little, until the underside is a smooth ball.

@@ -98,6 +98,15 @@ Lists outside the steps section stay normal lists.
 
 Do not add a separate timeline or schedule table to a recipe. Keep timing guidance in the relevant steps.
 
+For an exact wait, add a hidden marker at the end of the step's main text:
+
+```markdown
+1. Cover the dough.
+2. Let it rest for 30 minutes. <!-- timer:30m -->
+```
+
+Use one timer per step, with a whole number of seconds (`s`), minutes (`m`) or hours (`h`), up to 7 days. Put the same marker on the same step in both languages. Keep the written duration: Classic, print and readers without JavaScript only get the recipe text. Don't mark time ranges or crossed-out alternatives.
+
 ## Scaling
 
 Each recipe picks one mode. The category never decides it.

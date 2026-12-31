@@ -59,6 +59,7 @@
   .recipe:not(#_) .fav,
   .recipe:not(#_) .scaler > :not(h2),
   .recipe:not(#_) .reset,
+  .recipe:not(#_) .recipe-timer,
   .recipe:not(#_) img,
   .recipe:not(#_) .prose p:has(> img) em,
   .recipe:not(#_) .checklist > li.struck,

@@ -1,0 +1,46 @@
+export type Timer =
+  | { status: 'running'; startedAt: number; deadline: number }
+  | { status: 'paused'; startedAt: number; remaining: number }
+  | { status: 'finished'; startedAt: number; finishedAt: number };
+
+export function expireTimer(timer: Timer, now: number): Timer {
+  if (timer.status !== 'running' || now < timer.deadline) return timer;
+  return { status: 'finished', startedAt: timer.startedAt, finishedAt: timer.deadline };
+}
+
+export function timerRemaining(timer: Timer | undefined, duration: number, now: number): number {
+  if (!timer) return duration;
+  if (timer.status === 'running') return Math.max(0, timer.deadline - now);
+  return timer.status === 'paused' ? timer.remaining : 0;
+}
+
+export function changeTimer(
+  timer: Timer | undefined,
+  action: 'play' | 'pause' | 'reset',
+  duration: number,
+  now: number,
+): Timer | undefined {
+  const current = timer && expireTimer(timer, now);
+  if (action === 'play' && (!current || current.status === 'paused')) {
+    return {
+      status: 'running',
+      startedAt: current?.startedAt ?? now,
+      deadline: now + timerRemaining(current, duration, now),
+    };
+  }
+  if (action === 'pause' && current?.status === 'running') {
+    return { status: 'paused', startedAt: current.startedAt, remaining: current.deadline - now };
+  }
+  if (action === 'reset' && current?.status === 'paused') return undefined;
+  return current;
+}
+
+export function isSavedTimer(value: unknown): value is Timer {
+  if (!value || typeof value !== 'object') return false;
+  const { status, startedAt, deadline, remaining, finishedAt } = value as Record<string, unknown>;
+  const isTime = (n: unknown): n is number => typeof n === 'number' && n >= 0 && n <= 8.64e15;
+  if (!isTime(startedAt)) return false;
+  if (status === 'running') return isTime(deadline) && deadline > startedAt;
+  if (status === 'paused') return isTime(remaining) && remaining > 0;
+  return status === 'finished' && isTime(finishedAt) && finishedAt > startedAt;
+}

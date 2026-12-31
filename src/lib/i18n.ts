@@ -34,6 +34,18 @@ const en = {
   crust: 'Crust',
   filling: 'Filling',
   resetRecipe: 'Reset recipe',
+  timer: {
+    label: 'Timer',
+    start: 'Start',
+    pause: 'Pause',
+    resume: 'Resume',
+    reset: 'Reset timer',
+    silence: 'Silence alarm',
+    started: 'Started',
+    paused: 'Paused',
+    finished: 'Finished',
+    soundUnavailable: 'Alarm sound unavailable',
+  },
 };
 
 export type Strings = typeof en;
@@ -68,6 +80,18 @@ const de: Strings = {
   crust: 'Boden',
   filling: 'Füllung',
   resetRecipe: 'Rezept zurücksetzen',
+  timer: {
+    label: 'Timer',
+    start: 'Starten',
+    pause: 'Pausieren',
+    resume: 'Fortsetzen',
+    reset: 'Timer zurücksetzen',
+    silence: 'Alarm stoppen',
+    started: 'Gestartet',
+    paused: 'Pausiert',
+    finished: 'Abgelaufen',
+    soundUnavailable: 'Alarmton nicht verfügbar',
+  },
 };
 
 export const ui: Record<Lang, Strings> = { en, de };

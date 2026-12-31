@@ -8,6 +8,8 @@ import {
   type CrustPan,
   type Pan,
 } from '../lib/scale';
+import type { Timer } from '../lib/timer';
+import { initRecipeTimers } from './recipe-timers';
 
 interface RecipeData {
   slug: string;
@@ -33,11 +35,12 @@ function readNumber(input: HTMLInputElement, integer: boolean): number | null {
   return ok ? value : null;
 }
 
-// Scaler inputs and checkmarks per recipe, kept in this browser across reloads.
+// Scaler inputs, checkmarks and timers per recipe, kept in this browser across reloads.
 // Keyed by slug, so switching language keeps the same state.
 interface SavedState {
   inputs: Record<string, string | boolean>;
   checks: number[];
+  timers?: Record<string, Timer>;
 }
 
 const stateKey = (slug: string) => `recipes:state:v1:${slug}`;
@@ -133,17 +136,21 @@ export function initRecipe() {
 
   const fields = [amount, diameter, count].filter((f): f is HTMLInputElement => f !== null);
   const checkboxes = () => [...document.querySelectorAll<HTMLInputElement>('.ingredients input, .checklist input')];
+  const timers = initRecipeTimers(data.lang, save);
 
   function save() {
     const inputs: SavedState['inputs'] = Object.fromEntries(fields.map((f) => [f.id, f.value]));
     if (border) inputs.border = border.checked;
     const checks = checkboxes().flatMap((box, i) => (box.checked ? [i] : []));
-    writeState(data.slug, { inputs, checks });
+    writeState(data.slug, { inputs, checks, timers: timers.states });
   }
 
   function restore() {
     const saved = readState(data.slug);
-    if (!saved) return;
+    if (!saved) {
+      timers.reset();
+      return;
+    }
     for (const field of fields) {
       const value = saved.inputs?.[field.id];
       if (typeof value === 'string' && value) field.value = value;
@@ -152,6 +159,7 @@ export function initRecipe() {
     const boxes = checkboxes();
     for (const box of boxes) box.checked = false;
     for (const i of saved.checks) if (boxes[i] && !boxes[i].disabled) boxes[i].checked = true;
+    timers.restore(saved.timers);
   }
 
   form.addEventListener('input', () => {
@@ -185,6 +193,7 @@ export function initRecipe() {
     }
     if (border) border.checked = border.defaultChecked;
     for (const box of checkboxes()) box.checked = false;
+    timers.reset();
     update();
     try {
       localStorage.removeItem(stateKey(data.slug));
@@ -193,9 +202,13 @@ export function initRecipe() {
     }
   });
 
-  // Ticking any ingredient or step saves it. These boxes sit outside the scaler form.
+  function onCheck(box: HTMLInputElement) {
+    if (!timers.checked(box)) save();
+  }
+
   document.addEventListener('change', (event) => {
-    if ((event.target as HTMLElement).matches('.ingredients input, .checklist input')) save();
+    const box = event.target;
+    if (box instanceof HTMLInputElement && box.matches('.ingredients input, .checklist input')) onCheck(box);
   });
 
   // Tapping a step's text toggles it, except on links.
@@ -206,7 +219,7 @@ export function initRecipe() {
     const box = body.previousElementSibling as HTMLInputElement | null;
     if (box?.type === 'checkbox' && !box.disabled) {
       box.checked = !box.checked;
-      save();
+      onCheck(box);
     }
   });
 

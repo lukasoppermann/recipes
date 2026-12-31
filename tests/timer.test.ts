@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { rehypeChecklist } from '../src/lib/rehype-checklist.ts';
+import { changeTimer, expireTimer, isSavedTimer, timerRemaining } from '../src/lib/timer.ts';
+
+test('pause freezes the countdown, resume keeps the start time, and only paused timers reset', () => {
+  const started = changeTimer(undefined, 'play', 30_000, 1000)!;
+  assert.equal(changeTimer(started, 'reset', 30_000, 11_000), started);
+  const paused = changeTimer(started, 'pause', 30_000, 11_000)!;
+  assert.equal(timerRemaining(paused, 30_000, 70_000), 20_000);
+  assert.equal(changeTimer(paused, 'reset', 30_000, 70_000), undefined);
+  const resumed = changeTimer(paused, 'play', 30_000, 70_000)!;
+  assert.deepEqual(expireTimer(resumed, 90_000), { status: 'finished', startedAt: 1000, finishedAt: 90_000 });
+});
+
+test('an overdue saved timer records its deadline and remains finished regardless of controls', () => {
+  const saved: unknown = JSON.parse('{"status":"running","startedAt":1000,"deadline":31000}');
+  assert.ok(isSavedTimer(saved));
+  assert.equal(expireTimer(saved, 30_999), saved);
+  const finished = expireTimer(saved, 65_000);
+  assert.deepEqual(finished, { status: 'finished', startedAt: 1000, finishedAt: 31_000 });
+  assert.equal(changeTimer(saved, 'pause', 30_000, 65_000)?.status, 'finished');
+  for (const action of ['play', 'pause', 'reset'] as const) {
+    assert.equal(changeTimer(finished, action, 30_000, 65_000), finished);
+  }
+  assert.equal(isSavedTimer({ status: 'running', startedAt: 1000 }), false);
+});
+
+type Node = Parameters<ReturnType<typeof rehypeChecklist>>[0];
+const el = (tagName: string, ...children: Node[]): Node => ({ type: 'element', tagName, children });
+const text = (value: string): Node => ({ type: 'text', value });
+const raw = (value: string): Node => ({ type: 'raw', value });
+const marker = (duration: string): Node => raw(`<!-- timer:${duration} -->`);
+const steps = (...items: Node[]): Node => ({
+  type: 'root',
+  children: [el('h2', text('Steps')), el('ol', ...items)],
+});
+
+test('timer markers leave step text and experiment status intact', () => {
+  const tree = steps(
+    el('li', el('p', raw('<ins>'), text('Rest'), raw('</ins>'), marker('30m'))),
+    el('li', el('del', text('Rest longer')), { type: 'comment', value: ' timer:1h ' }),
+  );
+  rehypeChecklist()(tree, { path: '/en/bread.md' });
+  const [active, struck] = tree.children![1].children!;
+  assert.equal(active.properties?.dataRecipeTimer, 1800);
+  assert.deepEqual(active.properties?.className, ['added']);
+  assert.ok(!JSON.stringify(active).includes('timer:30m'));
+  assert.equal(struck.properties?.dataRecipeTimer, undefined);
+  assert.equal(struck.children![0].properties?.disabled, true);
+});
+
+test('invalid or duplicate timer markers fail with step context', () => {
+  const transform = rehypeChecklist();
+  for (const markers of [[marker('0m')], [marker('169h')], [marker('1m'), marker('10s')]]) {
+    assert.throws(() => transform(steps(el('li', text('Rest'), ...markers)), { path: '/en/bread.md' }), /bread\.md, step 1:/);
+  }
+});

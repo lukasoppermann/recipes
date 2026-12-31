@@ -1,7 +1,7 @@
 ---
 import type { Lang } from '../lib/i18n';
 import type { Ingredient } from '../lib/scale';
-import { formatAmount } from '../lib/scale';
+import { formatAmount, formatFraction, usesFractions } from '../lib/scale';
 
 interface Props {
   groups: { title: string | null; items: Ingredient[] }[];
@@ -25,11 +25,12 @@ const { groups, scaleGroup, heading, lang } = Astro.props;
               <label>
                 <input type="checkbox" autocomplete="off" disabled={item.struck} />
                 <span>
+                  <span class="strike">
                   {item.kind === 'amount' ? (
                     <>
                       <span class="qty">
-                        <span data-amount={item.amount} data-group={scaleGroup}>
-                          {formatAmount(item.amount, lang)}
+                        <span data-amount={item.amount} data-group={scaleGroup} data-fraction={usesFractions(item.unit) || undefined}>
+                          {usesFractions(item.unit) ? formatFraction(item.amount, lang) : formatAmount(item.amount, lang)}
                         </span>
                         {item.unit && `\u202f${item.unit}`}
                       </span>{' '}
@@ -38,6 +39,7 @@ const { groups, scaleGroup, heading, lang } = Astro.props;
                   ) : (
                     item.text
                   )}
+                  </span>
                 </span>
               </label>
             </li>
@@ -115,7 +117,6 @@ const { groups, scaleGroup, heading, lang } = Astro.props;
   }
 
   .qty [data-amount] {
-    display: inline-block;
     transition: opacity 0.2s;
   }
 </style>

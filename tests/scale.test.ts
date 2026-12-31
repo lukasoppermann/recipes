@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { findLinkErrors, findTranslationErrors, type LinkableRecipe, type TranslatableRecipe } from '../src/lib/links.ts';
 import { rehypeChecklist } from '../src/lib/rehype-checklist.ts';
-import { crustFactor, formatAmount, panFactor, parseIngredient, ratioFactor } from '../src/lib/scale.ts';
+import { crustFactor, formatAmount, formatFraction, panFactor, parseIngredient, ratioFactor, usesFractions } from '../src/lib/scale.ts';
 
 const close = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} ≠ ${expected}`);
 
@@ -51,6 +51,21 @@ test('rounding keeps small amounts fractional', () => {
   assert.equal(formatAmount(1.25), '1.3');
   assert.equal(formatAmount(0.375), '0.38');
   assert.equal(formatAmount(1.25, 'de'), '1,3');
+});
+
+test('counts, spoons and pinches show common fractions; metric units keep decimals', () => {
+  assert.equal(usesFractions(''), true);
+  assert.equal(usesFractions('tsp'), true);
+  assert.equal(usesFractions('Msp.'), true);
+  assert.equal(usesFractions('g'), false);
+  assert.equal(usesFractions('ml'), false);
+  assert.equal(usesFractions('L'), false);
+  assert.equal(formatFraction(0.5), '½');
+  assert.equal(formatFraction(0.25), '¼');
+  assert.equal(formatFraction(1.7), '1⅔');
+  assert.equal(formatFraction(2), '2');
+  assert.equal(formatFraction(2.9), '3');
+  assert.equal(formatFraction(0.05, 'de'), '0,05');
 });
 
 const recipe = (id: string, data: LinkableRecipe['data']): LinkableRecipe => ({ id, data });

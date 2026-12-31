@@ -1,0 +1,329 @@
+/* Print layout for recipe pages, shared by both designs.
+   The classic design (branch `classic`) has no copy: scripts/build-classic.sh copies this file in at deploy.
+   Edit print styles only here.
+
+   Recipe rules start with `.recipe:not(#_)`. The never-matching ID adds ID-level specificity, so print
+   always wins over either design's (scoped) screen styles, whatever order the stylesheets load in. */
+
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  html:root {
+    --paper: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #000;
+    --done: #000;
+    --rule-soft: #999;
+    --accent: #000;
+    --accent-soft: #fff;
+    --font-text: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-ui: var(--font-text);
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html body {
+    min-height: 0;
+    background: #fff;
+    font: 10.5pt/1.45 var(--font-text);
+    font-feature-settings: 'ss01', 'tnum' 0;
+  }
+
+  html body::before,
+  body .site-header,
+  body .site-footer {
+    display: none;
+  }
+
+  body main {
+    width: auto;
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Page layout: one column, title then ingredients then method, no controls. */
+
+  .recipe:not(#_) .guides::before,
+  .recipe:not(#_) .guides::after,
+  .recipe:not(#_) .back,
+  .recipe:not(#_) .tags,
+  .recipe:not(#_) .fav,
+  .recipe:not(#_) .scaler > :not(h2),
+  .recipe:not(#_) .reset,
+  .recipe:not(#_) img,
+  .recipe:not(#_) .prose p:has(> img) em,
+  .recipe:not(#_) .checklist > li.struck,
+  .recipe:not(#_) .ingredients li.struck {
+    display: none;
+  }
+
+  .recipe:not(#_) .cut {
+    background: none;
+  }
+
+  .recipe:not(#_) a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .recipe:not(#_) .hero {
+    margin: 0;
+    padding: 0 0 2mm;
+  }
+
+  .recipe:not(#_) .title-row {
+    padding-right: 0;
+  }
+
+  .recipe:not(#_) h1 {
+    font-size: 24pt;
+    font-weight: 340;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    view-transition-name: none;
+  }
+
+  .recipe:not(#_) .lede {
+    max-width: 36rem;
+    margin: 2mm 0 0;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .recipe:not(#_) .layout,
+  .recipe:not(#_) .panel-column,
+  .recipe:not(#_) .panel,
+  .recipe:not(#_) .scaler {
+    display: block;
+  }
+
+  .recipe:not(#_) .panel,
+  .recipe:not(#_) .scaler,
+  .recipe:not(#_) .panel-body {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .recipe:not(#_) .print-scale {
+    display: block;
+    margin: 0 0 2mm;
+    font: 500 9pt/1.4 var(--font-mono);
+  }
+
+  .recipe:not(#_) .method {
+    max-width: none;
+    margin: 6mm 0 0;
+    padding: 0;
+  }
+
+  /* Headings: mono section labels with a solid rule (the screen leader is a background and may not print). */
+
+  .recipe:not(#_) h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 6mm 0 2mm;
+    font: 600 0.95rem/1.3 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    break-after: avoid;
+  }
+
+  .recipe:not(#_) h2::after {
+    content: '';
+    flex: 1;
+    min-width: 2rem;
+    height: 0;
+    border-top: 1px solid #000;
+    background: none;
+    opacity: 1;
+  }
+
+  .recipe:not(#_) .scaler h2 {
+    margin: 6mm 0 1mm;
+  }
+
+  .recipe:not(#_) .component > h2,
+  .recipe:not(#_) .method > :first-child > :first-child {
+    margin-top: 0;
+  }
+
+  .recipe:not(#_) h3 {
+    font-family: var(--font-text);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    break-after: avoid;
+  }
+
+  .recipe:not(#_) .prose h3 {
+    margin: 1.8rem 0 0.6rem;
+    font-size: 1.2rem;
+  }
+
+  /* Ingredients */
+
+  .recipe:not(#_) .ingredient-block + .ingredient-block {
+    margin-top: 1.5rem;
+  }
+
+  .recipe:not(#_) .block-heading {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+    break-after: avoid;
+  }
+
+  .recipe:not(#_) .group-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.2rem 0 0;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid #000;
+    color: inherit;
+    font: 600 0.72rem/1.3 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    break-after: avoid;
+  }
+
+  .recipe:not(#_) .ingredients li {
+    border-bottom: 1px solid #999;
+    break-inside: avoid;
+  }
+
+  .recipe:not(#_) .ingredients li:last-child {
+    border-bottom: 0;
+  }
+
+  .recipe:not(#_) .ingredients label {
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 1.2mm 0;
+  }
+
+  .recipe:not(#_) .qty {
+    margin-right: 0.3em;
+    font: 600 0.92em var(--font-mono);
+    letter-spacing: -0.01em;
+  }
+
+  /* Steps and checkboxes: empty boxes to tick by hand, no step numbers or experiment labels. */
+
+  .recipe:not(#_) .checklist {
+    border-top: 1px solid #000;
+  }
+
+  .recipe:not(#_) .checklist > li {
+    grid-template-columns: auto 1fr;
+    padding: 1.5mm 0;
+    border-bottom: 1px solid #999;
+    break-inside: avoid;
+  }
+
+  .recipe:not(#_) .checklist > li:last-child {
+    border-bottom: 0;
+  }
+
+  .recipe:not(#_) .checklist > li::before,
+  .recipe:not(#_) .ingredients li.added::after,
+  .recipe:not(#_) .checklist > li.added::after,
+  .recipe:not(#_) .ingredients li.added > label > span::after,
+  .recipe:not(#_) .checklist > li.added > .check-body > :first-child::after {
+    content: none;
+  }
+
+  .recipe:not(#_) .ingredients li.added,
+  .recipe:not(#_) .checklist > li.added {
+    padding-left: 0;
+    box-shadow: none;
+  }
+
+  .recipe:not(#_) .checklist input[type='checkbox'],
+  .recipe:not(#_) .ingredients input[type='checkbox'] {
+    width: 3.5mm;
+    height: 3.5mm;
+    margin: 0.15rem 0 0;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: none;
+  }
+
+  .recipe:not(#_) .checklist input::after,
+  .recipe:not(#_) .ingredients input::after {
+    display: none;
+  }
+
+  .recipe:not(#_) .checklist input:checked + .check-body,
+  .recipe:not(#_) .ingredients input:checked + span,
+  .recipe:not(#_) .checklist ins {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .recipe:not(#_) .check-body ul {
+    padding-left: 1.1em;
+    list-style: square;
+  }
+
+  /* Tables */
+
+  .recipe:not(#_) .prose table {
+    display: table;
+    border-top: 1px solid #000;
+  }
+
+  .recipe:not(#_) .prose th,
+  .recipe:not(#_) .prose td {
+    border-bottom-color: #999;
+  }
+
+  .recipe:not(#_) .prose th {
+    border-bottom-color: #000;
+    color: inherit;
+    font: 600 0.72rem/1.3 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Notes and warnings: a black outline warning icon instead of a padded box.
+     `content: url()` prints even when the browser skips background graphics. */
+
+  .recipe:not(#_) .prose blockquote {
+    position: relative;
+    margin: 3mm 0;
+    padding: 0 0 0 calc(0.6rem + 14px + 0.45rem);
+    border-left: 1px solid #000;
+    border-radius: 0;
+    background: none;
+  }
+
+  .recipe:not(#_) .prose blockquote::before {
+    content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M8 1.75 15.25 14.25H.75Z'/><path d='M8 6.25v3.5'/><circle cx='8' cy='12' r='.35' fill='black'/></svg>");
+    position: absolute;
+    top: 3px;
+    left: 0.6rem;
+    line-height: 0;
+  }
+
+  .recipe:not(#_) .prose blockquote > :first-child {
+    margin-top: 0;
+  }
+
+  .recipe:not(#_) .prose blockquote > :last-child {
+    margin-bottom: 0;
+  }
+}

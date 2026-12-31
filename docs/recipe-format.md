@@ -107,6 +107,8 @@ When writing or converting a recipe, add a timer to each step with an explicit, 
 
 Use one timer per step, with a whole number of seconds (`s`), minutes (`m`) or hours (`h`), up to 7 days. Put the same marker on the same step in both languages. Keep the written duration: Classic, print and readers without JavaScript only get the recipe text. Leave estimates, ranges, and waits defined by a cue such as “until golden” as written; don't choose a duration for them. Skip crossed-out steps.
 
+Use timers for actionable waits or reminders, including multi-hour daytime rests. Leave overnight waits as plain instructions. If the recipe gives an exact time to check progress, put the timer where the wait starts, not on the later check step.
+
 ## Scaling
 
 Each recipe picks one mode. The category never decides it.

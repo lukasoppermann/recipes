@@ -27,22 +27,22 @@ ingredients:
 ### Autolyse (45 Min.)
 
 1. Weizenmehl und Wasser vermengen, bis kein trockenes Mehl mehr zu sehen ist.
-2. Abgedeckt 45 Minuten ruhen lassen. Noch kein Anstellgut, keinen Roggen und kein Salz zugeben.
+2. Abgedeckt 45 Minuten ruhen lassen. Noch kein Anstellgut, keinen Roggen und kein Salz zugeben. <!-- timer:45m -->
 
 ### Anstellgut-Mischung
 
 1. Kurz vor Ende der Autolyse das Anstellgut im Wasser verquirlen, bis es gleichmäßig verteilt ist.
 2. Das Roggenvollkornmehl einrühren, bis eine gleichmäßige Paste entsteht.
 3. <ins>Mit Knethaken auf niedriger Stufe die Paste in den Autolyseteig einarbeiten, bis alles gleichmäßig ist.</ins>
-4. Ab Zugabe des Anstellguts läuft die Stockgare.
-5. 15 Minuten ruhen lassen.
+4. Ab Zugabe des Anstellguts läuft die Stockgare. Nach 4,5 Stunden den Teig prüfen. <!-- timer:270m -->
+5. 15 Minuten ruhen lassen. <!-- timer:15m -->
 
 ### Hauptteig: Salz und Glutenaufbau
 
 1. Salz und das restliche Wasser zugeben. Mit Slap & Fold gründlich einarbeiten (bei Bedarf mit Knethaken auf niedriger Stufe).
-2. 15 Minuten ruhen lassen, dann erneut Slap & Fold, falls der Teig mehr Stabilität braucht.
-3. 30 Minuten ruhen lassen, dann einen Coil Fold machen.
-4. Weitere 30 Minuten ruhen lassen, dann einen zweiten Coil Fold machen.
+2. 15 Minuten ruhen lassen, dann erneut Slap & Fold, falls der Teig mehr Stabilität braucht. <!-- timer:15m -->
+3. 30 Minuten ruhen lassen, dann einen Coil Fold machen. <!-- timer:30m -->
+4. Weitere 30 Minuten ruhen lassen, dann einen zweiten Coil Fold machen. <!-- timer:30m -->
 5. Optional nach weiteren 30 Minuten einen dritten Coil Fold machen, falls der Teig zu wenig Stand hat.
 
 ### Stockgare (insgesamt 5 Std.)
@@ -57,7 +57,7 @@ ingredients:
 
 1. Den Teig auf die Arbeitsfläche stürzen und mit einer Teigkarte vorsichtig rund vorformen.
 2. Oberflächenspannung aufbauen, ohne das Gas absichtlich herauszudrücken.
-3. Abgedeckt 30 Minuten ruhen lassen. Der Teig soll sich entspannen und leicht breitlaufen, aber rund bleiben.
+3. Abgedeckt 30 Minuten ruhen lassen. Der Teig soll sich entspannen und leicht breitlaufen, aber rund bleiben. <!-- timer:30m -->
 
 ### Formen und kalte Gare
 
@@ -70,9 +70,9 @@ ingredients:
 
 ### Backen am nächsten Morgen
 
-1. Ofen mit Topf und Deckel 45 Minuten auf 250 °C Ober-/Unterhitze vorheizen.
+1. Ofen mit Topf und Deckel 45 Minuten auf 250 °C Ober-/Unterhitze vorheizen. <!-- timer:45m -->
 2. Den Teig direkt aus dem Kühlschrank stürzen, einschneiden und in den Topf geben.
 3. Die Temperatur auf 230 °C reduzieren.
-4. 25 Minuten mit Deckel, dann 10–20 Minuten ohne Deckel backen.
+4. 25 Minuten mit Deckel, dann 10–20 Minuten ohne Deckel backen. <!-- timer:25m -->
 5. <ins>Optional für 1 kg Teig: 30 Minuten mit Deckel und 15–25 Minuten ohne Deckel, je nach Bräunung und Garzustand.</ins>
 6. Vor dem Anschneiden vollständig auskühlen lassen.

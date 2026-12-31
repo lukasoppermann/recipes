@@ -27,22 +27,22 @@ ingredients:
 ### Autolyse (45 min)
 
 1. Combine the wheat flour and water until no dry flour remains.
-2. Cover and rest for 45 minutes. Do not add starter, rye or salt yet.
+2. Cover and rest for 45 minutes. Do not add starter, rye or salt yet. <!-- timer:45m -->
 
 ### Starter mix
 
 1. Shortly before the autolyse ends, whisk the starter into the water until evenly dispersed.
 2. Mix in the wholegrain rye flour to form a uniform paste.
 3. <ins>Using dough hooks on low speed, work the paste into the autolysed dough until uniform.</ins>
-4. Start the bulk fermentation clock when the starter is introduced.
-5. Rest for 15 minutes.
+4. Start the bulk fermentation clock when the starter is introduced, with a reminder to check the dough after 4.5 hours. <!-- timer:270m -->
+5. Rest for 15 minutes. <!-- timer:15m -->
 
 ### Final mix: salt and gluten
 
 1. Add the salt and the remaining water. Incorporate thoroughly using slap & fold (or dough hooks on low speed if necessary).
-2. Rest 15 minutes, then slap & fold again if the dough needs strengthening.
-3. Rest 30 minutes, then perform a coil fold.
-4. Rest another 30 minutes, then perform a second coil fold.
+2. Rest 15 minutes, then slap & fold again if the dough needs strengthening. <!-- timer:15m -->
+3. Rest 30 minutes, then perform a coil fold. <!-- timer:30m -->
+4. Rest another 30 minutes, then perform a second coil fold. <!-- timer:30m -->
 5. Optionally perform one more coil fold after another 30 minutes if the dough lacks strength.
 
 ### Bulk fermentation (5 hours total)
@@ -57,7 +57,7 @@ ingredients:
 
 1. Turn the dough out onto the work surface and gently preshape into a boule with a bench scraper.
 2. Build surface tension without deliberately pressing out the gas.
-3. Cover and rest for 30 minutes. The dough should relax and spread slightly while retaining a rounded shape.
+3. Cover and rest for 30 minutes. The dough should relax and spread slightly while retaining a rounded shape. <!-- timer:30m -->
 
 ### Final shaping and cold retard
 
@@ -70,9 +70,9 @@ ingredients:
 
 ### Bake the next morning
 
-1. Preheat the oven with the covered pot to 250 °C top and bottom heat for 45 minutes.
+1. Preheat the oven with the covered pot to 250 °C top and bottom heat for 45 minutes. <!-- timer:45m -->
 2. Turn the dough out directly from the refrigerator, score and place it in the pot.
 3. Reduce the temperature to 230 °C.
-4. Bake 25 minutes covered, then 10–20 minutes uncovered.
+4. Bake 25 minutes covered, then 10–20 minutes uncovered. <!-- timer:25m -->
 5. <ins>Optional for a 1 kg dough: 30 minutes covered and 15–25 minutes uncovered, depending on browning and doneness.</ins>
 6. Cool completely before slicing.

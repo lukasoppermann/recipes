@@ -37,6 +37,8 @@ const otherDesign = 'classic';
       } catch {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Supporting browsers scale 1rem with the system text size; the card grid reflows to fit. -->
+    <meta name="text-scale" content="scale" />
     <meta name="description" content={description ?? t.siteDescription} />
     <meta name="theme-color" content="#262523" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />

@@ -80,8 +80,8 @@
     padding: 0 0 2mm;
   }
 
-  .recipe:not(#_) .title-row {
-    padding-right: 0;
+  .recipe:not(#_) .hero-text::before {
+    display: none;
   }
 
   .recipe:not(#_) h1 {

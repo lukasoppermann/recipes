@@ -565,8 +565,10 @@ const clientData = {
     }
 
     .lede {
+      max-width: 36rem;
       margin-top: 2mm;
       font-size: 11pt;
+      line-height: 1.45;
     }
 
     .tags,
@@ -597,10 +599,16 @@ const clientData = {
       margin: 6mm 0 1mm;
     }
 
+    .scaler h2,
+    .component > h2,
+    .component :global(h2) {
+      font-size: 0.95rem;
+    }
+
     .print-scale {
       display: block;
       margin: 0 0 2mm;
-      font: 500 9pt/1.4 var(--font-ui);
+      font: 500 9pt/1.4 var(--font-mono);
     }
 
     .method {

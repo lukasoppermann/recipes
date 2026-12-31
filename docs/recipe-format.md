@@ -16,6 +16,7 @@ A file has two parts:
 title: Roggenbrot
 description: Einstufige Salzsauerführung mit Kochstück.   # optional, one sentence
 category: Brot
+subcategories: [Roggen, Sauerteig]              # optional
 tags: [roggen, sauerteig]                                 # optional
 scale:
   by: grams
@@ -48,7 +49,8 @@ ingredients:
 | `description` | no | One sentence under the title. Shown on the card unless `cardDescription` is set. |
 | `cardTitle` | no | Shorter title for the recipe card. Must fit on two lines on a small phone (about 22 characters, e.g. `Berliner Sauerteigbrot`). Keep the words that identify the recipe. Longer card titles shrink to fit two lines, so shorten instead where you can. Set it in both languages when the `title` is longer. |
 | `cardDescription` | no | Short phrase for the card that describes the finished dish: texture, look and taste, not the method (e.g. `Airy and crusty with a bold sourdough tang.`). It sits below the category and is cut off after two lines, so keep it to about 40 characters and don't repeat the title. Set it in both languages when the `description` is longer. |
-| `category` | yes | One value, e.g. `Brot`, `Kuchen`, `Pasta`. Becomes a filter chip, so reuse the exact spelling of existing categories in that language. |
+| `category` | yes | One main category, e.g. `Brot`, `Kuchen & Tartes`, `Pasta`. Becomes a top-level filter, so reuse the exact spelling of existing categories in that language. |
+| `subcategories` | no | Kind of recipe within the category, e.g. `Roggen`, `Sauerteig`, `Curds`, `Füllungen`. Shown as filters after picking the category; readers can combine several. Reuse existing spellings. |
 | `tags` | no | Lowercase search words, in the file's language. |
 | `scale` | yes | See [Scaling](#scaling). |
 | `crust` | no | Slug of a crust recipe, the same in both languages. See [Embedded crusts](#embedded-crusts). |

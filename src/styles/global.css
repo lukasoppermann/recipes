@@ -177,6 +177,16 @@ select {
   outline-color: var(--paper);
 }
 
+.site-header-search {
+  column-gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-block: 0.5rem;
+}
+
+.site-header-search .langs {
+  margin-left: auto;
+}
+
 /* Brand as a section label: diamond, name, dotted leader filling the row. */
 .brand {
   display: flex;

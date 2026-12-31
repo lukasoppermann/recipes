@@ -4,6 +4,7 @@ description: Weizensauerteigbrot mit reiner Weizen-Autolyse und kalter Übernach
 cardTitle: Berliner Sauerteigbrot
 cardDescription: Luftig, knusprig, mit Sauerteignote.
 category: Brot
+subcategories: [Weizen, Sauerteig]
 tags: [weizen, sauerteig, autolyse, übernachtgare]
 scale:
   by: grams

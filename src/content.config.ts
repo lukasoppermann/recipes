@@ -40,6 +40,7 @@ const recipes = defineCollection({
     cardTitle: z.string().min(1).optional(),
     cardDescription: z.string().min(1).optional(),
     category: z.string().min(1),
+    subcategories: z.array(z.string().min(1)).default([]),
     tags: z.array(z.string()).default([]),
     scale,
     crust: z.string().optional(),

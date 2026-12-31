@@ -3,7 +3,8 @@ title: Lemon Mascarpone Cheesecake
 description: Luftige, cremige und schnittfeste Mascarpone-Füllung mit reduzierter Gelatinemenge und frischer Zitronennote.
 cardTitle: Zitronen-Cheesecake
 cardDescription: Luftig, cremig, mit frischer Zitrone.
-category: Füllungen
+category: 'Kuchen & Tartes'
+subcategories: [Kuchen, Füllungen]
 tags: [zitrone, mascarpone, cheesecake, no-bake, gelatine]
 scale:
   by: pan

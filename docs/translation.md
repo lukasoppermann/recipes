@@ -1,6 +1,6 @@
 # Translation
 
-Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The file the author wrote is the **source**; the other is a translation of it. Translate the whole file: title, description, category, tags, ingredient names, group titles and body.
+Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The file the author wrote is the **source**; the other is a translation of it. Translate the whole file: title, description, category, subcategories, tags, ingredient names, group titles and body.
 
 ## Rules
 
@@ -8,7 +8,7 @@ Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The fi
 - **Same structure.** Same ingredient groups in the same order, same number of lines, same steps, same `###` stages, notes and photos.
 - **Experiment marks** (`~~…~~` and `<ins>…</ins>`, see [Experiments](recipe-format.md#experiments)) are on the same lines in both files.
 - **Step heading:** `## Zubereitung` in German, `## Method` in English.
-- **Categories and tags:** reuse the existing spelling in that language (check the other files in the folder). Tags are lowercase.
+- **Categories, subcategories and tags:** reuse the existing spelling in that language (check the other files in the folder). Tags are lowercase.
 - **Contradictions** in the source (e.g. a step amount that doesn't match the ingredient list) are translated as written and reported to the author, never silently fixed.
 - **Use the glossary** below. A term marked *keep* stays German in English text; explain it once, where it first appears in the body.
 - Change both files in the same commit when editing a recipe.

@@ -1,6 +1,8 @@
 ---
 title: Buttery Lemon Sablé Crust
 description: Short tart crust with almonds and lemon, baked in a tart ring.
+cardTitle: Lemon Sablé Crust
+cardDescription: Buttery almond crust.
 category: Tarts
 tags: [tart crust, sablé, lemon, almonds]
 scale:

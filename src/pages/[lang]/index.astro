@@ -53,12 +53,12 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
           style={`--i:${Math.min(i, 12)}`}
           data-slug={r.slug}
           data-category={r.data.category}
-          data-search={[r.data.title, r.data.category, ...r.data.tags].join(' ').toLowerCase()}
+          data-search={[r.data.title, r.data.cardTitle ?? '', r.data.category, ...r.data.tags].join(' ').toLowerCase()}
         >
           <a class="card-link" href={href(lang, `recipes/${r.slug}/`)}>
             <span class="card-top cut">
               <span class="card-head">
-                <span class="card-title">{r.data.title}</span>
+                <span class="card-title">{r.data.cardTitle ?? r.data.title}</span>
                 <span class="card-num" aria-hidden="true"></span>
               </span>
               <span class="card-figure">
@@ -89,8 +89,10 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
               </span>
             </span>
             <span class="card-bottom cut">
-              <span class="card-meta">{r.data.category}</span>
-              {r.data.description && <span class="card-desc">{r.data.description}</span>}
+              <span class="card-copy">
+                <span class="card-meta">{r.data.category}</span>
+                {(r.data.cardDescription ?? r.data.description) && <>{' '}{r.data.cardDescription ?? r.data.description}</>}
+              </span>
             </span>
           </a>
           <FavoriteButton slug={r.slug} title={r.data.title} label={t.favorite} />
@@ -106,6 +108,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   const input = document.querySelector<HTMLInputElement>('#q')!;
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  const titles = [...document.querySelectorAll<HTMLElement>('.card-title')];
   const status = document.querySelector<HTMLElement>('#status')!;
   const messages = JSON.parse(status.dataset.messages!) as Record<'one' | 'many' | 'noFavorites' | 'noMatches', string>;
 
@@ -123,6 +126,17 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     if (filter === 'favorites') apply();
   });
 
+  let fitFrame = 0;
+  function fitTitles() {
+    if (fitFrame) return;
+    fitFrame = requestAnimationFrame(() => {
+      fitFrame = 0;
+      titles.forEach((title) => title.classList.remove('compact'));
+      const overflowing = titles.filter((title) => title.scrollHeight > title.clientHeight + 1);
+      overflowing.forEach((title) => title.classList.add('compact'));
+    });
+  }
+
   function apply() {
     const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const favorites = getFavorites();
@@ -138,6 +152,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
       if (!card.hidden) shown++;
     }
 
+    fitTitles();
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
 
     if (shown > 0) status.textContent = words.length || filter !== 'all' ? `${shown} ${shown === 1 ? messages.one : messages.many}` : '';
@@ -160,6 +175,8 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     }),
   );
   input.addEventListener('input', apply);
+  window.addEventListener('resize', fitTitles);
+  void document.fonts.ready.then(fitTitles);
   apply();
 </script>
 
@@ -257,14 +274,10 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   /* Subgrid keeps tops and bottoms the same height across a row, so figures line up. */
   .card-link {
     display: grid;
-    grid-row: span 2;
+    grid-area: 1 / 1 / span 2;
     grid-template-rows: subgrid;
     color: inherit;
     text-decoration: none;
-  }
-
-  .card-bottom {
-    display: block;
   }
 
   .card-top {
@@ -287,13 +300,27 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
   }
 
   .card-title {
-    font: 650 clamp(1.5rem, 2.4vw, 1.85rem)/1.1 var(--font-text);
+    min-width: 0;
+    font: 650 clamp(1.35rem, 2.2vw, 1.65rem)/1.1 var(--font-text);
     letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+
+  .card-title,
+  .card-copy {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .card-title.compact {
+    font-size: 1.2rem;
   }
 
   .card-num::before {
@@ -332,17 +359,15 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   }
 
   .card-meta {
-    display: block;
-    margin-bottom: 0.45rem;
     font: 600 0.7rem/1.3 var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  .card-desc {
-    display: block;
-    font-size: 0.98rem;
-    line-height: 1.45;
+  .card-copy {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   /* Heart sits in the description piece, where the reference has its dotted grip. */
@@ -354,5 +379,57 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 
   .card :global(.fav[aria-pressed='true']) {
     color: var(--ink);
+  }
+
+  @media (max-width: 36rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      --bottom: color-mix(in srgb, var(--paper) 90%, var(--ink));
+    }
+
+    .card-top,
+    .card-bottom {
+      padding: 0.65rem;
+    }
+
+    .card-head {
+      margin-bottom: 0.55rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+    }
+
+    .card-title.compact {
+      font-size: 1rem;
+    }
+
+    .card-num {
+      display: none;
+    }
+
+    .card-figure {
+      aspect-ratio: 2 / 1;
+    }
+
+    .card-figure svg {
+      width: 48%;
+    }
+
+    .card-copy {
+      font-size: 0.8125rem;
+    }
+
+    .card :global(.fav) {
+      position: relative;
+      inset: auto;
+      grid-area: 1 / 1;
+      align-self: end;
+      justify-self: end;
+      margin: 0 0.35rem 0.35rem 0;
+    }
   }
 </style>

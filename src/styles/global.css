@@ -724,8 +724,13 @@ body::before {
   }
 
   .checklist > li {
+    grid-template-columns: auto 1fr;
     padding: 1.5mm 0;
     break-inside: avoid;
+  }
+
+  .checklist > li::before {
+    content: none;
   }
 
   .checklist input[type='checkbox'],

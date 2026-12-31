@@ -386,6 +386,13 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   @media (max-width: 36rem) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: calc(var(--seam) * 2);
+    }
+
+    /* Keep the seam inside a card thin while rows sit further apart. */
+    .card,
+    .card-link {
+      row-gap: var(--seam);
     }
 
     .card {
@@ -414,7 +421,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     }
 
     .card-figure {
-      aspect-ratio: 2 / 1;
+      aspect-ratio: 8 / 5;
     }
 
     .card-figure svg {
@@ -425,13 +432,17 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
       font-size: 0.8125rem;
     }
 
+    .card-meta {
+      padding-right: 2rem;
+    }
+
     .card :global(.fav) {
       position: relative;
       inset: auto;
-      grid-area: 1 / 1;
-      align-self: end;
+      grid-area: 2 / 1;
+      align-self: start;
       justify-self: end;
-      margin: 0 0.35rem 0.35rem 0;
+      margin: -0.35rem 0 0;
     }
   }
 </style>

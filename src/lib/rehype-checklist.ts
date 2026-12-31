@@ -24,6 +24,28 @@ function prefixFor(file: { path?: string; history?: string[] } | undefined, fall
 
 const isBlank = (node: Node) => node.type === 'text' && !node.value?.trim();
 
+function takeTimer(item: Node, context: string): number | undefined {
+  let seconds: number | undefined;
+  function filter(child: Node): boolean {
+    const comment =
+      child.type === 'comment' ? child.value : child.type === 'raw' ? child.value?.match(/^\s*<!--([\s\S]*?)-->\s*$/)?.[1] : undefined;
+    if (!comment || !/^\s*timer\s*:/.test(comment)) return true;
+    const marker = /^\s*timer:\s*([1-9]\d*)([smh])\s*$/.exec(comment);
+    if (!marker) throw new Error(`${context}: use a positive timer duration such as <!-- timer:30m -->`);
+    if (seconds !== undefined) throw new Error(`${context}: only one timer is allowed per step`);
+    const unit = marker[2];
+    seconds = Number(marker[1]) * (unit === 'h' ? 3600 : unit === 'm' ? 60 : 1);
+    if (seconds > 7 * 24 * 3600) throw new Error(`${context}: timers cannot exceed 7 days`);
+    return false;
+  }
+
+  item.children = (item.children ?? []).filter((child) => {
+    if (child.tagName === 'p') child.children = (child.children ?? []).filter(filter);
+    return filter(child);
+  });
+  return seconds;
+}
+
 /** A step whose whole text is wrapped in one inline tag: `del` (~~struck~~) or `ins` (added). */
 function isWrappedIn(item: Node, tagName: 'del' | 'ins'): boolean {
   const children = (item.children ?? []).filter((c) => !isBlank(c));
@@ -57,11 +79,16 @@ export function rehypeChecklist() {
       node.children = (node.children ?? []).map((item) => {
         if (item.type !== 'element' || item.tagName !== 'li') return item;
         const id = `step-${prefix}-${++step}`;
+        const timer = takeTimer(item, `${file?.path ?? prefix}, step ${step}`);
         const struck = isWrappedIn(item, 'del');
         const mark = struck ? 'struck' : isWrappedIn(item, 'ins') ? 'added' : null;
         return {
           ...item,
-          properties: mark ? { ...item.properties, className: [mark] } : item.properties,
+          properties: {
+            ...item.properties,
+            ...(mark && { className: [mark] }),
+            ...(timer !== undefined && !struck && { dataRecipeTimer: timer }),
+          },
           children: [
             {
               type: 'element',

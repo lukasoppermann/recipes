@@ -1,6 +1,6 @@
 # Translation
 
-Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The file the author wrote is the **source**; the other is a translation of it. Translate the whole file: title, description, category, tags, ingredient names, group titles and body.
+Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The file the author wrote is the **source**; the other is a translation of it. Translate the whole file: title, description, category, tags, ingredient names, group titles and body. For [saved versions](recipe-format.md#version-history), keep the same version filename in both languages and translate `versionNote` too.
 
 ## Rules
 

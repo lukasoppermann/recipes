@@ -7,22 +7,26 @@ export type Scale =
 
 export interface LinkableRecipe {
   id: string;
+  filePath?: string;
   data: { scale: Scale; crust?: string };
 }
+
+const recipePath = (recipe: { id: string; filePath?: string }) =>
+  recipe.filePath ?? `recipes/${recipe.id}.md`;
 
 /** A crust recipe scales by pan and says whether its amounts include a border. */
 export function isCrust(scale: Scale): boolean {
   return scale.by === 'pan' && scale.border !== undefined;
 }
 
-export function findLinkErrors(recipes: LinkableRecipe[]): string[] {
-  const byId = new Map(recipes.map((r) => [r.id, r]));
+export function findLinkErrors(recipes: LinkableRecipe[], targets = recipes): string[] {
+  const byId = new Map(targets.map((r) => [r.id, r]));
   const errors: string[] = [];
 
   for (const recipe of recipes) {
     const link = recipe.data.crust;
     if (!link) continue;
-    const where = `recipes/${recipe.id}.md`;
+    const where = recipePath(recipe);
 
     if (recipe.data.scale.by !== 'pan') {
       errors.push(`${where}: "crust" needs "scale.by: pan".`);
@@ -51,8 +55,8 @@ export function findLinkErrors(recipes: LinkableRecipe[]): string[] {
 type Ingredient = ({ kind: 'amount'; amount: number; unit: string; name: string } | { kind: 'text'; text: string }) & { struck?: true; added?: true };
 
 export interface TranslatableRecipe {
-  /** "<lang>/<slug>", as the collection loader builds it from the file path. */
   id: string;
+  filePath?: string;
   data: { scale: Scale; crust?: string; ingredients: { title: string | null; items: Ingredient[] }[] };
 }
 
@@ -71,7 +75,7 @@ export function findTranslationErrors(recipes: TranslatableRecipe[], langs: read
   for (const recipe of recipes) {
     const [lang, slug, ...rest] = recipe.id.split('/');
     if (!slug || rest.length || !langs.includes(lang)) {
-      errors.push(`recipes/${recipe.id}.md: put recipes in ${langs.map((l) => `recipes/${l}/`).join(' or ')}.`);
+      errors.push(`${recipePath(recipe)}: put recipes in ${langs.map((l) => `recipes/${l}/`).join(' or ')}.`);
       continue;
     }
     if (!bySlug.has(slug)) bySlug.set(slug, new Map());
@@ -81,12 +85,18 @@ export function findTranslationErrors(recipes: TranslatableRecipe[], langs: read
   for (const [slug, versions] of bySlug) {
     const missing = langs.filter((l) => !versions.has(l));
     if (missing.length) {
-      errors.push(`recipes/${[...versions.keys()][0]}/${slug}.md: missing translation ${missing.map((l) => `recipes/${l}/${slug}.md`).join(', ')}.`);
+      const source = versions.values().next().value!;
+      const missingPaths = missing.map((l) =>
+        source.filePath
+          ? source.filePath.replace(/\/[^/]+\/([^/]+)$/, `/${l}/$1`)
+          : `recipes/${l}/${slug}.md`,
+      );
+      errors.push(`${recipePath(source)}: missing translation ${missingPaths.join(', ')}.`);
       continue;
     }
     const [first, ...others] = langs.map((l) => versions.get(l)!);
     for (const other of others) {
-      const where = `recipes/${first.id}.md ↔ recipes/${other.id}.md`;
+      const where = `${recipePath(first)} ↔ ${recipePath(other)}`;
       const a = first.data;
       const b = other.data;
       if (JSON.stringify(a.scale) !== JSON.stringify(b.scale)) errors.push(`${where}: "scale" differs.`);

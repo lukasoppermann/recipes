@@ -4,7 +4,8 @@ import Base from '../../../layouts/Base.astro';
 import FavoriteButton from '../../../components/FavoriteButton.astro';
 import IngredientList from '../../../components/IngredientList.astro';
 import { LANGS, href, ui } from '../../../lib/i18n';
-import { getRecipes, type Recipe } from '../../../lib/recipes';
+import { getRecipeHistory, getRecipes, type Recipe } from '../../../lib/recipes';
+import { versionDate } from '../../../lib/recipe-history';
 import { isCrust } from '../../../lib/links';
 import { BORDER_CM, PAN_SIZES, formatAmount } from '../../../lib/scale';
 
@@ -12,11 +13,20 @@ export async function getStaticPaths() {
   const paths = [];
   for (const lang of LANGS) {
     const recipes = await getRecipes(lang);
+    const bySlug = new Map(recipes.map((recipe) => [recipe.slug, recipe]));
     for (const recipe of recipes) {
+      const history = await getRecipeHistory(recipe);
+      const crustFor = (entry: Recipe) => entry.data.crust ? bySlug.get(entry.data.crust) : undefined;
       paths.push({
         params: { lang, slug: recipe.slug },
-        props: { recipe, crust: recipes.find((r) => r.slug === recipe.data.crust) },
+        props: { recipe, crust: crustFor(recipe), history },
       });
+      for (const { id, entry } of history?.versions ?? []) {
+        paths.push({
+          params: { lang, slug: `${recipe.slug}/versions/${id}` },
+          props: { recipe: entry, crust: crustFor(entry), history, version: id },
+        });
+      }
     }
   }
   return paths;
@@ -25,12 +35,23 @@ export async function getStaticPaths() {
 interface Props {
   recipe: Recipe;
   crust?: Recipe;
+  history?: Awaited<ReturnType<typeof getRecipeHistory>>;
+  version?: string;
 }
 
-const { recipe, crust } = Astro.props;
+const { recipe, crust, history, version } = Astro.props;
 const { data, lang } = recipe;
 const { scale } = data;
 const t = ui[lang];
+const recipePath = `recipes/${recipe.slug}/`;
+const currentVersion = version ?? history?.current;
+const dateFormat = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' });
+function versionLabel(id: string) {
+  const date = versionDate(id);
+  if (!date) return t.originalVersion;
+  const sequence = id.length > date.length ? ` (${Number(id.slice(-2))})` : '';
+  return `${dateFormat.format(new Date(`${date}T00:00:00Z`))}${sequence}`;
+}
 const { Content } = await render(recipe);
 const CrustContent = crust ? (await render(crust)).Content : null;
 
@@ -42,7 +63,7 @@ const showBorder = ownBorder !== null || crustScale !== undefined;
 const borderDefault = ownBorder ?? crustScale?.border ?? false;
 
 const clientData = {
-  slug: recipe.slug,
+  slug: currentVersion && currentVersion !== 'original' ? `${recipe.slug}:${currentVersion}` : recipe.slug,
   by: scale.by,
   base: scale.by === 'pan' ? null : scale.base,
   pan: scale.by === 'pan' ? { diameter: scale.diameter, count: scale.count } : null,
@@ -52,16 +73,28 @@ const clientData = {
 };
 ---
 
-<Base lang={lang} path={`recipes/${recipe.slug}/`} title={data.title} description={data.description}>
+<Base
+  lang={lang}
+  path={version ? `${recipePath}versions/${version}/` : recipePath}
+  title={version ? `${data.title} (${versionLabel(version)})` : data.title}
+  description={data.description}
+  showThemeSwitch={!version}
+>
   <article class="recipe">
     <header class="hero cut guides">
       <div class="hero-text">
-        <a class="back" href={href(lang)}><span aria-hidden="true">←</span> {t.allRecipes}</a>
+        <a class="back" href={version ? href(lang, recipePath) : href(lang)}>
+          <span aria-hidden="true">←</span> {version ? t.currentRecipe : t.allRecipes}
+        </a>
         <div class="title-row">
           <h1>{data.title}</h1>
           <FavoriteButton slug={recipe.slug} title={data.title} label={t.favorite} />
         </div>
+        {version && <p class="lede">{versionLabel(version)} · {data.versionNote}</p>}
         {data.description && <p class="lede">{data.description}</p>}
+        {!version && history?.versions.length ? (
+          <a href="#version-history">{t.versionHistory}</a>
+        ) : null}
         <ul class="tags" aria-label={t.categoryAndTags}>
           <li>
             <a class="chip category" href={`${href(lang)}?category=${encodeURIComponent(data.category)}`}>
@@ -208,6 +241,23 @@ const clientData = {
         <div class="prose">
           <Content />
         </div>
+        {history?.versions.length ? (
+          <nav class="prose" aria-labelledby="version-history">
+            <h2 id="version-history">{t.versionHistory}</h2>
+            <ul>
+              {history.versions.map(({ id, entry }) => (
+                <li>
+                  <a
+                    href={href(lang, `${recipePath}versions/${id}/`)}
+                    aria-current={id === version ? 'page' : undefined}
+                  >{versionLabel(id)}</a>
+                  {id === history.current && ` (${t.currentVersion})`}
+                  {' — '}{entry.data.versionNote}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
       </div>
     </div>
   </article>

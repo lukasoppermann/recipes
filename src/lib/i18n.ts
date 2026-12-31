@@ -37,6 +37,10 @@ const en = {
   crust: 'Crust',
   filling: 'Filling',
   resetRecipe: 'Reset recipe',
+  versionHistory: 'Version history',
+  originalVersion: 'Original',
+  currentVersion: 'current',
+  currentRecipe: 'Current recipe',
 };
 
 export type Strings = typeof en;
@@ -74,6 +78,10 @@ const de: Strings = {
   crust: 'Boden',
   filling: 'Füllung',
   resetRecipe: 'Rezept zurücksetzen',
+  versionHistory: 'Rezeptverlauf',
+  originalVersion: 'Original',
+  currentVersion: 'aktuell',
+  currentRecipe: 'Aktuelles Rezept',
 };
 
 export const ui: Record<Lang, Strings> = { en, de };

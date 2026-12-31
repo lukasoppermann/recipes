@@ -32,17 +32,20 @@ const scale = z.discriminatedUnion('by', [
   }),
 ]);
 
+const recipeSchema = z.strictObject({
+  title: z.string().min(1),
+  description: z.string().optional(),
+  category: z.string().min(1),
+  tags: z.array(z.string()).default([]),
+  scale,
+  crust: z.string().optional(),
+  ingredients,
+  versionNote: z.string().trim().min(1).optional(),
+});
+
 const recipes = defineCollection({
-  loader: glob({ pattern: '{de,en}/*.md', base: './recipes' }),
-  schema: z.strictObject({
-    title: z.string().min(1),
-    description: z.string().optional(),
-    category: z.string().min(1),
-    tags: z.array(z.string()).default([]),
-    scale,
-    crust: z.string().optional(),
-    ingredients,
-  }),
+  loader: glob({ pattern: ['{de,en}/*.md', 'versions/*/{de,en}/*.md'], base: './recipes' }),
+  schema: recipeSchema,
 });
 
 export const collections = { recipes };

@@ -11,9 +11,10 @@ interface Props {
   path?: string;
   title?: string;
   description?: string;
+  showThemeSwitch?: boolean;
 }
 
-const { lang, path = '', title, description } = Astro.props;
+const { lang, path = '', title, description, showThemeSwitch = true } = Astro.props;
 const t = ui[lang];
 const pageTitle = title ? `${title} · ${t.siteTitle}` : t.siteTitle;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -28,13 +29,13 @@ const otherDesign = 'classic';
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline define:vars={{ altUrl, design }}>
+    {showThemeSwitch && <script is:inline define:vars={{ altUrl, design }}>
       // Open the design the reader last chose (saved by the footer link).
       try {
         const saved = localStorage.getItem('design');
         if (saved && saved !== design) location.replace(altUrl + location.search + location.hash);
       } catch {}
-    </script>
+    </script>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? t.siteDescription} />
     <meta name="theme-color" content="#262523" />
@@ -69,9 +70,9 @@ const otherDesign = 'classic';
     <main>
       <slot />
     </main>
-    <footer class="site-footer">
+    {showThemeSwitch && <footer class="site-footer">
       <a href={altUrl} data-design={otherDesign} onclick="try { localStorage.setItem('design', this.dataset.design) } catch {}">{t.otherTheme}</a>
-    </footer>
+    </footer>}
     <script>
       // Keep the favorites view when switching language. Search words and categories are language-specific.
       document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) =>

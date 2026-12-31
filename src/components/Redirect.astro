@@ -1,23 +1,34 @@
 ---
+import { DEFAULT_LANG, LANGS, href } from '../lib/i18n';
+
 interface Props {
-  to: string;
+  /** Target page, as a path below the language folder. */
+  path?: string;
 }
-const { to } = Astro.props;
+const { path = '' } = Astro.props;
+const targets = Object.fromEntries(LANGS.map((l) => [l, href(l, path)]));
+const fallback = targets[DEFAULT_LANG];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={DEFAULT_LANG}>
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
-    <link rel="canonical" href={to} />
-    <script is:inline define:vars={{ to }}>
-      location.replace(to + location.search + location.hash);
+    <link rel="canonical" href={fallback} />
+    <script is:inline define:vars={{ targets, fallback }}>
+      // Language the visitor picked before, else the first supported one in their browser settings.
+      let lang;
+      try {
+        lang = localStorage.getItem('lang');
+      } catch {}
+      if (!targets[lang]) lang = navigator.languages?.map((l) => l.slice(0, 2).toLowerCase()).find((l) => targets[l]);
+      location.replace((targets[lang] || fallback) + location.search + location.hash);
     </script>
-    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <meta http-equiv="refresh" content={`0; url=${fallback}`} />
     <title>Recipes</title>
   </head>
   <body>
-    <a href={to}>Recipes</a>
+    <a href={fallback}>Recipes</a>
   </body>
 </html>

@@ -73,9 +73,13 @@ const otherDesign = 'classic';
       <a href={altUrl} data-design={otherDesign} onclick="try { localStorage.setItem('design', this.dataset.design) } catch {}">{t.otherTheme}</a>
     </footer>
     <script>
-      // Keep the favorites view when switching language. Search words and categories are language-specific.
+      // Remember the chosen language for the start page redirect, and keep the favorites view.
+      // Search words and categories are language-specific.
       document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) =>
         link.addEventListener('click', () => {
+          try {
+            localStorage.setItem('lang', link.hreflang);
+          } catch {}
           if (new URLSearchParams(location.search).get('show') === 'favorites') link.search = '?show=favorites';
         }),
       );

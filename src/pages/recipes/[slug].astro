@@ -1,7 +1,6 @@
 ---
 // Old URLs from before recipes had a language folder.
 import Redirect from '../../components/Redirect.astro';
-import { DEFAULT_LANG, href } from '../../lib/i18n';
 import { getSlugs } from '../../lib/recipes';
 
 export async function getStaticPaths() {
@@ -11,4 +10,4 @@ export async function getStaticPaths() {
 const { slug } = Astro.params;
 ---
 
-<Redirect to={href(DEFAULT_LANG, `recipes/${slug}/`)} />
+<Redirect path={`recipes/${slug}/`} />

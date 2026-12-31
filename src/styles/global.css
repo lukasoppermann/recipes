@@ -497,6 +497,11 @@ body::before {
   margin-bottom: 0;
 }
 
+.check-body ul {
+  padding-left: 1.1em;
+  list-style: square;
+}
+
 .checklist input:checked + .check-body,
 .ingredients input:checked + span {
   color: var(--done);
@@ -647,5 +652,140 @@ body::before {
 
   @view-transition {
     navigation: none;
+  }
+}
+
+/* Paper: black on white, no images or decoration. Checkboxes print empty, ready to tick by hand. */
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  :root {
+    --paper: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #000;
+    --done: #000;
+    --rule-soft: #999;
+    --accent: #000;
+    --accent-soft: #fff;
+  }
+
+  body {
+    min-height: 0;
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  body::before,
+  .guides::before,
+  .guides::after,
+  .site-header,
+  .site-footer,
+  img,
+  .checklist > li.struck,
+  .ingredients li.struck {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  main {
+    width: auto;
+    padding: 0;
+  }
+
+  .cut {
+    background: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Solid rule instead of the dotted leader, which is a background and may not print. */
+  h2::after {
+    height: 0;
+    border-top: 1px solid #000;
+    background: none;
+    opacity: 1;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .prose h2 {
+    margin: 6mm 0 2mm;
+  }
+
+  .checklist > li {
+    grid-template-columns: auto 1fr;
+    padding: 1.5mm 0;
+    break-inside: avoid;
+  }
+
+  .checklist > li:last-child {
+    border-bottom: 0;
+  }
+
+  .checklist > li::before {
+    content: none;
+  }
+
+  .checklist input[type='checkbox'],
+  .ingredients input[type='checkbox'] {
+    width: 3.5mm;
+    height: 3.5mm;
+    border-width: 1px;
+  }
+
+  .checklist input:checked,
+  .ingredients input:checked {
+    background: none;
+  }
+
+  .checklist input::after,
+  .ingredients input::after {
+    display: none;
+  }
+
+  .checklist input:checked + .check-body,
+  .ingredients input:checked + span {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ingredients li.added,
+  .checklist > li.added {
+    padding-left: 0;
+    box-shadow: none;
+  }
+
+  .ingredients li.added > label > span::after,
+  .checklist > li.added > .check-body > :first-child::after {
+    content: none;
+  }
+
+  .prose blockquote {
+    border-left: 1px solid #000;
+    background: none;
+  }
+
+  .prose table {
+    display: table;
+  }
+
+  .prose p:has(> img) em {
+    color: #000;
   }
 }

@@ -1,6 +1,8 @@
 ---
 title: Lemon Mascarpone Cheesecake
 description: Light, creamy, sliceable mascarpone filling with less gelatine and a fresh lemon note.
+cardTitle: Lemon Cheesecake
+cardDescription: Airy, creamy and fresh with lemon.
 category: Fillings
 tags: [lemon, mascarpone, cheesecake, no-bake, gelatine]
 scale:

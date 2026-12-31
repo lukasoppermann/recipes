@@ -46,7 +46,10 @@ const otherDesign = 'classic';
     <header class="site-header guides">
       <a class="brand" href={href(lang)}>{t.siteTitle}</a>
       <nav aria-label={t.mainNav}>
-        <a href={href(lang)}>{t.allRecipes}</a>
+        <a href={href(lang)}>
+          <span class="label-long">{t.allRecipes}</span>
+          <span class="label-short">{t.all}</span>
+        </a>
         <a href={`${href(lang)}?show=favorites`}>{t.favorites}</a>
       </nav>
       <nav class="langs" aria-label={t.languageNav}>

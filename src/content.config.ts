@@ -37,6 +37,8 @@ const recipes = defineCollection({
   schema: z.strictObject({
     title: z.string().min(1),
     description: z.string().optional(),
+    cardTitle: z.string().min(1).optional(),
+    cardDescription: z.string().min(1).optional(),
     category: z.string().min(1),
     tags: z.array(z.string()).default([]),
     scale,

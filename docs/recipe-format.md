@@ -44,8 +44,10 @@ ingredients:
 
 | Field | Required | Notes |
 | --- | --- | --- |
-| `title` | yes | Shown as the page heading. |
-| `description` | no | One sentence under the title. |
+| `title` | yes | Shown as the page heading, and on the card unless `cardTitle` is set. |
+| `description` | no | One sentence under the title. Shown on the card unless `cardDescription` is set. |
+| `cardTitle` | no | Shorter title for the recipe card. Must fit on two lines on a small phone (about 22 characters, e.g. `Berliner Sauerteigbrot`). Keep the words that identify the recipe. Longer card titles shrink to fit two lines, so shorten instead where you can. Set it in both languages when the `title` is longer. |
+| `cardDescription` | no | Short phrase for the card that describes the finished dish: texture, look and taste, not the method (e.g. `Airy and crusty with a bold sourdough tang.`). It sits below the category and is cut off after two lines, so keep it to about 40 characters and don't repeat the title. Set it in both languages when the `description` is longer. |
 | `category` | yes | One value, e.g. `Brot`, `Kuchen`, `Pasta`. Becomes a filter chip, so reuse the exact spelling of existing categories in that language. |
 | `tags` | no | Lowercase search words, in the file's language. |
 | `scale` | yes | See [Scaling](#scaling). |

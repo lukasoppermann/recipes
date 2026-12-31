@@ -19,11 +19,11 @@ function getAll(): Promise<Recipe[]> {
   return cache;
 }
 
-/** Recipes in one language, sorted by title. */
+/** Recipes in one language, sorted by the title shown on their card. */
 export async function getRecipes(lang: Lang): Promise<Recipe[]> {
   return (await getAll())
     .filter((r) => r.lang === lang)
-    .sort((a, b) => a.data.title.localeCompare(b.data.title, lang));
+    .sort((a, b) => (a.data.cardTitle ?? a.data.title).localeCompare(b.data.cardTitle ?? b.data.title, lang));
 }
 
 /** Language-neutral recipe slugs, for redirects from old URLs. */

@@ -1,6 +1,8 @@
 ---
 title: Buttriger Zitronen-Sablé-Boden
 description: Mürber Tarteboden mit Mandeln und Zitrone, im Tartring gebacken.
+cardTitle: Zitronen-Sablé-Boden
+cardDescription: Mürbe, buttrig, mit Mandel und Zitrone.
 category: Tartes
 tags: [tarteboden, sablé, zitrone, mandeln]
 scale:

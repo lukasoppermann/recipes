@@ -245,11 +245,17 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: var(--seam);
+    gap: calc(var(--seam) * 4) var(--seam);
     margin: 0;
     padding: 0;
     list-style: none;
     counter-reset: card;
+  }
+
+  /* Keep the seam inside a card thin while rows sit further apart. */
+  .card,
+  .card-link {
+    row-gap: var(--seam);
   }
 
   /* Each card is two cut-corner pieces: title + figure on top, description below.
@@ -389,13 +395,6 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   @media (max-width: 36rem) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: calc(var(--seam) * 4);
-    }
-
-    /* Keep the seam inside a card thin while rows sit further apart. */
-    .card,
-    .card-link {
-      row-gap: var(--seam);
     }
 
     .card-top,

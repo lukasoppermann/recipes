@@ -37,6 +37,13 @@ export function initFavoriteButtons(onChange?: (favorites: string[]) => void) {
     });
   });
 
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    favorites = readFavorites();
+    sync();
+    onChange?.(favorites);
+  });
+
   sync();
   return () => favorites;
 }

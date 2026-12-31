@@ -273,8 +273,8 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   /* Animate the card's children, not the card: an animated card becomes its own stacking
      context, which would draw its guide lines over earlier cards in the row. */
   .card > * {
-    animation: rise 0.5s var(--ease) both;
-    animation-delay: calc(var(--i) * 40ms);
+    animation: rise 0.8s var(--ease) both;
+    animation-delay: calc(var(--i) * 60ms);
   }
 
   /* Guides along every card edge frame each gap between rows. Cards in a row draw the same line,

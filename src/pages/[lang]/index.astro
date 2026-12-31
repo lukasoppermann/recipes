@@ -292,10 +292,6 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     padding: 1.1rem 3.5rem 1.3rem 1.4rem;
   }
 
-  .card-link:hover .card-top {
-    --cut-bg: color-mix(in srgb, var(--top) 92%, var(--accent));
-  }
-
   .card-head {
     display: flex;
     align-items: flex-start;
@@ -386,7 +382,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   @media (max-width: 36rem) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: calc(var(--seam) * 2);
+      row-gap: calc(var(--seam) * 4);
     }
 
     /* Keep the seam inside a card thin while rows sit further apart. */

@@ -49,7 +49,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     {
       recipes.map((r, i) => (
         <li
-          class="card"
+          class="card guides"
           style={`--i:${Math.min(i, 12)}`}
           data-slug={r.slug}
           data-category={r.data.category}
@@ -266,6 +266,13 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     animation-delay: calc(var(--i) * 40ms);
   }
 
+  /* Guides along every card edge frame each gap between rows. Cards in a row draw the same line,
+     so use an opaque colour: overlapping translucent lines would add up and look brighter. */
+  .card.guides::before,
+  .card.guides::after {
+    background: color-mix(in srgb, var(--night) 87%, #fff);
+  }
+
   .card:has(:global(.fav[aria-pressed='true'])) {
     --top: var(--accent);
     --bottom: color-mix(in srgb, var(--accent) 86%, #000);
@@ -389,10 +396,6 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
     .card,
     .card-link {
       row-gap: var(--seam);
-    }
-
-    .card {
-      --bottom: color-mix(in srgb, var(--paper) 90%, var(--ink));
     }
 
     .card-top,

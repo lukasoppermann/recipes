@@ -3,6 +3,7 @@ export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'en';
 
 export const LANG_NAMES: Record<Lang, string> = { en: 'English', de: 'Deutsch' };
+type TimerUnit = 'hour' | 'minute' | 'second';
 
 const en = {
   siteTitle: 'Recipes',
@@ -36,7 +37,8 @@ const en = {
   resetRecipe: 'Reset recipe',
   timer: {
     label: 'Timer',
-    start: 'Start',
+    test: 'Test timer',
+    start: (amount: number, unit: TimerUnit, test: boolean) => `Start ${amount}-${unit} ${test ? 'test timer' : 'timer'}`,
     pause: 'Pause',
     resume: 'Resume',
     reset: 'Reset timer',
@@ -82,7 +84,9 @@ const de: Strings = {
   resetRecipe: 'Rezept zurücksetzen',
   timer: {
     label: 'Timer',
-    start: 'Starten',
+    test: 'Testtimer',
+    start: (amount, unit, test) =>
+      `${amount}-${{ hour: 'Stunden', minute: 'Minuten', second: 'Sekunden' }[unit]}-${test ? 'Testtimer' : 'Timer'} starten`,
     pause: 'Pausieren',
     resume: 'Fortsetzen',
     reset: 'Timer zurücksetzen',

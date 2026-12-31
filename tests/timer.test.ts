@@ -7,6 +7,9 @@ test('pause freezes the countdown, resume keeps the start time, and only paused 
   const started = changeTimer(undefined, 'play', 30_000, 1000)!;
   assert.equal(changeTimer(started, 'reset', 30_000, 11_000), started);
   const paused = changeTimer(started, 'pause', 30_000, 11_000)!;
+  assert.deepEqual(paused, { status: 'paused', startedAt: 1000, remaining: 20_000, pausedAt: 11_000 });
+  assert.ok(isSavedTimer(JSON.parse(JSON.stringify(paused))));
+  assert.ok(isSavedTimer({ status: 'paused', startedAt: 1000, remaining: 20_000 }));
   assert.equal(timerRemaining(paused, 30_000, 70_000), 20_000);
   assert.equal(changeTimer(paused, 'reset', 30_000, 70_000), undefined);
   const resumed = changeTimer(paused, 'play', 30_000, 70_000)!;

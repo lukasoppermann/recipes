@@ -113,14 +113,19 @@ Use timers for actionable waits or reminders, including multi-hour daytime rests
 
 Keep the ingredient list as the source of truth. In a step, wrap just the amount and unit in a span. Use the exact ingredient name from front matter, preceded by `Group|` for grouped recipes. Leave the ingredient wording outside the span.
 
-```markdown
-1. Mix <span data-ingredient="Dough|flour">200 g</span> flour with <span data-ingredient="Dough|water" data-portion>50 g</span> water.
-2. Add the remaining <span data-ingredient="Dough|water" data-portion>150 g</span> water.
-```
-
 - For the full amount, copy the base quantity from the ingredient list. The build rejects a mismatch.
-- For a split, add `data-portion` and write the exact base quantity used in that step, below the listed total and in the same unit. Check split amounts against the recipe yourself; the build does not add up repeated mentions. If the amount isn't known, leave it in prose rather than guessing.
+- For an even split, “half the sugar” and “the other half” can stay in prose. They refer to the current scaled total. Prefer “half” to “50%” in the instructions.
+- For other known fractions or percentages, calculate the amount from the listed base quantity and mark it with `data-portion`. Each portion must be smaller than the total and in the same unit. Mark the remainder too if it is known. When the steps use up the ingredient, check that the portions add up to its listed total; the build does not add them up.
+- For approximate or adjustable amounts, keep the range or cooking cue in prose. Don't guess an exact split.
+- Keep technique measures in prose, such as tempering gelatine with spoonfuls of the cream. They stay the same at every size.
 - Use corresponding markers in both languages, with each file's ingredient names, groups and units. The current design scales the amounts with the checklist. Classic and pages without JavaScript show the base amounts written in the steps.
+
+For `300 g | sugar` in the `Dough` group, two-thirds is 200 g and the remaining third is 100 g:
+
+```markdown
+1. Add <span data-ingredient="Dough|sugar" data-portion>200 g</span> sugar.
+2. Add the remaining <span data-ingredient="Dough|sugar" data-portion>100 g</span> sugar.
+```
 
 ## Scaling
 

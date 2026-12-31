@@ -497,6 +497,11 @@ body::before {
   margin-bottom: 0;
 }
 
+.check-body ul {
+  padding-left: 1.1em;
+  list-style: square;
+}
+
 .checklist input:checked + .check-body,
 .ingredients input:checked + span {
   color: var(--done);

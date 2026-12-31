@@ -13,8 +13,6 @@ npm run build   # static site in dist/
 
 Pushing to `main` deploys to Vercel, served at https://recipes.lukasoppermann.com. Vercel's Git integration builds with the command in `vercel.json` (tests, then the main and classic builds); other branches and pull requests get preview deployments. The custom domain is set in the Vercel project's domain settings, and DNS has a `CNAME` record from `recipes` to the target Vercel shows there.
 
-The old GitHub Pages workflow (`.github/workflows/deploy.yml`) only runs manually now, as a fallback.
-
 ## Writing a recipe
 
 Add each recipe twice, in `recipes/en/` and `recipes/de/`, with the same file name. The site is served at `/en/` (default; `/` redirects there) and `/de/`, with a language switch in the header. Translation rules and a glossary are in [`docs/translation.md`](docs/translation.md). The format (ingredients, steps, scaling, photos, embedded crusts) is documented in [`docs/recipe-format.md`](docs/recipe-format.md).

@@ -17,7 +17,7 @@ const { lang, path = '', title, description } = Astro.props;
 const t = ui[lang];
 const pageTitle = title ? `${title} · ${t.siteTitle}` : t.siteTitle;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-// The other design is deployed next to this one (see the Pages workflow); the footer links to the same page there.
+// The other design is deployed next to this one (see scripts/build-classic.sh); the footer links to the same page there.
 const altBase = (process.env.ALT_BASE_PATH ?? '/classic/').replace(/\/?$/, '/');
 const altUrl = `${altBase}${lang}/${path}`;
 const design = 'technical';

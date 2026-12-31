@@ -263,7 +263,9 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 
   .search {
     position: relative;
-    flex: 1 1 16rem;
+    /* Small basis so the search and language links share one row on a 320px phone; larger
+       text wraps the header instead. The field still grows to max-width. */
+    flex: 1 1 12rem;
     min-width: 0;
     max-width: 20rem;
     color: var(--paper);
@@ -612,7 +614,9 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 
   @media (max-width: 36rem) {
     .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* Two cards side by side at most. A card is never narrower than 9rem, so larger text
+         (system setting or browser font size) drops the list to one full-width card. */
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, 40%)), 1fr));
     }
 
     .card-top,

@@ -233,38 +233,40 @@ const clientData = {
 
 
 
-  .title-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
+  /* Keeps text clear of the favorite tab only where the tab hangs. Lines below it use the full
+     width, so large text has room to wrap. */
+  .hero-text::before {
+    content: '';
+    float: right;
+    width: 88px;
+    height: max(0px, 88px - clamp(1.5rem, 3vw, 2.25rem));
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(2.8rem, 9vw, 5.4rem);
+    /* The 14vw cap keeps long words on screen when the reader's text size is large. */
+    font-size: clamp(min(2.8rem, 14vw), 9vw, 5.4rem);
+    overflow-wrap: break-word;
     view-transition-name: recipe-title;
   }
 
-  .title-row {
-    padding-right: 5.5rem;
-  }
-
-  /* Heart sits in an orange tab hanging from the top edge of the title card. */
+  /* Heart sits in an orange tab hanging from the top edge of the title card.
+     Sized in px so the tab stays put when the reader's text size grows. */
   .title-row :global(.fav) {
     position: absolute;
     top: 0;
-    right: clamp(1rem, 2vw, 1.5rem);
-    width: 4.5rem;
-    height: 5.5rem;
+    right: clamp(16px, 2vw, 24px);
+    width: 72px;
+    height: 88px;
     place-items: end center;
-    padding-bottom: 1.1rem;
+    padding-bottom: 17.6px;
     background: var(--accent);
     color: var(--ink);
   }
 
   .title-row :global(.fav svg) {
-    width: 2.1rem;
-    height: 2.1rem;
+    width: 33.6px;
+    height: 33.6px;
   }
 
   .lede {
@@ -277,6 +279,8 @@ const clientData = {
 
   .back {
     display: inline-block;
+    /* Wraps beside the favorite tab rather than dropping below it. */
+    max-width: calc(100% - 88px);
     margin-bottom: 1.5rem;
     color: var(--muted);
     font: 500 0.74rem/1 var(--font-mono);

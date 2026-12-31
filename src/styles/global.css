@@ -253,20 +253,6 @@ select {
   text-decoration-thickness: 2px;
 }
 
-.site-header .label-short {
-  display: none;
-}
-
-@media (max-width: 36rem) {
-  .site-header .label-long {
-    display: none;
-  }
-
-  .site-header .label-short {
-    display: inline;
-  }
-}
-
 .site-header .langs {
   gap: 0.25rem;
 }
@@ -487,6 +473,16 @@ body::before {
 
 .checklist > li:last-child {
   border-bottom: 1px solid var(--ink);
+}
+
+@media screen {
+  .prose {
+    line-height: 1.25;
+  }
+
+  .checklist > li {
+    padding-block: 0.625rem;
+  }
 }
 
 @media screen and (max-width: 36rem) {

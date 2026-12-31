@@ -26,7 +26,7 @@ function glyph(category: string): 'dome' | 'rings' | 'circles' {
   if (/tart|kuchen|cake|torte|pie/.test(c)) return 'rings';
   return 'circles';
 }
-const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavorites, noMatches: t.noMatches };
+const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches };
 ---
 
 <Base lang={lang}>
@@ -43,7 +43,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 
   <div class="filters" role="group" aria-label={t.filterLabel}>
     <div class="filter-row" data-row="">
-      <button class="chip fav-filter" type="button" data-view="favorites" aria-pressed="false">
+      <button class="chip fav-filter" type="button" data-view="favorites" aria-pressed="false" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 20 3.5 11.5V6.5L6.5 3.5H9.5L12 6 14.5 3.5H17.5L20.5 6.5V11.5Z" stroke-linejoin="miter"></path>
         </svg>
@@ -139,12 +139,13 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   import { initFavoriteButtons } from '../../scripts/favorites';
 
   const input = document.querySelector<HTMLInputElement>('#q')!;
+  const favoritesChip = document.querySelector<HTMLButtonElement>('.fav-filter')!;
   const viewChips = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
   const rows = [...document.querySelectorAll<HTMLElement>('[data-row]')];
   const cards = [...document.querySelectorAll<HTMLElement>('.card')];
   const titles = [...document.querySelectorAll<HTMLElement>('.card-title')];
   const status = document.querySelector<HTMLElement>('#status')!;
-  const messages = JSON.parse(status.dataset.messages!) as Record<'one' | 'many' | 'noFavorites' | 'noMatches', string>;
+  const messages = JSON.parse(status.dataset.messages!) as Record<'one' | 'many' | 'noMatches', string>;
 
   // view: 'all' (nothing selected), 'favorites' or 'category:<name>'. subs: selected subcategories of that category, all must match.
   const params = new URLSearchParams(location.search);
@@ -156,9 +157,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   const subs = new Set(params.getAll('sub').filter((s) => subChips().some((c) => c.dataset.sub === s)));
   input.value = params.get('q') ?? '';
 
-  const getFavorites = initFavoriteButtons(() => {
-    if (view === 'favorites') apply();
-  });
+  const getFavorites = initFavoriteButtons(apply);
 
   let fitFrame = 0;
   function fitTitles() {
@@ -174,6 +173,8 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   function apply() {
     const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const favorites = getFavorites();
+    favoritesChip.hidden = !cards.some((card) => favorites.includes(card.dataset.slug!));
+    if (favoritesChip.hidden && view === 'favorites') view = 'all';
     let shown = 0;
 
     for (const card of cards) {
@@ -195,7 +196,6 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 
     // Screen readers only: the visible list speaks for itself.
     if (shown > 0) status.textContent = `${shown} ${shown === 1 ? messages.one : messages.many}`;
-    else if (view === 'favorites' && !words.length) status.textContent = messages.noFavorites;
     else status.textContent = messages.noMatches;
 
     const next = new URLSearchParams();
@@ -405,6 +405,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
   }
 
   .filter-row[hidden],
+  .fav-filter[hidden],
   .card[hidden] {
     display: none;
   }

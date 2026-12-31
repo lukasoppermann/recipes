@@ -56,7 +56,10 @@ const clientData = {
   <article class="recipe">
     <header class="hero cut guides">
       <div class="hero-text">
-        <a class="back" href={href(lang)}><span aria-hidden="true">←</span> {t.allRecipes}</a>
+        <a class="back" href={href(lang)}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 3-5 5 5 5" /></svg>
+          {t.recipes}
+        </a>
         <div class="title-row">
           <h1>{data.title}</h1>
           <FavoriteButton slug={recipe.slug} title={data.title} label={t.favorite} />
@@ -230,7 +233,7 @@ const clientData = {
     /* Favorite tab size, in px so it stays put when the reader's text size grows. */
     --tab-w: 72px;
     --tab-h: 88px;
-    margin-bottom: 2.75rem;
+    margin: 2rem 0 2.75rem;
     padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3.5vw, 2.75rem) 2rem;
   }
 
@@ -273,17 +276,20 @@ const clientData = {
 
   .lede {
     max-width: 36rem;
-    margin: 1rem 0 0;
+    margin: 0.85rem 0 0;
     color: var(--muted);
     font-size: 1.15rem;
-    line-height: 1.45;
+    line-height: 1.25;
   }
 
   .back {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     /* Wraps beside the favorite tab rather than dropping below it. */
     max-width: calc(100% - var(--tab-w) - 16px);
-    margin-bottom: 1.5rem;
+    min-height: 1.5rem;
+    margin-bottom: 1.25rem;
     color: var(--muted);
     font: 500 0.74rem/1 var(--font-mono);
     letter-spacing: 0.08em;
@@ -293,6 +299,15 @@ const clientData = {
 
   .back:hover {
     color: var(--ink);
+  }
+
+  .back svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
   }
 
   .tags {
@@ -364,6 +379,11 @@ const clientData = {
     gap: 0.85rem;
     padding: 1.25rem 1.25rem 1.1rem;
     font-family: var(--font-ui);
+  }
+
+  /* The layout already draws the guide along the scaler's top edge. */
+  .scaler::before {
+    content: none;
   }
 
   .scaler h2 {

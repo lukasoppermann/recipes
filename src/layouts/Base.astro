@@ -44,34 +44,27 @@ const otherDesign = 'classic';
     <title>{pageTitle}</title>
   </head>
   <body>
-    <header class:list={['site-header', 'guides', { 'site-header-search': Astro.slots.has('header') }]}>
-      <slot name="header">
-        <a class="brand" href={href(lang)}>{t.siteTitle}</a>
-        <nav aria-label={t.mainNav}>
-          <a href={href(lang)}>
-            <span class="label-long">{t.allRecipes}</span>
-            <span class="label-short">{t.all}</span>
-          </a>
-          <a href={`${href(lang)}?show=favorites`}>{t.favorites}</a>
+    {Astro.slots.has('header') && (
+      <header class="site-header guides site-header-search">
+        <slot name="header" />
+        <nav class="langs" aria-label={t.languageNav}>
+          {
+            LANGS.map((l) => (
+              <a
+                href={href(l, path)}
+                hreflang={l}
+                lang={l}
+                title={LANG_NAMES[l]}
+                aria-current={l === lang ? 'page' : undefined}
+                data-lang-link
+              >
+                {l.toUpperCase()}
+              </a>
+            ))
+          }
         </nav>
-      </slot>
-      <nav class="langs" aria-label={t.languageNav}>
-        {
-          LANGS.map((l) => (
-            <a
-              href={href(l, path)}
-              hreflang={l}
-              lang={l}
-              title={LANG_NAMES[l]}
-              aria-current={l === lang ? 'page' : undefined}
-              data-lang-link
-            >
-              {l.toUpperCase()}
-            </a>
-          ))
-        }
-      </nav>
-    </header>
+      </header>
+    )}
     <main>
       <slot />
     </main>

@@ -238,20 +238,6 @@ select {
   text-decoration-thickness: 2px;
 }
 
-.site-header .label-short {
-  display: none;
-}
-
-@media (max-width: 36rem) {
-  .site-header .label-long {
-    display: none;
-  }
-
-  .site-header .label-short {
-    display: inline;
-  }
-}
-
 .site-header .langs {
   gap: 0.25rem;
 }

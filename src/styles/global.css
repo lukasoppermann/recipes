@@ -729,6 +729,10 @@ body::before {
     break-inside: avoid;
   }
 
+  .checklist > li:last-child {
+    border-bottom: 0;
+  }
+
   .checklist > li::before {
     content: none;
   }

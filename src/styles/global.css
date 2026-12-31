@@ -84,7 +84,7 @@ h2::after {
   flex: 1;
   min-width: 2rem;
   height: 2px;
-  background: radial-gradient(circle, currentColor 0.9px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
+  background: radial-gradient(circle, currentColor 0.9px, transparent 1.2px) 0 0 / 6px 2px space;
   opacity: 0.6;
 }
 

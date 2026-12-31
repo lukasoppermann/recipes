@@ -11,7 +11,9 @@ npm test        # scaling and validation tests
 npm run build   # static site in dist/
 ```
 
-Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`, served at https://recipes.lukasoppermann.com. The custom domain is set in the repo's Pages settings, and DNS has a `CNAME` record from `recipes` to `lukasoppermann.github.io`.
+Pushing to `main` deploys to Vercel, served at https://recipes.lukasoppermann.com. Vercel's Git integration builds with the command in `vercel.json` (tests, then the main and classic builds); other branches and pull requests get preview deployments. The custom domain is set in the Vercel project's domain settings, and DNS has a `CNAME` record from `recipes` to the target Vercel shows there.
+
+The old GitHub Pages workflow (`.github/workflows/deploy.yml`) only runs manually now, as a fallback.
 
 ## Writing a recipe
 

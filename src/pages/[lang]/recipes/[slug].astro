@@ -201,7 +201,7 @@ const clientData = {
       <div class="method cut">
         {
           crust && CrustContent && (
-            <section class="component prose" aria-labelledby="crust-heading">
+            <section class="component prose" aria-labelledby="crust-heading" data-group="crust">
               <h2 id="crust-heading">
                 {t.crust}: <a href={href(lang, `recipes/${crust.slug}/`)}>{crust.data.title}</a>
               </h2>

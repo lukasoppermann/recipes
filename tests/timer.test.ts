@@ -59,3 +59,49 @@ test('invalid or duplicate timer markers fail with step context', () => {
     assert.throws(() => transform(steps(el('li', text('Rest'), ...markers)), { path: '/en/bread.md' }), /bread\.md, step 1:/);
   }
 });
+
+const ingredientSpan = (reference: string, quantity: string, portion = false) => [
+  raw(`<span data-ingredient="${reference}"${portion ? ' data-portion' : ''}>`),
+  text(quantity),
+  raw('</span>'),
+];
+
+test('checklist steps render linked amounts and exact portions while retaining prose and timers', () => {
+  const tree = steps(el('li', text('Add '), ...ingredientSpan('Teig|Wasser', '200 g'),
+    text(' Wasser, then '), ...ingredientSpan('Glasur|Wasser', '2,5 g', true), text(' Wasser.'), marker('10m')));
+  const file = {
+    path: '/de/bread.md',
+    data: { astro: { frontmatter: { ingredients: { Teig: ['200 g | Wasser'], Glasur: ['10 g | Wasser'] } } } },
+  };
+  rehypeChecklist()(tree, file);
+  const item = tree.children![1].children![0];
+  assert.equal(item.properties?.dataRecipeTimer, 600);
+  assert.deepEqual(item.children![1].children, [
+    text('Add '),
+    { ...el('span', text('200')), properties: { dataAmount: 200 } },
+    text('\u202fg'),
+    text(' Wasser, then '),
+    { ...el('span', text('2,5')), properties: { dataAmount: 2.5 } },
+    text('\u202fg'),
+    text(' Wasser.'),
+  ]);
+});
+
+test('invalid inline amounts fail with step context instead of silently scaling the wrong quantity', () => {
+  const file = {
+    path: '/en/bread.md',
+    data: { astro: { frontmatter: { ingredients: ['200 g | flour', '20 g | sugar', '30 g | sugar', 'Salt to taste'] } } },
+  };
+  for (const [reference, quantity, portion] of [
+    ['flour', '50 g', false],
+    ['flour', '250 g', true],
+    ['flour', '50 ml', true],
+    ['flour', '0 g', true],
+    ['sugar', '20 g', false],
+    ['Salt to taste', '1 g', false],
+    ['Water', '1 g', false],
+  ] as const) {
+    const tree = steps(el('li', ...ingredientSpan(reference, quantity, portion)));
+    assert.throws(() => rehypeChecklist()(tree, file), /bread\.md, step 1:/);
+  }
+});

@@ -26,20 +26,20 @@ ingredients:
 
 ### Autolyse (45 min)
 
-1. Combine the wheat flour and water until no dry flour remains.
+1. Combine <span data-ingredient="Autolyse|wheat flour type 550">466 g</span> wheat flour and <span data-ingredient="Autolyse|water">300 g</span> water until no dry flour remains.
 2. Cover and rest for 45 minutes. Do not add starter, rye or salt yet. <!-- timer:45m -->
 
 ### Starter mix
 
-1. Shortly before the autolyse ends, whisk the starter into the water until evenly dispersed.
-2. Mix in the wholegrain rye flour to form a uniform paste.
+1. Shortly before the autolyse ends, whisk <span data-ingredient="Starter mix|active starter">102 g</span> active starter into <span data-ingredient="Starter mix|water">60 g</span> water until evenly dispersed.
+2. Mix in <span data-ingredient="Starter mix|wholegrain rye flour">52 g</span> wholegrain rye flour to form a uniform paste.
 3. <ins>Using dough hooks on low speed, work the paste into the autolysed dough until uniform.</ins>
 4. Start the bulk fermentation clock when the starter is introduced, with a reminder to check the dough after 4.5 hours. <!-- timer:270m -->
 5. Rest for 15 minutes. <!-- timer:15m -->
 
 ### Final mix: salt and gluten
 
-1. Add the salt and the remaining water. Incorporate thoroughly using slap & fold (or dough hooks on low speed if necessary).
+1. Add <span data-ingredient="Final mix|salt">10 g</span> salt and the remaining <span data-ingredient="Final mix|water">10 g</span> water. Incorporate thoroughly using slap & fold (or dough hooks on low speed if necessary).
 2. Rest 15 minutes, then slap & fold again if the dough needs strengthening. <!-- timer:15m -->
 3. Rest 30 minutes, then perform a coil fold. <!-- timer:30m -->
 4. Rest another 30 minutes, then perform a second coil fold. <!-- timer:30m -->

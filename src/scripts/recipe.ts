@@ -70,7 +70,10 @@ export function initRecipe() {
   const diameter = $<HTMLInputElement>('diameter');
   const count = $<HTMLInputElement>('count');
   const border = $<HTMLInputElement>('border');
-  const amounts = [...document.querySelectorAll<HTMLElement>('[data-amount]')];
+  const amounts = [...document.querySelectorAll<HTMLElement>('[data-amount]')].map((el) => ({
+    el,
+    isCrust: Boolean(el.closest('[data-group="crust"]')),
+  }));
 
   // Returns null while any input is invalid, so the last valid amounts stay visible.
   function factors(): { main: number; crust: number } | null {
@@ -127,9 +130,8 @@ export function initRecipe() {
     syncAffixes();
     const f = factors();
     if (!f) return;
-    for (const el of amounts) {
-      const factor = el.dataset.group === 'crust' ? f.crust : f.main;
-      el.textContent = formatAmount(Number(el.dataset.amount) * factor, data.lang);
+    for (const { el, isCrust } of amounts) {
+      el.textContent = formatAmount(Number(el.dataset.amount) * (isCrust ? f.crust : f.main), data.lang);
     }
     syncPrintScale();
   }

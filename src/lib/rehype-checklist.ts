@@ -1,12 +1,20 @@
 // Turns ordered/unordered lists under a "## Steps" heading into checklists.
 // Other lists in the recipe stay untouched.
 
+import { formatAmount, parseIngredient } from './scale.ts';
+
 interface Node {
   type: string;
   tagName?: string;
   value?: string;
   properties?: Record<string, unknown>;
   children?: Node[];
+}
+
+interface RecipeFile {
+  path?: string;
+  history?: string[];
+  data?: { astro?: { frontmatter?: { ingredients?: unknown } } };
 }
 
 const STEP_HEADING = /^(steps|method|instructions|zubereitung|anleitung)$/i;
@@ -46,6 +54,63 @@ function takeTimer(item: Node, context: string): number | undefined {
   return seconds;
 }
 
+function inlineAmounts(node: Node, file: RecipeFile | undefined, lang: 'en' | 'de', context: string) {
+  const children = node.children;
+  if (!children) return;
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i];
+    const raw = child.type === 'raw' ? child.value : undefined;
+    if (!raw || !/^<span\b[^>]*\sdata-ingredient(?=[\s=>])/i.test(raw)) {
+      inlineAmounts(child, file, lang, context);
+      continue;
+    }
+
+    // At this point Astro represents an inline HTML span as open, text, and close nodes.
+    const marker = /^<span data-ingredient="([^"]+)"( data-portion)?>$/.exec(raw);
+    const quantity = children[i + 1];
+    const close = children[i + 2];
+    if (!marker || quantity?.type !== 'text' || !quantity.value?.trim() || quantity.value.includes('|') ||
+        close?.type !== 'raw' || close.value !== '</span>') {
+      throw new Error(`${context}: use <span data-ingredient="Group|name">200 g</span> with a plain quantity inside.`);
+    }
+
+    const [, reference, portion] = marker;
+    const [nameOrGroup, groupedName, extra] = reference.split('|');
+    const ingredients = file?.data?.astro?.frontmatter?.ingredients;
+    const lines: unknown = groupedName === undefined
+      ? ingredients
+      : ingredients && typeof ingredients === 'object' && !Array.isArray(ingredients)
+        ? Object.entries(ingredients).find(([title]) => title === nameOrGroup)?.[1]
+        : undefined;
+    const matches = Array.isArray(lines) && lines.every((line): line is string => typeof line === 'string')
+      ? lines.map(parseIngredient).filter((entry) => entry.kind === 'amount' && !entry.struck && entry.name === (groupedName ?? nameOrGroup))
+      : [];
+    if (extra !== undefined || matches.length !== 1 || matches[0].kind !== 'amount') {
+      throw new Error(`${context}: "${reference}" must match exactly one active ingredient with an amount in the recipe.`);
+    }
+    const ingredient = matches[0];
+    const expected = `${ingredient.amount}${ingredient.unit ? ` ${ingredient.unit}` : ''}`;
+    let written: ReturnType<typeof parseIngredient>;
+    try {
+      written = parseIngredient(`${quantity.value} | step amount`);
+    } catch (error) {
+      throw new Error(`${context}: invalid quantity for "${reference}": ${quantity.value}`, { cause: error });
+    }
+    if (written.kind !== 'amount' || !Number.isFinite(written.amount) || written.unit !== ingredient.unit ||
+        (portion ? written.amount >= ingredient.amount : written.amount !== ingredient.amount)) {
+      throw new Error(`${context}: "${reference}" needs ${portion ? 'an exact portion below' : 'the full amount'} ${expected}, in the same unit.`);
+    }
+
+    const amount = portion ? written.amount : ingredient.amount;
+    children.splice(i, 3, {
+      type: 'element',
+      tagName: 'span',
+      properties: { dataAmount: amount },
+      children: [{ type: 'text', value: formatAmount(amount, lang) }],
+    }, ...(ingredient.unit ? [{ type: 'text', value: `\u202f${ingredient.unit}` }] : []));
+  }
+}
+
 /** A step whose whole text is wrapped in one inline tag: `del` (~~struck~~) or `ins` (added). */
 function isWrappedIn(item: Node, tagName: 'del' | 'ins'): boolean {
   const children = (item.children ?? []).filter((c) => !isBlank(c));
@@ -62,8 +127,10 @@ function isWrappedIn(item: Node, tagName: 'del' | 'ins'): boolean {
 let documents = 0;
 
 export function rehypeChecklist() {
-  return (tree: Node, file?: { path?: string; history?: string[] }) => {
+  return (tree: Node, file?: RecipeFile) => {
     const prefix = prefixFor(file, ++documents);
+    const path = file?.path ?? file?.history?.[0] ?? prefix;
+    const lang = path.split(/[\\/]/).at(-2) === 'de' ? 'de' : 'en';
     let inSteps = false;
     let step = 0;
 
@@ -79,9 +146,11 @@ export function rehypeChecklist() {
       node.children = (node.children ?? []).map((item) => {
         if (item.type !== 'element' || item.tagName !== 'li') return item;
         const id = `step-${prefix}-${++step}`;
-        const timer = takeTimer(item, `${file?.path ?? prefix}, step ${step}`);
+        const context = `${path}, step ${step}`;
+        const timer = takeTimer(item, context);
         const struck = isWrappedIn(item, 'del');
         const mark = struck ? 'struck' : isWrappedIn(item, 'ins') ? 'added' : null;
+        inlineAmounts(item, file, lang, context);
         return {
           ...item,
           properties: {

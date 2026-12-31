@@ -26,20 +26,20 @@ ingredients:
 
 ### Autolyse (45 Min.)
 
-1. Weizenmehl und Wasser vermengen, bis kein trockenes Mehl mehr zu sehen ist.
+1. <span data-ingredient="Autolyse|Weizenmehl Type 550">466 g</span> Weizenmehl und <span data-ingredient="Autolyse|Wasser">300 g</span> Wasser vermengen, bis kein trockenes Mehl mehr zu sehen ist.
 2. Abgedeckt 45 Minuten ruhen lassen. Noch kein Anstellgut, keinen Roggen und kein Salz zugeben. <!-- timer:45m -->
 
 ### Anstellgut-Mischung
 
-1. Kurz vor Ende der Autolyse das Anstellgut im Wasser verquirlen, bis es gleichmäßig verteilt ist.
-2. Das Roggenvollkornmehl einrühren, bis eine gleichmäßige Paste entsteht.
+1. Kurz vor Ende der Autolyse <span data-ingredient="Anstellgut-Mischung|aktives Anstellgut">102 g</span> aktives Anstellgut in <span data-ingredient="Anstellgut-Mischung|Wasser">60 g</span> Wasser verquirlen, bis es gleichmäßig verteilt ist.
+2. <span data-ingredient="Anstellgut-Mischung|Roggenvollkornmehl">52 g</span> Roggenvollkornmehl einrühren, bis eine gleichmäßige Paste entsteht.
 3. <ins>Mit Knethaken auf niedriger Stufe die Paste in den Autolyseteig einarbeiten, bis alles gleichmäßig ist.</ins>
 4. Ab Zugabe des Anstellguts läuft die Stockgare. Nach 4,5 Stunden den Teig prüfen. <!-- timer:270m -->
 5. 15 Minuten ruhen lassen. <!-- timer:15m -->
 
 ### Hauptteig: Salz und Glutenaufbau
 
-1. Salz und das restliche Wasser zugeben. Mit Slap & Fold gründlich einarbeiten (bei Bedarf mit Knethaken auf niedriger Stufe).
+1. <span data-ingredient="Hauptteig|Salz">10 g</span> Salz und die restlichen <span data-ingredient="Hauptteig|Wasser">10 g</span> Wasser zugeben. Mit Slap & Fold gründlich einarbeiten (bei Bedarf mit Knethaken auf niedriger Stufe).
 2. 15 Minuten ruhen lassen, dann erneut Slap & Fold, falls der Teig mehr Stabilität braucht. <!-- timer:15m -->
 3. 30 Minuten ruhen lassen, dann einen Coil Fold machen. <!-- timer:30m -->
 4. Weitere 30 Minuten ruhen lassen, dann einen zweiten Coil Fold machen. <!-- timer:30m -->

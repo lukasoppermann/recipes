@@ -75,19 +75,3 @@ ingredients:
 4. 25 Minuten mit Deckel, dann 10–20 Minuten ohne Deckel backen.
 5. <ins>Optional für 1 kg Teig: 30 Minuten mit Deckel und 15–25 Minuten ohne Deckel, je nach Bräunung und Garzustand.</ins>
 6. Vor dem Anschneiden vollständig auskühlen lassen.
-
-## Beispiel-Zeitplan
-
-| Zeit ab Zugabe des Anstellguts | Schritt |
-| --- | --- |
-| −45 Min. | Autolyse beginnen |
-| 0:00 | Anstellgut-Roggen-Mischung einarbeiten |
-| 0:15 | Salz und restliches Wasser zugeben |
-| 0:30 | Slap & Fold bei Bedarf |
-| 1:00 | Coil Fold |
-| 1:30 | Coil Fold |
-| 2:00 | Optionaler Coil Fold |
-| 4:30 | Gare prüfen |
-| 5:00 | Vorformen |
-| 5:30 | Formen und kühlen |
-| Nächster Morgen | Direkt aus dem Kühlschrank backen |

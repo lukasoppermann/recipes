@@ -98,14 +98,14 @@ Lists outside the steps section stay normal lists.
 
 Do not add a separate timeline or schedule table to a recipe. Keep timing guidance in the relevant steps.
 
-For an exact wait, add a hidden marker at the end of the step's main text:
+When writing or converting a recipe, add a timer to each step with an explicit, fixed wait, such as a 30-minute rest or a 10-minute bake. Put the marker at the end of the step's main text:
 
 ```markdown
 1. Cover the dough.
 2. Let it rest for 30 minutes. <!-- timer:30m -->
 ```
 
-Use one timer per step, with a whole number of seconds (`s`), minutes (`m`) or hours (`h`), up to 7 days. Put the same marker on the same step in both languages. Keep the written duration: Classic, print and readers without JavaScript only get the recipe text. Don't mark time ranges or crossed-out alternatives.
+Use one timer per step, with a whole number of seconds (`s`), minutes (`m`) or hours (`h`), up to 7 days. Put the same marker on the same step in both languages. Keep the written duration: Classic, print and readers without JavaScript only get the recipe text. Leave estimates, ranges, and waits defined by a cue such as “until golden” as written; don't choose a duration for them. Skip crossed-out steps.
 
 ## Scaling
 
@@ -176,6 +176,7 @@ Standard Markdown tables work and scroll sideways on phones.
 2. Move every quantity into the ingredient list. Keep the source wording, language and units; fix only obvious typos.
 3. Turn alternative amounts such as "255 g (315 g ohne Kochstück)" into the main amount plus a `>` variant note under that stage, labelled "für die Grundmenge".
 4. Calculate the `grams` base from the final dough as described in [Scaling](#scaling).
-5. Save it in the source's language folder, then write the other language per [translation.md](translation.md).
-6. Run `npm test` and `npm run build`. The conversion is done when both pass.
-7. List any contradictions in the source for the author, e.g. an amount in a step that doesn't match the ingredient list, or a stage that is never added to the final dough. Leave them as written.
+5. Add [timers](#steps) for fixed waits given in the source.
+6. Save it in the source's language folder, then write the other language per [translation.md](translation.md).
+7. Run `npm test` and `npm run build`. The conversion is done when both pass.
+8. List any contradictions in the source for the author, e.g. an amount in a step that doesn't match the ingredient list, or a stage that is never added to the final dough. Leave them as written.

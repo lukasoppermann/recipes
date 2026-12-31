@@ -587,11 +587,22 @@ main {
     text-transform: uppercase;
   }
 
+  /* Notes and warnings: a black outline warning icon instead of a padded box. */
   .prose blockquote {
-    padding: 0.75rem 1rem;
+    position: relative;
+    margin: 3mm 0;
+    padding: 0 0 0 calc(0.6rem + 14px + 0.45rem);
     border-left: 1px solid #000;
     border-radius: 0;
     background: none;
+  }
+
+  .prose blockquote::before {
+    content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M8 1.75 15.25 14.25H.75Z'/><path d='M8 6.25v3.5'/><circle cx='8' cy='12' r='.35' fill='black'/></svg>");
+    position: absolute;
+    top: 3px;
+    left: 0.6rem;
+    line-height: 0;
   }
 
   .prose blockquote > :first-child {

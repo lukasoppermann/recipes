@@ -124,16 +124,6 @@ Save only trials you want to keep. Each is a full recipe in both languages, not 
 
 The technical design exposes the archive while testing. The classic design serves the same published recipe but doesn't have a separate history view.
 
-## Save from your phone
-
-Copy the recipe from ChatGPT into [a Copilot cloud session in GitHub Mobile](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-mobile) with this repository selected. This requires Copilot cloud access. You can paste the recipe below this prompt:
-
-### Prompt 1: Save a recipe trial
-
-> Open a pull request in `lukasoppermann/recipes` to save a trial of `<recipe slug>` dated `<YYYY-MM-DD>`. Read `docs/recipe-format.md` and `docs/translation.md`. Preserve the original and existing trials, update the English and German files together, and run `npm test` and `npm run build`. Do not merge. Trial note: `<what changed and how it went>`. Here is the full recipe: …
-
-To finalize, replace the request to save a trial with `Finalize <recipe slug> using <trial ID>` or paste the full new final recipe instead. Review the PR on your phone and merge it to publish. The regular ChatGPT GitHub connection is read-only; it cannot open the PR.
-
 ## Experiments
 
 Mark what you're trying out, so the original stays visible:

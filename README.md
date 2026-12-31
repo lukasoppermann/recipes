@@ -17,7 +17,7 @@ Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`
 
 Add each recipe twice, in `recipes/en/` and `recipes/de/`, with the same file name. The site is served at `/en/` (default; `/` redirects there) and `/de/`, with a language switch in the header. Translation rules and a glossary are in [`docs/translation.md`](docs/translation.md). The format (ingredients, steps, scaling, photos, embedded crusts) is documented in [`docs/recipe-format.md`](docs/recipe-format.md).
 
-To keep cooking trials, see [Version history](docs/recipe-format.md#version-history). For recipes you develop in ChatGPT, see [Save from your phone](docs/recipe-format.md#save-from-your-phone).
+To keep cooking trials, see [Version history](docs/recipe-format.md#version-history).
 
 ## Browsing
 

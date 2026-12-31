@@ -227,6 +227,9 @@ const clientData = {
 <style>
   .hero {
     --cut-bg: var(--paper);
+    /* Favorite tab size, in px so it stays put when the reader's text size grows. */
+    --tab-w: 72px;
+    --tab-h: 88px;
     margin-bottom: 2.75rem;
     padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3.5vw, 2.75rem) 2rem;
   }
@@ -238,8 +241,8 @@ const clientData = {
   .hero-text::before {
     content: '';
     float: right;
-    width: 88px;
-    height: max(0px, 88px - clamp(1.5rem, 3vw, 2.25rem));
+    width: calc(var(--tab-w) + 16px);
+    height: max(0px, var(--tab-h) - clamp(1.5rem, 3vw, 2.25rem));
   }
 
   h1 {
@@ -250,14 +253,13 @@ const clientData = {
     view-transition-name: recipe-title;
   }
 
-  /* Heart sits in an orange tab hanging from the top edge of the title card.
-     Sized in px so the tab stays put when the reader's text size grows. */
+  /* Heart sits in an orange tab hanging from the top edge of the title card. */
   .title-row :global(.fav) {
     position: absolute;
     top: 0;
     right: clamp(16px, 2vw, 24px);
-    width: 72px;
-    height: 88px;
+    width: var(--tab-w);
+    height: var(--tab-h);
     place-items: end center;
     padding-bottom: 17.6px;
     background: var(--accent);
@@ -280,7 +282,7 @@ const clientData = {
   .back {
     display: inline-block;
     /* Wraps beside the favorite tab rather than dropping below it. */
-    max-width: calc(100% - 88px);
+    max-width: calc(100% - var(--tab-w) - 16px);
     margin-bottom: 1.5rem;
     color: var(--muted);
     font: 500 0.74rem/1 var(--font-mono);
@@ -625,6 +627,46 @@ const clientData = {
   @media (min-width: 40rem) {
     .method {
       padding: 1.25rem 2.5rem 2.5rem;
+    }
+  }
+
+  /* Zoomed layout (large text on a narrow screen, see global.css): tight card padding and a
+     smaller favorite tab, so more of each line goes to the text. */
+  @media (max-width: 19.5rem) {
+    .hero {
+      --tab-w: 48px;
+      --tab-h: 60px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero,
+    .scaler,
+    .panel-body,
+    .reset,
+    .method {
+      padding: 8px;
+    }
+
+    .hero-text::before {
+      height: max(0px, var(--tab-h) - 8px);
+    }
+
+    .title-row :global(.fav) {
+      right: 8px;
+      padding-bottom: 12px;
+    }
+
+    .title-row :global(.fav svg) {
+      width: 26px;
+      height: 26px;
+    }
+
+    .toggle {
+      gap: 0.4rem;
+    }
+
+    .pan-fields {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

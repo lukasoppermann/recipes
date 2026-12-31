@@ -632,9 +632,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
 
   @media (max-width: 36rem) {
     .grid {
-      /* Two cards side by side at most. A card is never narrower than 9rem, so larger text
-         (system setting or browser font size) drops the list to one full-width card. */
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, 40%)), 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .card-top,
@@ -681,6 +679,13 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noFavorites: t.noFavori
       align-self: start;
       justify-self: end;
       margin: -0.35rem 0 0;
+    }
+  }
+
+  /* Zoomed layout (large text on a narrow screen, see global.css): one full-width card. */
+  @media (max-width: 19.5rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

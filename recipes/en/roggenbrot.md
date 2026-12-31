@@ -3,6 +3,7 @@ title: Rye Bread
 description: Single-stage salt-sour method with a Kochstück for a moist crumb.
 cardDescription: Moist, dense crumb with a mild tang.
 category: Bread
+subcategories: [Rye, Sourdough]
 tags: [rye, sourdough, wholegrain]
 scale:
   by: grams

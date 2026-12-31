@@ -4,6 +4,7 @@ description: Wheat sourdough with a wheat-only autolyse and a cold overnight pro
 cardTitle: Berlin Sourdough
 cardDescription: Airy and crusty with a bold sourdough tang.
 category: Bread
+subcategories: [Wheat, Sourdough]
 tags: [wheat, sourdough, autolyse, overnight]
 scale:
   by: grams

@@ -44,15 +44,17 @@ const otherDesign = 'classic';
     <title>{pageTitle}</title>
   </head>
   <body>
-    <header class="site-header guides">
-      <a class="brand" href={href(lang)}>{t.siteTitle}</a>
-      <nav aria-label={t.mainNav}>
-        <a href={href(lang)}>
-          <span class="label-long">{t.allRecipes}</span>
-          <span class="label-short">{t.all}</span>
-        </a>
-        <a href={`${href(lang)}?show=favorites`}>{t.favorites}</a>
-      </nav>
+    <header class:list={['site-header', 'guides', { 'site-header-search': Astro.slots.has('header') }]}>
+      <slot name="header">
+        <a class="brand" href={href(lang)}>{t.siteTitle}</a>
+        <nav aria-label={t.mainNav}>
+          <a href={href(lang)}>
+            <span class="label-long">{t.allRecipes}</span>
+            <span class="label-short">{t.all}</span>
+          </a>
+          <a href={`${href(lang)}?show=favorites`}>{t.favorites}</a>
+        </nav>
+      </slot>
       <nav class="langs" aria-label={t.languageNav}>
         {
           LANGS.map((l) => (

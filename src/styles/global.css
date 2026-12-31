@@ -460,6 +460,16 @@ body::before {
   border-bottom: 1px solid var(--ink);
 }
 
+@media screen {
+  .prose {
+    line-height: 1.25;
+  }
+
+  .checklist > li {
+    padding-block: 0.625rem;
+  }
+}
+
 @media screen and (max-width: 36rem) {
   .checklist > li {
     grid-template-columns: auto 1fr;

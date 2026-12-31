@@ -93,6 +93,14 @@ const { groups, scaleGroup, heading, lang } = Astro.props;
     cursor: pointer;
   }
 
+  @media screen {
+    label {
+      min-height: 2.625rem;
+      padding-block: 0.5rem;
+      line-height: 1.25;
+    }
+  }
+
   /* Unit sits tight to its number; a wider gap separates the amount from the name. */
   .qty {
     margin-right: 0.3em;

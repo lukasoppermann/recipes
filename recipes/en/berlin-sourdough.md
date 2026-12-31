@@ -75,19 +75,3 @@ ingredients:
 4. Bake 25 minutes covered, then 10–20 minutes uncovered.
 5. <ins>Optional for a 1 kg dough: 30 minutes covered and 15–25 minutes uncovered, depending on browning and doneness.</ins>
 6. Cool completely before slicing.
-
-## Example timeline
-
-| Elapsed time from starter incorporation | Action |
-| --- | --- |
-| −45 min | Begin autolyse |
-| 0:00 | Incorporate starter and rye mixture |
-| 0:15 | Add salt and remaining water |
-| 0:30 | Slap & fold if needed |
-| 1:00 | Coil fold |
-| 1:30 | Coil fold |
-| 2:00 | Optional coil fold |
-| 4:30 | Check fermentation |
-| 5:00 | Preshape |
-| 5:30 | Final shape and refrigerate |
-| Next morning | Bake directly from fridge |

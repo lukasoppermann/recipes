@@ -14,9 +14,13 @@ export function timerRemaining(timer: Timer | undefined, duration: number, now: 
   return timer.status === 'paused' ? timer.remaining : 0;
 }
 
+export function reachedTimerReminder(timer: Timer | undefined, lead: number, now: number): boolean {
+  return !!timer && timer.status !== 'finished' && timerRemaining(timer, 0, now) <= lead;
+}
+
 export function changeTimer(
   timer: Timer | undefined,
-  action: 'play' | 'pause' | 'reset',
+  action: 'play' | 'pause' | 'reset' | 'complete',
   duration: number,
   now: number,
 ): Timer | undefined {
@@ -32,6 +36,9 @@ export function changeTimer(
     return { status: 'paused', startedAt: current.startedAt, remaining: current.deadline - now, pausedAt: now };
   }
   if (action === 'reset' && current?.status === 'paused') return undefined;
+  if (action === 'complete' && current && current.status !== 'finished') {
+    return { status: 'finished', startedAt: current.startedAt, finishedAt: Math.max(now, current.startedAt) };
+  }
   return current;
 }
 
@@ -42,5 +49,5 @@ export function isSavedTimer(value: unknown): value is Timer {
   if (!isTime(startedAt)) return false;
   if (status === 'running') return isTime(deadline) && deadline > startedAt;
   if (status === 'paused') return isTime(remaining) && remaining > 0 && (pausedAt === undefined || isTime(pausedAt));
-  return status === 'finished' && isTime(finishedAt) && finishedAt > startedAt;
+  return status === 'finished' && isTime(finishedAt) && finishedAt >= startedAt;
 }

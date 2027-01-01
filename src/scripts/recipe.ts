@@ -140,8 +140,7 @@ export function initRecipe() {
 
   const fields = [amount, diameter, count].filter((f): f is HTMLInputElement => f !== null);
   const checkboxes = () => [...document.querySelectorAll<HTMLInputElement>('.ingredients input, .checklist input')];
-  const showTestTimer = data.slug === 'roggenbrot' && new URLSearchParams(location.search).has('test-timer');
-  const timers = initRecipeTimers(data.lang, showTestTimer, save);
+  const timers = initRecipeTimers(data.lang, save);
 
   function save() {
     const inputs: SavedState['inputs'] = Object.fromEntries(fields.map((f) => [f.id, f.value]));

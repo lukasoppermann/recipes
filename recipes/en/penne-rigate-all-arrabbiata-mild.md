@@ -33,10 +33,10 @@ ingredients:
 
 1. Finely chop the garlic.
 2. Heat the olive oil in a large, deep frying pan over low to medium heat.
-3. Gently sauté the garlic for 1–2 minutes without letting it brown.
-4. Add the tomato paste and paprika and cook for about 30 seconds.
+3. Gently sauté the garlic for 1–2 minutes without letting it brown. <!-- timer:1m-2m -->
+4. Add the tomato paste and paprika and cook for about 30 seconds. <!-- timer:30s -->
 5. Add the passata and season with salt to taste.
-6. Simmer the sauce uncovered for 15–20 minutes, stirring occasionally.
+6. Simmer the sauce uncovered for 15–20 minutes, stirring occasionally. <!-- timer:15m-20m -->
 
 ### Cook the penne
 
@@ -48,7 +48,7 @@ ingredients:
 
 1. Add the penne directly to the tomato sauce in the deep frying pan.
 2. Add the pasta water.
-3. Finish cooking over medium heat for 1–2 minutes, stirring or tossing, until the penne are al dente and well coated with sauce.
+3. Finish cooking over medium heat for 1–2 minutes, stirring or tossing, until the penne are al dente and well coated with sauce. <!-- timer:1m-2m -->
 4. Add a little more pasta water if needed.
 5. Serve with fresh basil and Parmesan, if using.
 

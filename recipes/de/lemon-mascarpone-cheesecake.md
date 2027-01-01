@@ -30,7 +30,7 @@ ingredients:
 
 ### Mascarpone-Creme vorbereiten
 
-1. Mascarpone und Joghurt 20–30 Minuten vor der Verarbeitung aus dem Kühlschrank nehmen.
+1. Mascarpone und Joghurt 20–30 Minuten vor der Verarbeitung aus dem Kühlschrank nehmen. <!-- timer:20m-30m -->
 2. Mascarpone mit Puderzucker und Salz kurz glatt rühren.
 3. Joghurt, Zitronenabrieb und Zitronensaft nach und nach einarbeiten.
    - Nur so lange rühren, bis eine homogene Masse entsteht.
@@ -40,7 +40,7 @@ ingredients:
 
 ### Gelatine einarbeiten (Temperaturausgleich)
 
-1. Gelatine für 5–10 Minuten in kaltem Wasser einweichen.
+1. Gelatine für 5–10 Minuten in kaltem Wasser einweichen. <!-- timer:5m-10m -->
 2. Bei Blattgelatine überschüssiges Wasser ausdrücken. Pulvergelatine nach Packungsangabe quellen lassen.
 3. Gelatine bei niedriger Temperatur vorsichtig auflösen.
    - Nicht aufkochen.
@@ -60,7 +60,7 @@ ingredients:
 4. Mascarpone-Creme bis zu einer Höhe von ca. 2,5 cm einfüllen und glatt streichen.
 5. Abgedeckt für mindestens 12 Stunden in den Kühlschrank stellen.
 6. Optional [Lemon Curd](../lemon-curd/) auf der fest gewordenen Mascarpone-Creme verteilen.
-7. Weitere 2–3 Stunden kalt stellen.
+7. Weitere 2–3 Stunden kalt stellen. <!-- timer:2h-3h -->
 8. Tartring und anschließend Acetatfolie entfernen.
 
 ## Hinweise zur Konsistenz

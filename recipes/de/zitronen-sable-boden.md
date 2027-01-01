@@ -37,8 +37,8 @@ ingredients:
 
 1. Teig zwischen zwei Bögen Backpapier legen.
 2. Gleichmäßig auf 6–7 mm Dicke ausrollen.
-3. Für 45–60 Minuten in den Kühlschrank legen.
-4. Anschließend für 25–30 Minuten ins Gefrierfach legen, bis der Teig ausreichend fest ist.
+3. Für 45–60 Minuten in den Kühlschrank legen. <!-- timer:45m-60m -->
+4. Anschließend für 25–30 Minuten ins Gefrierfach legen, bis der Teig ausreichend fest ist. <!-- timer:25m-30m -->
 5. Oberes Backpapier vorsichtig und flach abziehen.
 6. Teig umdrehen und das zweite Backpapier abziehen.
 7. Den kalten Teig auf die perforierte Silikonbackmatte legen.
@@ -52,6 +52,6 @@ ingredients:
 2. Perforierte Silikonbackmatte auf ein möglichst ebenfalls perforiertes Backblech legen.
 3. Den leicht gefetteten Tartring um den Boden lassen, damit dieser beim Backen seine Form behält.
 4. Direkt aus dem Kühlschrank oder Gefrierfach backen.
-5. Für ca. 14–18 Minuten backen, bis der Boden gleichmäßig goldbraun ist.
+5. Für ca. 14–18 Minuten backen, bis der Boden gleichmäßig goldbraun ist. <!-- timer:14m-18m -->
 6. Vollständig auf der Silikonbackmatte auskühlen lassen.
 7. Tartring und Silikonbackmatte vorsichtig entfernen.

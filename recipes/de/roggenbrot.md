@@ -49,7 +49,7 @@ Bei Vollkorngebäcken für mehr Feuchtigkeit: 1 Teil Mehl auf 3–5 Teile Wasser
    - In dieser Zeit sollte der Teig ein wenig aufgehen (kleine Luftbläschen im Teiginneren).
 5. Auf der bemehlten Arbeitsfläche ohne Druck rundwirken.
    - Dabei immer mit der Handfläche reihum unter den Teigling gehen und ihn leicht nach oben zur Mitte heben und etwas andrücken, bis eine von unten glatte Kugel entstanden ist.
-6. Mit Schluss nach unten zugedeckt 75–90 Minuten im Gärkorb reifen lassen. Die nach oben zeigende glatte Oberfläche kräftig mit Mehl abstreichen, damit eine feine Maserung entsteht.
+6. Mit Schluss nach unten zugedeckt 75–90 Minuten im Gärkorb reifen lassen. Die nach oben zeigende glatte Oberfläche kräftig mit Mehl abstreichen, damit eine feine Maserung entsteht. <!-- timer:75m-90m -->
 7. Backofen auf 250 °C vorheizen.
 8. Den reifen Teigling (ca. 5 mm breite Risse in der Oberfläche) aus dem Gärkorb werfen („lupfen“), damit der Schluss auch beim Backen unten und die feine Maserung oben liegt.
-9. Bei 220 °C mit Dampf ca. 60 Minuten tiefbraun backen.
+9. Bei 220 °C mit Dampf ca. 60 Minuten tiefbraun backen. <!-- timer:60m -->

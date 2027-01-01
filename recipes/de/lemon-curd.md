@@ -25,7 +25,7 @@ Geschmeidig, leicht cremig und ausreichend schnittfest. Ideal als Topping für N
 
 1. Zitronensaft, Zitronenabrieb, Zucker und Speisestärke im kalten Zustand gründlich verrühren.
 2. Unter ständigem Rühren bei mittlerer Hitze erhitzen, bis die Masse eindickt.
-3. Für ca. 30–60 Sekunden leicht köcheln lassen.
+3. Für ca. 30–60 Sekunden leicht köcheln lassen. <!-- timer:30s-60s -->
    - Nicht länger kochen, da die Zitronensäure die Bindekraft der Stärke reduzieren kann.
 4. Vom Herd nehmen und kurz abkühlen lassen.
 5. Butter in kleinen Stücken portionsweise einarbeiten, bis eine homogene, glänzende Masse entsteht.
@@ -34,11 +34,11 @@ Geschmeidig, leicht cremig und ausreichend schnittfest. Ideal als Topping für N
 
 ### Weiterverarbeitung
 
-1. Lemon Curd ca. 30 Minuten vor der Verarbeitung aus dem Kühlschrank nehmen.
+1. Lemon Curd ca. 30 Minuten vor der Verarbeitung aus dem Kühlschrank nehmen. <!-- timer:30m -->
 2. Mit einem kleinen Schneebesen vorsichtig glatt rühren.
 3. Falls die Konsistenz zu fest ist, über einem lauwarmen Wasserbad vorsichtig geschmeidig rühren.
 4. Gleichmäßig auf der bereits fest gewordenen Mascarpone-Creme verteilen.
-5. Für mindestens 2–3 Stunden in den Kühlschrank stellen.
+5. Für mindestens 2–3 Stunden in den Kühlschrank stellen. <!-- timer:2h-3h -->
 
 ## Hinweise
 

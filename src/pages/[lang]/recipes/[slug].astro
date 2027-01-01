@@ -3,6 +3,8 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import FavoriteButton from '../../../components/FavoriteButton.astro';
 import IngredientList from '../../../components/IngredientList.astro';
+// Copied in from main by main's scripts/build-classic.sh.
+import PlanAhead from '../../../components/PlanAhead.astro';
 import { LANGS, href, ui } from '../../../lib/i18n';
 import { getRecipes, type Recipe } from '../../../lib/recipes';
 import { isCrust } from '../../../lib/links';
@@ -193,6 +195,7 @@ const clientData = {
       </div>
 
       <div class="method">
+        {data.planAhead && <PlanAhead items={data.planAhead} lang={lang} />}
         {
           crust && CrustContent && (
             <section class="component prose" aria-labelledby="crust-heading">

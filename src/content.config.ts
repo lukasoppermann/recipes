@@ -44,6 +44,7 @@ const recipes = defineCollection({
     tags: z.array(z.string()).default([]),
     scale,
     crust: z.string().optional(),
+    planAhead: z.array(z.string().min(1)).min(1).optional(),
     ingredients,
   }),
 });

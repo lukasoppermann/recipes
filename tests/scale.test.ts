@@ -158,6 +158,26 @@ test('turns only lists under a Steps heading into checklists', () => {
   assert.equal(steps.children[1].children[0].properties.id, 'step-bread-2');
 });
 
+test('a recipe with a crust names its method heading as the filling part', () => {
+  const el = (tagName: string, children: object[] = []) => ({ type: 'element', tagName, properties: {}, children });
+  const text = (value: string) => ({ type: 'text', value });
+  const build = () => ({ type: 'root', children: [el('h2', [text('Zubereitung')]), el('ol', [el('li', [text('Mix')])]), el('h2', [text('Backtest')])] });
+  type Heading = { properties: { className?: string[] }; children: { value: string }[] };
+
+  const withCrust = build();
+  rehypeChecklist()(withCrust as never, { path: '/de/cake.md', data: { astro: { frontmatter: { crust: 'base' } } } });
+  const [filling, , notes] = withCrust.children as unknown as Heading[];
+  assert.equal(filling.children[0].value, 'Füllung');
+  assert.deepEqual(filling.properties.className, ['steps-heading']);
+  assert.equal(notes.properties.className, undefined);
+
+  const standalone = build();
+  rehypeChecklist()(standalone as never, { path: '/de/base.md' });
+  const [method] = standalone.children as unknown as Heading[];
+  assert.equal(method.children[0].value, 'Zubereitung');
+  assert.deepEqual(method.properties.className, ['steps-heading']);
+});
+
 test('a fully struck-through step gets a disabled checkbox, partly struck stays active, <ins> marks added', () => {
   const el = (tagName: string, children: object[] = []) => ({ type: 'element', tagName, properties: {}, children });
   const text = (value: string) => ({ type: 'text', value });

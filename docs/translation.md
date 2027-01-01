@@ -1,6 +1,6 @@
 # Translation
 
-Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The file the author wrote is the **source**; the other is a translation of it. Translate the whole file: title, description, category, subcategories, tags, ingredient names, group titles and body.
+Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The file the author wrote is the **source**; the other is a translation of it. Translate the whole file: title, description, category, subcategories, tags, plan-ahead lines, ingredient names, group titles and body.
 
 ## Rules
 

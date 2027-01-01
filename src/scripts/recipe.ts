@@ -41,6 +41,8 @@ function readNumber(input: HTMLInputElement, integer: boolean): number | null {
 interface SavedState {
   inputs: Record<string, string | boolean>;
   checks: number[];
+  // Plan-ahead ticks, stored apart so adding a plan doesn't shift the saved step ticks.
+  plan?: number[];
   timers?: Record<string, Timer>;
 }
 
@@ -139,14 +141,17 @@ export function initRecipe() {
   }
 
   const fields = [amount, diameter, count].filter((f): f is HTMLInputElement => f !== null);
-  const checkboxes = () => [...document.querySelectorAll<HTMLInputElement>('.ingredients input, .checklist input')];
+  const checkboxes = () =>
+    [...document.querySelectorAll<HTMLInputElement>('.ingredients input, .checklist input:not([data-plan])')];
+  const planBoxes = () => [...document.querySelectorAll<HTMLInputElement>('input[data-plan]')];
+  const checkedIndexes = (boxes: HTMLInputElement[]) => boxes.flatMap((box, i) => (box.checked ? [i] : []));
   const timers = initRecipeTimers(data.lang, save);
 
   function save() {
     const inputs: SavedState['inputs'] = Object.fromEntries(fields.map((f) => [f.id, f.value]));
     if (border) inputs.border = border.checked;
-    const checks = checkboxes().flatMap((box, i) => (box.checked ? [i] : []));
-    writeState(data.slug, { inputs, checks, timers: timers.snapshot() });
+    const checks = checkedIndexes(checkboxes());
+    writeState(data.slug, { inputs, checks, plan: checkedIndexes(planBoxes()), timers: timers.snapshot() });
   }
 
   function restore() {
@@ -163,6 +168,8 @@ export function initRecipe() {
     const boxes = checkboxes();
     for (const box of boxes) box.checked = false;
     for (const i of saved.checks) if (boxes[i] && !boxes[i].disabled) boxes[i].checked = true;
+    const plan = planBoxes();
+    plan.forEach((box, i) => (box.checked = saved.plan?.includes(i) ?? false));
     timers.restore(saved.timers);
   }
 
@@ -196,7 +203,7 @@ export function initRecipe() {
       setInvalid(field, false);
     }
     if (border) border.checked = border.defaultChecked;
-    for (const box of checkboxes()) box.checked = false;
+    for (const box of [...checkboxes(), ...planBoxes()]) box.checked = false;
     timers.reset();
     update();
     try {

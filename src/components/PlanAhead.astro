@@ -1,0 +1,47 @@
+---
+// Shared by both designs: scripts/build-classic.sh copies this file into the classic branch.
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  items: string[];
+  lang: Lang;
+}
+
+const { items, lang } = Astro.props;
+const heading = { en: 'Plan ahead', de: 'Vorausplanen' }[lang];
+
+// "[Label](#part): text" links the bold label to that part of the recipe; "Label: text" just bolds it.
+function parsePlanItem(item: string) {
+  const linked = /^\[([^\]]+)\]\(#([^)\s]+)\):\s+(.+)$/.exec(item);
+  if (linked) return { label: linked[1], target: linked[2], text: linked[3] };
+  const colon = item.indexOf(': ');
+  return colon > 0
+    ? { label: item.slice(0, colon), target: null, text: item.slice(colon + 2) }
+    : { label: null, target: null, text: item };
+}
+
+const lines = items.map(parsePlanItem);
+---
+
+<section class="component prose" aria-labelledby="plan-heading">
+  <h2 id="plan-heading">{heading}</h2>
+  <ol class="checklist">
+    {
+      lines.map(({ label, target, text }, i) => (
+        <li>
+          <input type="checkbox" data-plan id={`plan-${i + 1}`} aria-labelledby={`plan-${i + 1}-text`} autocomplete="off" />
+          <div id={`plan-${i + 1}-text`} class="check-body">
+            <span class="strike">
+              {label && (
+                <>
+                  <strong>{target ? <a href={`#${target}`}>{label}</a> : label}:</strong>{' '}
+                </>
+              )}
+              {text}
+            </span>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

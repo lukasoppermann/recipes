@@ -760,6 +760,12 @@ body::before {
   }
 }
 
+/* Idle link sits closer to its step text, with room above the line underneath. */
+.recipe-timer[data-status='idle'] {
+  margin-top: -0.375rem;
+  padding-bottom: 0.375rem;
+}
+
 .recipe-timer[data-status='idle'] button {
   min-height: 1.5rem;
   padding: 0;

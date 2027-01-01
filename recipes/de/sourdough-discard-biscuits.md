@@ -25,10 +25,6 @@ ingredients:
     - Geschmolzene Butter zum Bestreichen nach dem Backen (optional)
 ---
 
-Nach [Preppy Kitchen](https://preppykitchen.com/sourdough-biscuits/), angepasst für festes Anstellgut mit 50 % Hydration. Biscuits sind ein amerikanisches Buttergebäck, ähnlich wie Scones.
-
-**Vorbereitung:** 20 Minuten · **Backen:** 20–25 Minuten aus dem Tiefkühler
-
 ## Anstellgut-Referenz
 
 Fütterungsverhältnis:

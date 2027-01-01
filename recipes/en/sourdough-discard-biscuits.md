@@ -25,10 +25,6 @@ ingredients:
     - Melted butter for brushing after baking (optional)
 ---
 
-Adapted from [Preppy Kitchen](https://preppykitchen.com/sourdough-biscuits/) for a stiff sourdough starter with 50% hydration.
-
-**Preparation:** 20 minutes · **Baking:** 20–25 minutes from frozen
-
 ## Sourdough starter reference
 
 Feeding ratio:

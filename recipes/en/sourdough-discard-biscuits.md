@@ -81,15 +81,3 @@ ingredients:
 5. Bake until well risen and golden brown.
 6. Optionally brush with melted butter immediately after removing them from the oven.
 7. Allow to cool for 5 minutes before serving. <!-- timer:5m -->
-
-## Notes
-
-- Do not defrost the biscuits before baking.
-- Type 405 flour produces a more tender biscuit, but type 550 also works.
-- Wholegrain rye absorbs more moisture. If the dough is too dry, add cold milk in 5 g increments.
-- The dough should be slightly rough, not smooth or elastic.
-- Visible pieces of cold butter help create flaky layers.
-- Sourdough discard contributes flavour and acidity. Baking powder and baking soda provide the main rise.
-- Buttermilk is not required for this adaptation.
-- Unbaked biscuits can be stored airtight in the freezer for up to 3 months.
-- Only bake as many biscuits as needed.

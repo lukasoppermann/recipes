@@ -81,15 +81,3 @@ ingredients:
 5. Backen, bis sie gut aufgegangen und goldbraun sind.
 6. Nach Belieben direkt nach dem Backen mit geschmolzener Butter bestreichen.
 7. Vor dem Servieren 5 Minuten abkühlen lassen. <!-- timer:5m -->
-
-## Hinweise
-
-- Die Biscuits vor dem Backen nicht auftauen.
-- Mehl Type 405 ergibt zartere Biscuits, Type 550 funktioniert aber auch.
-- Roggenvollkornmehl nimmt mehr Feuchtigkeit auf. Ist der Teig zu trocken, kalte Milch in 5-g-Schritten zugeben.
-- Der Teig soll etwas grob sein, nicht glatt oder elastisch.
-- Sichtbare Stücke kalter Butter sorgen für blättrige Schichten.
-- Die Anstellgut-Reste bringen Geschmack und Säure. Backpulver und Natron sorgen für den Haupttrieb.
-- Buttermilch ist für diese Anpassung nicht nötig.
-- Ungebackene Biscuits halten sich luftdicht verpackt bis zu 3 Monate im Gefrierfach.
-- Nur so viele Biscuits backen, wie gebraucht werden.

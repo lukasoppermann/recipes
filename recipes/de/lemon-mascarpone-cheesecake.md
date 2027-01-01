@@ -45,7 +45,7 @@ ingredients:
 
 1. <span data-ingredient="Lemon Curd|Zitronensaft">80 ml</span> Zitronensaft, den Abrieb von <span data-ingredient="Lemon Curd|Zitrone, Abrieb">1/2</span> Zitrone, <span data-ingredient="Lemon Curd|Zucker">10 g</span> Zucker und <span data-ingredient="Lemon Curd|Speisestärke">7 g</span> Speisestärke kalt gründlich verrühren.
 2. Unter ständigem Rühren bei mittlerer Hitze erhitzen, bis die Masse eindickt.
-3. Für ca. 30–60 Sekunden leicht köcheln lassen.
+3. Für ca. 30–60 Sekunden leicht köcheln lassen. <!-- timer:30s-60s -->
    - Nicht länger kochen, da die Zitronensäure die Bindekraft der Stärke reduzieren kann.
 4. Vom Herd nehmen und kurz abkühlen lassen.
 5. <span data-ingredient="Lemon Curd|Butter">15 g</span> Butter in kleinen Stücken portionsweise einarbeiten, bis eine glatte, glänzende Masse entsteht.
@@ -54,7 +54,7 @@ ingredients:
 
 ### Mascarpone-Creme
 
-1. <span data-ingredient="Mascarpone-Creme|Mascarpone">75 g</span> Mascarpone und <span data-ingredient="Mascarpone-Creme|Naturjoghurt">75 g</span> Naturjoghurt 20–30 Minuten vor der Verarbeitung aus dem Kühlschrank nehmen. Schlagsahne bis zum Aufschlagen kalt lassen. Den Tartring innen mit Acetatfolie auskleiden und um den Keksboden setzen.
+1. <span data-ingredient="Mascarpone-Creme|Mascarpone">75 g</span> Mascarpone und <span data-ingredient="Mascarpone-Creme|Naturjoghurt">75 g</span> Naturjoghurt 20–30 Minuten vor der Verarbeitung aus dem Kühlschrank nehmen. Schlagsahne bis zum Aufschlagen kalt lassen. Den Tartring innen mit Acetatfolie auskleiden und um den Keksboden setzen. <!-- timer:20m-30m -->
 2. Mascarpone mit <span data-ingredient="Mascarpone-Creme|Puderzucker">28 g</span> Puderzucker und einer Prise Salz kurz glatt rühren. Joghurt, den Abrieb von <span data-ingredient="Mascarpone-Creme|Zitrone, Abrieb">1/2</span> Zitrone und <span data-ingredient="Mascarpone-Creme|Zitronensaft">12 g</span> Zitronensaft nach und nach einarbeiten. Nur so lange rühren, bis die Masse glatt ist.
 3. <span data-ingredient="Mascarpone-Creme|Schlagsahne, kalt">105 g</span> kalte Schlagsahne separat mittelfest aufschlagen.
 4. <span data-ingredient="Mascarpone-Creme|Pulvergelatine (RUF, gemahlen)">4 g</span> Pulvergelatine mit <span data-ingredient="Mascarpone-Creme|kaltes Wasser">30 g</span> kaltem Wasser verrühren und 10 Minuten quellen lassen. <!-- timer:10m -->
@@ -65,11 +65,11 @@ ingredients:
 
 ### Lemon Curd verarbeiten
 
-1. Lemon Curd ca. 30–45 Minuten vor der Verarbeitung aus dem Kühlschrank nehmen.
+1. Lemon Curd ca. 30–45 Minuten vor der Verarbeitung aus dem Kühlschrank nehmen. <!-- timer:30m-45m -->
 2. Mit einem Kuchenspatel vorsichtig glatt rühren.
 3. Falls die Konsistenz zu fest ist, über einem lauwarmen Wasserbad (40–50 °C) vorsichtig geschmeidig rühren. Nicht erneut aufkochen.
 4. Auf Raumtemperatur abkühlen lassen, dann gleichmäßig auf der fest gewordenen Mascarpone-Creme verteilen.
-5. Für mindestens 2–3 Stunden in den Kühlschrank stellen.
+5. Für mindestens 2–3 Stunden in den Kühlschrank stellen. <!-- timer:2h-3h -->
 
 ### Dekoration
 

@@ -145,8 +145,7 @@ export function initRecipe() {
     [...document.querySelectorAll<HTMLInputElement>('.ingredients input, .checklist input:not([data-plan])')];
   const planBoxes = () => [...document.querySelectorAll<HTMLInputElement>('input[data-plan]')];
   const checkedIndexes = (boxes: HTMLInputElement[]) => boxes.flatMap((box, i) => (box.checked ? [i] : []));
-  const showTestTimer = data.slug === 'roggenbrot' && new URLSearchParams(location.search).has('test-timer');
-  const timers = initRecipeTimers(data.lang, showTestTimer, save);
+  const timers = initRecipeTimers(data.lang, save);
 
   function save() {
     const inputs: SavedState['inputs'] = Object.fromEntries(fields.map((f) => [f.id, f.value]));

@@ -39,8 +39,8 @@ ingredients:
 
 1. Place the dough between two sheets of baking paper.
 2. Roll it out evenly to 6–7 mm thick.
-3. Chill in the fridge for 45–60 minutes.
-4. Then freeze for 20–25 minutes so the baking paper peels off more easily.
+3. Chill in the fridge for 45–60 minutes. <!-- timer:45m-60m -->
+4. Then freeze for 20–25 minutes so the baking paper peels off more easily. <!-- timer:20m-25m -->
 5. Carefully peel off the top sheet of baking paper, keeping it flat.
 6. Flip the dough and peel off the second sheet.
 7. Place the cold dough on the perforated silicone baking mat.
@@ -52,7 +52,7 @@ ingredients:
 
 1. Preheat the oven to 170 °C (top and bottom heat).
 2. Place the perforated silicone mat on a baking tray, ideally a perforated one too.
-3. Leave the tart ring around the flat base and bake for about 14–18 minutes, until evenly golden brown.
+3. Leave the tart ring around the flat base and bake for about 14–18 minutes, until evenly golden brown. <!-- timer:14m-18m -->
 4. Let it cool completely on the silicone mat. The base firms up as it cools.
 5. Carefully remove the tart ring and the silicone mat.
 

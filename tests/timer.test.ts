@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { rehypeChecklist } from '../src/lib/rehype-checklist.ts';
-import { changeTimer, expireTimer, isSavedTimer, timerRemaining } from '../src/lib/timer.ts';
+import { changeTimer, expireTimer, isSavedTimer, reachedTimerReminder, timerRemaining } from '../src/lib/timer.ts';
 
 test('pause freezes the countdown, resume keeps the start time, and only paused timers reset', () => {
   const started = changeTimer(undefined, 'play', 30_000, 1000)!;
@@ -27,6 +27,34 @@ test('an overdue saved timer records its deadline and remains finished regardles
     assert.equal(changeTimer(finished, action, 30_000, 65_000), finished);
   }
   assert.equal(isSavedTimer({ status: 'running', startedAt: 1000 }), false);
+});
+
+test('a prep checkpoint moves with a paused countdown and does not replace the end', () => {
+  const minute = 60_000;
+  const total = 45 * minute;
+  const lead = 5 * minute;
+  const started = changeTimer(undefined, 'play', total, 0)!;
+  assert.equal(reachedTimerReminder(started, lead, 40 * minute - 1), false);
+  const paused = changeTimer(started, 'pause', total, 39 * minute)!;
+  assert.equal(reachedTimerReminder(paused, lead, 60 * minute), false);
+  const resumed = changeTimer(paused, 'play', total, 60 * minute)!;
+  assert.equal(reachedTimerReminder(resumed, lead, 61 * minute), true);
+  assert.equal(expireTimer(resumed, 66 * minute - 1), resumed);
+  const finished = expireTimer(resumed, 66 * minute);
+  assert.equal(finished.status, 'finished');
+  assert.equal(reachedTimerReminder(finished, lead, 66 * minute), false);
+});
+
+test('completing a running or paused range early preserves finish history', () => {
+  const started = changeTimer(undefined, 'play', 90_000, 1000)!;
+  const paused = changeTimer(started, 'pause', 90_000, 78_000)!;
+  assert.equal(reachedTimerReminder(paused, 15_000, 100_000), true);
+  for (const timer of [started, paused]) {
+    const completed = changeTimer(timer, 'complete', 90_000, 80_000)!;
+    assert.deepEqual(completed, { status: 'finished', startedAt: 1000, finishedAt: 80_000 });
+    assert.ok(isSavedTimer(completed));
+    assert.equal(expireTimer(completed, 91_000), completed);
+  }
 });
 
 type Node = Parameters<ReturnType<typeof rehypeChecklist>>[0];
@@ -55,11 +83,27 @@ test('timer markers leave step text and experiment status intact', () => {
 
 test('invalid or duplicate timer markers fail with step context', () => {
   const transform = rehypeChecklist();
-  for (const markers of [[marker('0m')], [marker('169h')], [marker('1m'), marker('10s')]]) {
+  for (const markers of [
+    ...['0m', '169h', '60m-1h', '90m-75m', '1h-169h', '45m; prep:0m', '45m; prep:45m',
+      '45m; prep:1h', '40m-45m; prep:5m'].map((value) => [marker(value)]),
+    [marker('1m'), marker('10s')],
+  ]) {
     assert.throws(() => transform(steps(el('li', text('Rest'), ...markers)), { path: '/en/bread.md' }), /bread\.md, step 1:/);
   }
 });
 
+test('range and prep markers render the same checkpoint metadata with distinct labels', () => {
+  const tree = steps(...['75m-90m', '45m; prep:5m;  Prepare the dough for the oven ', '45m; prep:300s']
+    .map((value) => el('li', text('Rest'), marker(value))));
+  rehypeChecklist()(tree, { path: '/en/bread.md' });
+  const items = tree.children![1].children!;
+  assert.deepEqual(items.map((item) => item.properties), [
+    { dataRecipeTimer: 5400, dataRecipeTimerEarly: 4500 },
+    { dataRecipeTimer: 2700, dataRecipeTimerEarly: 2400, dataRecipeTimerPrep: 'Prepare the dough for the oven' },
+    { dataRecipeTimer: 2700, dataRecipeTimerEarly: 2400, dataRecipeTimerPrep: '' },
+  ]);
+  assert.ok(!JSON.stringify(items).includes('timer:'));
+});
 const ingredientSpan = (reference: string, quantity: string, portion = false) => [
   raw(`<span data-ingredient="${reference}"${portion ? ' data-portion' : ''}>`),
   text(quantity),

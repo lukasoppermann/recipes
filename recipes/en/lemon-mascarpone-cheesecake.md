@@ -45,7 +45,7 @@ ingredients:
 
 1. Whisk <span data-ingredient="Lemon curd|lemon juice">80 ml</span> lemon juice, the zest of <span data-ingredient="Lemon curd|lemon, zest">1/2</span> lemon, <span data-ingredient="Lemon curd|sugar">10 g</span> sugar and <span data-ingredient="Lemon curd|cornstarch">7 g</span> cornstarch together thoroughly while cold.
 2. Heat over medium heat, stirring constantly, until the mixture thickens.
-3. Simmer gently for about 30–60 seconds.
+3. Simmer gently for about 30–60 seconds. <!-- timer:30s-60s -->
    - Don't cook it longer: the lemon's acid can weaken the starch's thickening power.
 4. Take off the heat and let it cool briefly.
 5. Stir in <span data-ingredient="Lemon curd|butter">15 g</span> butter in small pieces, a little at a time, until the curd is smooth and glossy.
@@ -54,7 +54,7 @@ ingredients:
 
 ### Mascarpone filling
 
-1. Take <span data-ingredient="Mascarpone filling|mascarpone">75 g</span> mascarpone and <span data-ingredient="Mascarpone filling|plain yoghurt">75 g</span> plain yoghurt out of the fridge 20–30 minutes before using them. Keep the whipping cream cold until whipping. Line the tart ring with acetate and place it around the base.
+1. Take <span data-ingredient="Mascarpone filling|mascarpone">75 g</span> mascarpone and <span data-ingredient="Mascarpone filling|plain yoghurt">75 g</span> plain yoghurt out of the fridge 20–30 minutes before using them. Keep the whipping cream cold until whipping. Line the tart ring with acetate and place it around the base. <!-- timer:20m-30m -->
 2. Briefly stir the mascarpone with <span data-ingredient="Mascarpone filling|icing sugar">28 g</span> icing sugar and a pinch of salt. Gradually add the yoghurt, the zest of <span data-ingredient="Mascarpone filling|lemon, zest">1/2</span> lemon and <span data-ingredient="Mascarpone filling|lemon juice">12 g</span> lemon juice. Stir just until smooth.
 3. Separately whip <span data-ingredient="Mascarpone filling|whipping cream, cold">105 g</span> cold whipping cream to medium peaks.
 4. Stir <span data-ingredient="Mascarpone filling|powdered gelatine (RUF, ground)">4 g</span> powdered gelatine into <span data-ingredient="Mascarpone filling|cold water">30 g</span> cold water and leave to bloom for 10 minutes. <!-- timer:10m -->
@@ -65,11 +65,11 @@ ingredients:
 
 ### Using the lemon curd
 
-1. Take the lemon curd out of the fridge about 30–45 minutes before using it.
+1. Take the lemon curd out of the fridge about 30–45 minutes before using it. <!-- timer:30m-45m -->
 2. Stir gently with a spatula until smooth.
 3. If it's too firm, stir it gently over a lukewarm water bath (40–50 °C) until supple. Do not boil it again.
 4. Let it reach room temperature, then spread it evenly over the set mascarpone filling.
-5. Chill for at least 2–3 hours.
+5. Chill for at least 2–3 hours. <!-- timer:2h-3h -->
 
 ### Decoration
 

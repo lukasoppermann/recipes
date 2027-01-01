@@ -1,8 +1,8 @@
 import { ui, type Lang } from '../lib/i18n';
-import { changeTimer, expireTimer, isSavedTimer, timerRemaining, type Timer } from '../lib/timer';
+import { changeTimer, expireTimer, isSavedTimer, reachedTimerReminder, timerRemaining, type Timer } from '../lib/timer';
 
 const stepSelector = '.checklist > li > input[type="checkbox"]:not(:disabled)';
-const testTimerId = 'test-timer';
+type Reminder = { at: number; kind: 'range' } | { at: number; kind: 'prep'; message: string };
 const icons = {
   play: 'M8 5v14l11-7z',
   pause: 'M9 5v14m6-14v14',
@@ -101,29 +101,35 @@ function createAlarm() {
   return { unlock, ring, stop };
 }
 
-export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () => void) {
+export function initRecipeTimers(lang: Lang, save: () => void) {
   const labels = ui[lang].timer;
   const clock = new Intl.DateTimeFormat(lang, { timeStyle: 'short' });
   const date = new Intl.DateTimeFormat(lang, { dateStyle: 'short', timeStyle: 'short' });
   const alarm = createAlarm();
   const states: Record<string, Timer> = {};
   const views = new Map<string, ReturnType<typeof createView>>();
+  const reminded = new Set<string>();
+  const alarmOwners = new Set<string>();
   let interval: number | undefined;
 
   function timestamp(value: number) {
     return new Date(value).toDateString() === new Date().toDateString() ? clock.format(value) : date.format(value);
   }
 
-  function createView(id: string, duration: number) {
-    const isTest = id === testTimerId;
-    const unit = duration % 3_600_000 === 0 ? 'hour' : duration % 60_000 === 0 ? 'minute' : 'second';
-    const startLabel = labels.start(duration / (unit === 'hour' ? 3_600_000 : unit === 'minute' ? 60_000 : 1000), unit, isTest);
+  function createView(box: HTMLInputElement, duration: number, reminder?: Reminder) {
+    const id = box.id;
+    const min = reminder?.kind === 'range' ? reminder.at : duration;
+    const unit = duration % 3_600_000 === 0 && min % 3_600_000 === 0 ? 'hour'
+      : duration % 60_000 === 0 && min % 60_000 === 0 ? 'minute' : 'second';
+    const unitMs = unit === 'hour' ? 3_600_000 : unit === 'minute' ? 60_000 : 1000;
+    const amount = min === duration ? duration / unitMs : `${min / unitMs}–${duration / unitMs}`;
+    const startLabel = labels.start(amount, unit);
     const panel = document.createElement('div');
     panel.className = 'recipe-timer';
     const display = document.createElement('span');
     display.className = 'timer-countdown';
     display.setAttribute('role', 'timer');
-    display.setAttribute('aria-label', isTest ? labels.test : labels.label);
+    display.setAttribute('aria-label', labels.label);
     const status = document.createElement('p');
     status.className = 'timer-status';
     status.setAttribute('role', 'status');
@@ -164,6 +170,7 @@ export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () =>
       display.hidden = !timer;
       const focused = document.activeElement;
       toggle.hidden = state === 'finished';
+      toggle.disabled = reminder?.kind === 'range' && !timer && box.checked;
       startText.hidden = !!timer;
       const actionLabel = state === 'running' ? labels.pause : state === 'paused' ? labels.resume : startLabel;
       toggle.setAttribute('aria-label', actionLabel);
@@ -173,9 +180,11 @@ export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () =>
       if (focused === toggle && toggle.hidden) (silence.hidden ? status : silence).focus();
       if (focused === reset && reset.disabled) toggle.focus();
       const text = [
+        state && state !== 'finished' && reminded.has(id) && reminder &&
+          (reminder.kind === 'range' ? labels.checkNow : reminder.message || labels.prepareNow),
         timer && `${labels.started}: ${timestamp(timer.startedAt)}`,
         state === 'finished' && `${labels.finished}: ${timestamp(timer.finishedAt)}`,
-        state === 'finished' && soundUnavailable && labels.soundUnavailable,
+        soundUnavailable && labels.soundUnavailable,
       ].filter(Boolean).join(state === 'finished' ? '\n' : ' · ');
       if (statusText.textContent !== text) statusText.textContent = text;
       status.classList.toggle('timer-status-empty', !timer);
@@ -193,6 +202,8 @@ export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () =>
     return {
       panel,
       duration,
+      reminder,
+      box,
       render,
       renderCountdown,
       alarmResult(audible: boolean) {
@@ -213,22 +224,27 @@ export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () =>
     const step = box.parentElement!;
     const seconds = Number(step.dataset.recipeTimer);
     if (seconds > 0) {
-      const view = createView(box.id, seconds * 1000);
+      const at = Number(step.dataset.recipeTimerEarly) * 1000;
+      const prep = step.dataset.recipeTimerPrep;
+      const reminder: Reminder | undefined = at > 0
+        ? prep === undefined ? { at, kind: 'range' } : { at, kind: 'prep', message: prep }
+        : undefined;
+      const view = createView(box, seconds * 1000, reminder);
       step.append(view.panel);
       views.set(box.id, view);
     }
   }
 
-  const method = showTestTimer ? document.querySelector('.method') : null;
-  if (method) {
-    const view = createView(testTimerId, 30_000);
-    view.panel.id = testTimerId;
-    method.prepend(view.panel);
-    views.set(testTimerId, view);
+  function hideSilenceButtons() {
+    alarmOwners.clear();
+    for (const view of views.values()) view.hideSilence();
   }
 
-  function hideSilenceButtons() {
-    for (const view of views.values()) view.hideSilence();
+  function ringAlarm(id: string) {
+    if (alarmOwners.has(id)) alarm.stop();
+    const audible = alarm.ring(hideSilenceButtons);
+    if (audible) alarmOwners.add(id);
+    views.get(id)!.alarmResult(audible);
   }
 
   function stopAlarm() {
@@ -252,13 +268,18 @@ export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () =>
       const view = views.get(id)!;
       const current = expireTimer(timer, now);
       if (current === timer) {
-        view.renderCountdown(now);
+        if (view.reminder && !reminded.has(id) && reachedTimerReminder(timer, view.duration - view.reminder.at, now)) {
+          reminded.add(id);
+          if (ring) ringAlarm(id);
+          view.render();
+        } else view.renderCountdown(now);
         continue;
       }
       states[id] = current;
-      if (ring) view.alarmResult(alarm.ring(hideSilenceButtons));
+      if (ring) ringAlarm(id);
+      else view.clearAlarm();
       view.render();
-      changed ||= id !== testTimerId;
+      changed = true;
     }
     if (changed) save();
     syncSchedule();
@@ -273,17 +294,29 @@ export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () =>
     const next = changeTimer(current, action, view.duration, now);
     if (next === current) return false;
     if (next) states[id] = next;
-    else delete states[id];
+    else {
+      delete states[id];
+      reminded.delete(id);
+      clearTimerAlarm(id);
+    }
     view.render();
-    if (id !== testTimerId) save();
+    save();
     syncSchedule();
     return true;
   }
 
   function clear() {
     stopAlarm();
+    reminded.clear();
     for (const id of Object.keys(states)) delete states[id];
     for (const view of views.values()) view.clearAlarm();
+  }
+
+  function clearTimerAlarm(id: string) {
+    const view = views.get(id)!;
+    if (alarmOwners.delete(id) && !alarmOwners.size) stopAlarm();
+    view.hideSilence();
+    view.clearAlarm();
   }
 
   if (views.size > 0) {
@@ -295,18 +328,20 @@ export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () =>
 
   return {
     snapshot() {
-      const { [testTimerId]: _, ...recipeTimers } = states;
-      return recipeTimers;
+      return { ...states };
     },
     restore(saved: Record<string, unknown> | undefined) {
       clear();
       const now = Date.now();
       let expired = false;
       for (const [id, view] of views) {
-        const timer = id === testTimerId ? undefined : saved?.[id];
+        const timer = saved?.[id];
         if (isSavedTimer(timer)) {
-          states[id] = expireTimer(timer, now);
+          states[id] = view.reminder?.kind === 'range' && view.box.checked
+            ? changeTimer(timer, 'complete', view.duration, now)!
+            : expireTimer(timer, now);
           expired ||= states[id] !== timer;
+          if (view.reminder && reachedTimerReminder(states[id], view.duration - view.reminder.at, now)) reminded.add(id);
         }
         view.render();
       }
@@ -319,7 +354,18 @@ export function initRecipeTimers(lang: Lang, showTestTimer: boolean, save: () =>
       syncSchedule();
     },
     checked(box: HTMLInputElement) {
-      if (!box.checked || !box.matches(stepSelector) || !views.size) return false;
+      if (!box.matches(stepSelector) || !views.size) return false;
+      const view = views.get(box.id);
+      if (view?.reminder?.kind === 'range') {
+        const current = states[box.id];
+        if (box.checked && current && current.status !== 'finished') {
+          states[box.id] = changeTimer(current, 'complete', view.duration, Date.now())!;
+          clearTimerAlarm(box.id);
+          syncSchedule();
+        }
+        view.render();
+      }
+      if (!box.checked) return false;
       const method = box.closest('.method > .prose');
       if (!method) return false;
       const steps = [...method.querySelectorAll<HTMLInputElement>(stepSelector)];

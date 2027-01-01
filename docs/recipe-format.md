@@ -99,16 +99,19 @@ Lists outside the steps section stay normal lists.
 
 Do not add a separate timeline or schedule table to a recipe. Keep timing guidance in the relevant steps. The one exception is the [`planAhead`](#plan-ahead) overview for multi-part recipes.
 
-When writing or converting a recipe, add a timer to each step with an explicit, fixed wait, such as a 30-minute rest or a 10-minute bake. Put the marker at the end of the step's main text:
+When writing or converting a recipe, add a timer to each step with an actionable wait that has a stated duration. Put the marker at the end of the step's main text:
 
 ```markdown
 1. Cover the dough.
 2. Let it rest for 30 minutes. <!-- timer:30m -->
+3. Proof for 75–90 minutes. <!-- timer:75m-90m -->
 ```
 
-Use one timer per step, with a whole number of seconds (`s`), minutes (`m`) or hours (`h`), up to 7 days. Put the same marker on the same step in both languages. Keep the written duration: Classic, print and readers without JavaScript only get the recipe text. Leave estimates, ranges, and waits defined by a cue such as “until golden” as written; don't choose a duration for them. Skip crossed-out steps.
+Use one timer per step, with a whole number of seconds (`s`), minutes (`m`) or hours (`h`), up to 7 days. A range rings at both ends; checking off the step cancels any remaining alert. For a step with a stated approximate duration, use that duration as a reminder and keep the readiness cue in the text. Don't guess a duration for cues like “until golden” on their own. Skip crossed-out steps.
 
-Use timers for actionable waits or reminders, including multi-hour daytime rests. Leave overnight waits as plain instructions. If the recipe gives an exact time to check progress, put the timer where the wait starts, not on the later check step.
+A fixed timer can have a prep reminder, for example `<!-- timer:45m; prep:5m; Prepare the dough for the oven -->`. It rings with that instruction 5 minutes before the end, then rings again at the end. The instruction is optional; `<!-- timer:45m; prep:5m -->` uses “Prepare now.” Use a prep reminder only when the lead time is known. The lead time must be shorter than the timer, and cannot be combined with a range.
+
+Match the timer and any reminder times in both languages, and translate the prep instruction. Keep all timing and prep instructions in the visible recipe: Classic, print and readers without JavaScript only get the recipe text. Leave overnight waits, recipe-wide estimates and package-relative times as plain instructions. Put the timer where the wait starts, not on the later check step.
 
 ### Inline ingredient amounts
 
@@ -213,7 +216,7 @@ Standard Markdown tables work and scroll sideways on phones.
 2. Move every quantity into the ingredient list. Keep the source wording, language and units; fix only obvious typos.
 3. Turn alternative amounts such as "255 g (315 g ohne Kochstück)" into the main amount plus a `>` variant note under that stage, labelled "für die Grundmenge".
 4. Calculate the `grams` base from the final dough as described in [Scaling](#scaling).
-5. Add [inline ingredient amounts](#inline-ingredient-amounts) for known quantities and [timers](#steps) for fixed waits given in the source.
+5. Add [inline ingredient amounts](#inline-ingredient-amounts) for known quantities and [timers](#steps) for actionable waits given in the source.
 6. Save it in the source's language folder, then write the other language per [translation.md](translation.md).
 7. Run `npm test` and `npm run build`. The conversion is done when both pass.
 8. List any contradictions in the source for the author, e.g. an amount in a step that doesn't match the ingredient list, or a stage that is never added to the final dough. Leave them as written.

@@ -608,10 +608,6 @@ body::before {
   pointer-events: none;
 }
 
-#test-timer {
-  margin-block-end: 1.25rem;
-}
-
 @media screen {
   .checklist > li:has(> .recipe-timer) {
     border-bottom: 0;

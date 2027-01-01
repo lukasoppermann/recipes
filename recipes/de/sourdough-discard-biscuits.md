@@ -25,13 +25,6 @@ ingredients:
     - Geschmolzene Butter zum Bestreichen nach dem Backen (optional)
 ---
 
-## Zusammensetzung des Anstellguts
-
-- Hydration: 50 %
-- Weizenmehl Type 550: 44,44 %
-- Roggenvollkornmehl: 22,22 %
-- Wasser: 33,33 %
-
 ## Zubereitung
 
 ### Teig zubereiten
@@ -81,3 +74,7 @@ ingredients:
 5. Backen, bis sie gut aufgegangen und goldbraun sind.
 6. Nach Belieben direkt nach dem Backen mit geschmolzener Butter bestreichen.
 7. Vor dem Servieren 5 Minuten abkühlen lassen. <!-- timer:5m -->
+
+## Hinweise
+
+Die Anstellgut-Reste bestehen zu 1/3 aus Wasser und zu 2/3 aus Mehl (33 % Roggenvollkornmehl, 67 % Weizenmehl Type 550).

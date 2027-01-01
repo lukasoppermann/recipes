@@ -87,16 +87,18 @@ const clientData = {
           {
             scale.by !== 'pan' && (
               <div class="field">
-                <label for="amount">{scale.by === 'servings' ? t.servings : t.totalWeight}</label>
+                <label for="amount">
+                  {scale.by === 'servings' ? t.servings : scale.by === 'items' ? scale.item : t.totalWeight}
+                </label>
                 <div class="stepper">
                   <button type="button" data-step="-1" aria-label={t.less}>−</button>
                   <div class="affix centered" data-affix>
                     <input
                       id="amount"
                       type="number"
-                      inputmode="decimal"
+                      inputmode={scale.by === 'items' ? 'numeric' : 'decimal'}
                       min="0"
-                      step={scale.by === 'servings' ? 1 : 50}
+                      step={scale.by === 'grams' ? 50 : 1}
                       value={scale.base}
                     />
                     {scale.by === 'grams' && (

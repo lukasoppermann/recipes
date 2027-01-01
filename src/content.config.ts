@@ -24,6 +24,7 @@ const ingredients = z.union([
 const scale = z.discriminatedUnion('by', [
   z.strictObject({ by: z.literal('servings'), base: z.number().positive() }),
   z.strictObject({ by: z.literal('grams'), base: z.number().positive() }),
+  z.strictObject({ by: z.literal('items'), base: z.number().int().positive(), item: z.string().min(1) }),
   z.strictObject({
     by: z.literal('pan'),
     diameter: z.number().positive(),
@@ -37,10 +38,14 @@ const recipes = defineCollection({
   schema: z.strictObject({
     title: z.string().min(1),
     description: z.string().optional(),
+    cardTitle: z.string().min(1).optional(),
+    cardDescription: z.string().min(1).optional(),
     category: z.string().min(1),
+    subcategories: z.array(z.string().min(1)).default([]),
     tags: z.array(z.string()).default([]),
     scale,
     crust: z.string().optional(),
+    planAhead: z.array(z.string().min(1)).min(1).optional(),
     ingredients,
   }),
 });

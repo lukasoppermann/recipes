@@ -117,6 +117,16 @@ test('translations must exist and keep every amount and unit', () => {
     ['en', 'de'],
   ).join('\n');
   assert.match(struck, /line 1: struck through in only one language/);
+
+  const scones = (id: string, item: string, base = 8): TranslatableRecipe => ({
+    id,
+    data: { scale: { by: 'items', base, item }, ingredients: [] },
+  });
+  assert.deepEqual(findTranslationErrors([scones('de/scones', 'Scones'), scones('en/scones', 'Scones (each)')], ['en', 'de']), []);
+  assert.match(
+    findTranslationErrors([scones('de/scones', 'Scones', 6), scones('en/scones', 'Scones')], ['en', 'de']).join('\n'),
+    /"scale" differs/,
+  );
 });
 
 test('turns only lists under a Steps heading into checklists', () => {

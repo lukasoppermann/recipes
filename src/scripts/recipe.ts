@@ -11,7 +11,7 @@ import {
 
 interface RecipeData {
   slug: string;
-  by: 'servings' | 'grams' | 'pan';
+  by: 'servings' | 'grams' | 'items' | 'pan';
   base: number | null;
   pan: Pan | null;
   ownBorder: boolean | null;
@@ -72,7 +72,7 @@ export function initRecipe() {
   // Returns null while any input is invalid, so the last valid amounts stay visible.
   function factors(): { main: number; crust: number } | null {
     if (data.by !== 'pan') {
-      const value = readNumber(amount!, false);
+      const value = readNumber(amount!, data.by === 'items');
       return value === null ? null : { main: ratioFactor(value, data.base!), crust: 1 };
     }
     const d = readNumber(diameter!, false);

@@ -2,6 +2,7 @@
 // Other lists in the recipe stay untouched.
 
 import { formatAmount, formatFraction, parseIngredient, usesFractions } from './scale.ts';
+import { ui } from './i18n.ts';
 
 interface Node {
   type: string;
@@ -14,7 +15,7 @@ interface Node {
 interface RecipeFile {
   path?: string;
   history?: string[];
-  data?: { astro?: { frontmatter?: { ingredients?: unknown } } };
+  data?: { astro?: { frontmatter?: { ingredients?: unknown; crust?: unknown } } };
 }
 
 const STEP_HEADING = /^(steps|method|instructions|zubereitung|anleitung)$/i;
@@ -164,6 +165,11 @@ export function rehypeChecklist() {
       if (node.type !== 'element') continue;
       if (node.tagName === 'h1' || node.tagName === 'h2') {
         inSteps = node.tagName === 'h2' && STEP_HEADING.test(textOf(node).trim());
+        if (inSteps) {
+          // Hidden where this recipe is embedded as a crust; on a recipe with a crust, it names the filling part.
+          node.properties = { ...node.properties, className: ['steps-heading'] };
+          if (file?.data?.astro?.frontmatter?.crust) node.children = [{ type: 'text', value: ui[lang].filling }];
+        }
         continue;
       }
       if (!inSteps || (node.tagName !== 'ol' && node.tagName !== 'ul')) continue;

@@ -54,6 +54,7 @@ ingredients:
 | `tags` | no | Lowercase search words, in the file's language. |
 | `scale` | yes | See [Scaling](#scaling). |
 | `crust` | no | Slug of a crust recipe, the same in both languages. See [Embedded crusts](#embedded-crusts). |
+| `planAhead` | no | Make-ahead overview for multi-part recipes, shown first in the method. See [Plan ahead](#plan-ahead). |
 | `ingredients` | yes | A list, or groups of lists. See [Ingredients](#ingredients). |
 
 Unknown fields fail the build.
@@ -96,7 +97,7 @@ Use [inline ingredient amounts](#inline-ingredient-amounts) when a step uses a k
 
 Lists outside the steps section stay normal lists.
 
-Do not add a separate timeline or schedule table to a recipe. Keep timing guidance in the relevant steps.
+Do not add a separate timeline or schedule table to a recipe. Keep timing guidance in the relevant steps. The one exception is the [`planAhead`](#plan-ahead) overview for multi-part recipes.
 
 When writing or converting a recipe, add a timer to each step with an explicit, fixed wait, such as a 30-minute rest or a 10-minute bake. Put the marker at the end of the step's main text:
 
@@ -140,11 +141,27 @@ Each recipe picks one mode. The category never decides it.
 - **`grams` base** is the dough weight before baking: the sum of everything that goes into the final dough, counting each stage once. For the example above: 635 g Sauerteig + 240 g Kochstück + 255 g Mehl + 130 g Wasser + 7 g Salz = 1267 g.
 - **Pan** scaling uses bottom area and assumes the same depth. Five 13 cm pans = 1.25 × one 26 cm pan. Baking times never change.
 
+## Plan ahead
+
+Multi-part recipes, such as a cake with a crust, filling and topping, can list what to prepare ahead and how early. It shows first in the method as a numbered checklist, separate from the steps. Write one line per part, starting with a linked label that points at the part's `###` heading:
+
+```yaml
+planAhead:
+  - '[Teig](#teig): bis zu ein paar Tage vorher zubereiten und einfrieren.'
+  - '[Am Serviertag](#lemon-curd-verarbeiten): Curd auftragen und dekorieren.'
+```
+
+- The anchor is the heading in lowercase, with spaces as hyphens and other punctuation removed, e.g. `### Lemon Curd verarbeiten` → `#lemon-curd-verarbeiten`. Headings from an embedded crust work too. The build fails if an anchor matches no heading on the page.
+- Keep the list in the same order as the recipe's parts. Reorder the parts (and their ingredient groups) if the best working order differs.
+- Quote each line. Keep the detailed timing in the steps too; the list is an overview. Don't use it for single-part recipes.
+
 ## Embedded crusts
 
 A **crust recipe** is a pan recipe that also sets `scale.border`: `true` if its amounts include a 3 cm side wall, `false` if they cover only the bottom.
 
 Another pan recipe can embed it with `crust: <slug>`. The crust's ingredients and steps then appear inline, scaled from the crust's own pan to the reader's pan. A reader toggle for the 3 cm border changes only the crust.
+
+On the combined page, the method is split into parts: the crust's steps appear under a linked "Crust: …" heading, and the recipe's own `## Method` heading is shown as "Filling". Put steps that belong to the base, such as a chocolate coating, in the crust recipe.
 
 The build fails if the slug doesn't exist, points to a recipe that isn't a crust, or the crust embeds another crust.
 

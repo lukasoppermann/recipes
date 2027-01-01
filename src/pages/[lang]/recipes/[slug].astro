@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import FavoriteButton from '../../../components/FavoriteButton.astro';
 import IngredientList from '../../../components/IngredientList.astro';
+import PlanAhead from '../../../components/PlanAhead.astro';
 import { LANGS, href, ui } from '../../../lib/i18n';
 import { getRecipes, type Recipe } from '../../../lib/recipes';
 import { isCrust } from '../../../lib/links';
@@ -31,8 +32,18 @@ const { recipe, crust } = Astro.props;
 const { data, lang } = recipe;
 const { scale } = data;
 const t = ui[lang];
-const { Content } = await render(recipe);
-const CrustContent = crust ? (await render(crust)).Content : null;
+const { Content, headings } = await render(recipe);
+const crustRender = crust ? await render(crust) : null;
+const CrustContent = crustRender?.Content ?? null;
+
+// Plan-ahead links must point at a heading on this page.
+const anchors = new Set([...headings, ...(crustRender?.headings ?? [])].map((h) => h.slug));
+for (const item of data.planAhead ?? []) {
+  const target = /^\[[^\]]+\]\(#([^)\s]+)\):/.exec(item)?.[1];
+  if (target && !anchors.has(target)) {
+    throw new Error(`${recipe.id}: planAhead links to #${target}, which is not a heading on this page.`);
+  }
+}
 
 const panSizes =
   scale.by === 'pan' ? [...new Set([...PAN_SIZES, scale.diameter])].sort((a, b) => a - b) : [];
@@ -179,7 +190,7 @@ const clientData = {
             )
           }
         </form>
-        <div class="panel-body cut">
+        <div class:list={['panel-body', 'cut', { 'has-crust': crust }]}>
         <p class="print-scale" id="print-scale"></p>
 
         {
@@ -187,7 +198,7 @@ const clientData = {
             <IngredientList
               groups={crust.data.ingredients}
               scaleGroup="crust"
-              heading={`${t.crust} · ${crust.data.title}`}
+              heading={t.crust}
               lang={lang}
             />
           )
@@ -199,6 +210,9 @@ const clientData = {
       </div>
 
       <div class="method cut">
+        {
+          data.planAhead && <PlanAhead items={data.planAhead} lang={lang} />
+        }
         {
           crust && CrustContent && (
             <section class="component prose" aria-labelledby="crust-heading" data-group="crust">
@@ -299,8 +313,10 @@ const clientData = {
     text-transform: uppercase;
   }
 
-  .back:hover {
-    color: var(--ink);
+  @media (hover: hover) {
+    .back:hover {
+      color: var(--ink);
+    }
   }
 
   .back svg {
@@ -331,18 +347,22 @@ const clientData = {
     text-decoration: none;
   }
 
-  .tags .chip:hover {
-    color: var(--ink);
-    text-decoration: underline;
+  @media (hover: hover) {
+    .tags .chip:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
   }
 
   .tags .category {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
 
-  .tags .category:hover {
-    color: var(--accent);
+  @media (hover: hover) {
+    .tags .category:hover {
+      color: var(--accent-text);
+    }
   }
 
 
@@ -372,6 +392,10 @@ const clientData = {
   .panel-body {
     --cut-bg: var(--surface);
     padding: 0.5rem 1.25rem 1.5rem;
+  }
+
+  .panel-body.has-crust {
+    padding-block-start: 1.25rem;
   }
 
   /* Orange control block at the top of the ingredient sheet. */
@@ -481,8 +505,10 @@ const clientData = {
     cursor: pointer;
   }
 
-  .combo-toggle:hover {
-    background: var(--accent-soft);
+  @media (hover: hover) {
+    .combo-toggle:hover {
+      background: var(--accent-soft);
+    }
   }
 
   .combo-toggle svg {
@@ -526,10 +552,15 @@ const clientData = {
     border-bottom: 0;
   }
 
-  .combo-menu li:hover,
   .combo-menu li:focus {
     outline: none;
     background: var(--accent-soft);
+  }
+
+  @media (hover: hover) {
+    .combo-menu li:hover {
+      background: var(--accent-soft);
+    }
   }
 
   .combo-menu li[aria-selected='true'] {
@@ -576,8 +607,10 @@ const clientData = {
     cursor: pointer;
   }
 
-  .stepper button:hover {
-    background: var(--accent-soft);
+  @media (hover: hover) {
+    .stepper button:hover {
+      background: var(--accent-soft);
+    }
   }
 
   .stepper button:first-child {
@@ -631,13 +664,20 @@ const clientData = {
     background: radial-gradient(circle, currentColor 1.1px, transparent 1.4px) 0 0 / 3px 5.5px space;
   }
 
-  .reset:hover {
-    --cut-bg: var(--accent);
-    color: #fff;
+  @media (hover: hover) {
+    .reset:hover {
+      --cut-bg: var(--accent);
+      color: #fff;
+    }
   }
 
   .reset:focus-visible {
     outline-offset: -4px;
+  }
+
+  /* The "Crust: …" heading replaces the embedded crust's own method heading. */
+  .component :global(.steps-heading) {
+    display: none;
   }
 
   .method {
@@ -692,20 +732,17 @@ const clientData = {
     }
   }
 
-  .method > :first-child > :global(h2:first-child) {
+  /* Line the method's first label up with "Zutaten" in the scaler card. :global also covers
+     sections rendered by other components, such as the plan-ahead list. */
+  .method > :global(:first-child > :first-child) {
     margin-top: 0;
   }
 
-  /* Line the method's first label up with "Zutaten" in the scaler card. */
-  .method > :first-child > :global(:first-child) {
-    margin-top: 0;
-  }
-
-  .component {
+  .method > :global(.component) {
     margin-bottom: 2.5rem;
   }
 
-  .component > h2 {
+  .method > :global(.component > h2) {
     margin-top: 0;
   }
 

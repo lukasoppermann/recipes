@@ -8,28 +8,30 @@ subcategories: [Crusts]
 tags: [tart crust, sablé, lemon, almonds]
 scale:
   by: pan
-  diameter: 26
+  diameter: 13
   count: 1
   border: false
 ingredients:
-  - 140 g | wheat flour type 550
-  - 48 g | ground almonds
-  - 112 g | butter, softened
-  - 88 g | caster sugar
-  - 40 g | egg yolk
-  - 3,2 g | baking powder
-  - 1,2 g | salt
-  - 1 | lemon, zest
-  - 4 pinch | vanilla powder
+  - 35 g | wheat flour type 550
+  - 12 g | ground almonds
+  - 28 g | butter, softened
+  - 22 g | caster sugar
+  - 10 g | egg yolk
+  - 0,8 g | baking powder
+  - 0,3 g | salt
+  - 1/4 | lemon, zest
+  - 1 pinch | vanilla powder
+  - Dark chocolate as needed
 ---
 
 ## Method
 
 ### Dough
 
-1. **Cream butter and sugar:** Mix the softened butter and caster sugar until smooth, but don't whip in much air.
-2. **Add the yolk:** Mix in the egg yolk, lemon zest and vanilla.
-3. **Incorporate the flour:** Sift the flour, almonds, baking powder and salt together. Fold into the butter mixture just until a dough forms. Don't knead.
+1. Cream <span data-ingredient="butter, softened">28 g</span> softened butter and <span data-ingredient="caster sugar">22 g</span> caster sugar for 1–2 minutes without whipping in much air.
+2. Mix in <span data-ingredient="egg yolk">10 g</span> egg yolk, the zest of <span data-ingredient="lemon, zest">1/4</span> lemon and <span data-ingredient="vanilla powder">1 pinch</span> vanilla powder.
+3. In a separate bowl, mix <span data-ingredient="wheat flour type 550">35 g</span> flour, <span data-ingredient="ground almonds">12 g</span> ground almonds, <span data-ingredient="baking powder">0.8 g</span> baking powder and <span data-ingredient="salt">0.3 g</span> salt.
+4. Fold the dry ingredients into the butter mixture with a spatula just until a smooth, soft dough forms. Don't knead.
 
 ### Rolling & chilling
 
@@ -38,7 +40,7 @@ ingredients:
 1. Place the dough between two sheets of baking paper.
 2. Roll it out evenly to 6–7 mm thick.
 3. Chill in the fridge for 45–60 minutes.
-4. Then put it in the freezer for 25–30 minutes, until the dough is firm enough.
+4. Then freeze for 20–25 minutes so the baking paper peels off more easily.
 5. Carefully peel off the top sheet of baking paper, keeping it flat.
 6. Flip the dough and peel off the second sheet.
 7. Place the cold dough on the perforated silicone baking mat.
@@ -50,8 +52,14 @@ ingredients:
 
 1. Preheat the oven to 170 °C (top and bottom heat).
 2. Place the perforated silicone mat on a baking tray, ideally a perforated one too.
-3. Leave the lightly greased tart ring around the base so it keeps its shape while baking.
-4. Bake straight from the fridge or freezer.
-5. Bake for about 14–18 minutes, until evenly golden brown.
-6. Let it cool completely on the silicone mat.
-7. Carefully remove the tart ring and the silicone mat.
+3. Leave the tart ring around the flat base and bake for about 14–18 minutes, until evenly golden brown.
+4. Let it cool completely on the silicone mat. The base firms up as it cools.
+5. Carefully remove the tart ring and the silicone mat.
+
+> Bake any leftover dough as butter biscuits.
+
+### Chocolate coating
+
+1. Warm the dark chocolate to 45–49 °C, stir as it cools to 27–28 °C, then gently reheat it to 31–32 °C.
+2. Use a pastry brush to coat the fully cooled base with a thin layer of chocolate. Seal the entire top right up to the edge. Keep the coating about 0.3–0.5 mm thick so the base is easy to cut with a fork.
+3. Let the chocolate set completely.

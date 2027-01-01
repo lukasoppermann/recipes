@@ -18,6 +18,7 @@
     --done: #000;
     --rule-soft: #999;
     --accent: #000;
+    --accent-text: #000;
     --accent-soft: #fff;
     --font-text: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-ui: var(--font-text);
@@ -151,6 +152,10 @@
     border-top: 1px solid #000;
     background: none;
     opacity: 1;
+  }
+
+  .recipe:not(#_) .component .steps-heading {
+    display: none;
   }
 
   .recipe:not(#_) .scaler h2 {

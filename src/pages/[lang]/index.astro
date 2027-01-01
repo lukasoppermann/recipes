@@ -297,9 +297,14 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
     transition: stroke 0.2s;
   }
 
-  .search button:hover svg,
   .search:focus-within svg {
     stroke: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .search button:hover svg {
+      stroke: var(--accent);
+    }
   }
 
   .search input {
@@ -320,9 +325,14 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
     outline: none;
   }
 
-  .search input:hover,
   .search input:focus {
     border-color: var(--paper);
+  }
+
+  @media (hover: hover) {
+    .search input:hover {
+      border-color: var(--paper);
+    }
   }
 
   .search input::placeholder {
@@ -339,10 +349,16 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
     background: rgb(255 255 255 / 10%);
   }
 
-  .search[data-variant='fill'] input:hover,
   .search[data-variant='fill'] input:focus {
     border-color: transparent;
     background: rgb(255 255 255 / 16%);
+  }
+
+  @media (hover: hover) {
+    .search[data-variant='fill'] input:hover {
+      border-color: transparent;
+      background: rgb(255 255 255 / 16%);
+    }
   }
 
   /* Cut out of the header: the header rules frame the field, with a small gap on each side. */
@@ -419,9 +435,11 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
     outline-color: var(--paper);
   }
 
-  .filters .chip:hover {
-    background: var(--accent-soft);
-    color: var(--ink);
+  @media (hover: hover) {
+    .filters .chip:hover {
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
   }
 
   .filters .chip[aria-pressed='true'] {
@@ -472,8 +490,10 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
     transition: translate 0.2s var(--ease);
   }
 
-  .back:hover svg {
-    translate: -3px 0;
+  @media (hover: hover) {
+    .back:hover svg {
+      translate: -3px 0;
+    }
   }
 
   .grid {
@@ -554,6 +574,9 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
 
   .card-title {
     min-width: 0;
+    /* Room for descenders, which the two-line clamp would otherwise clip; the margin keeps the layout. */
+    padding-bottom: 0.15em;
+    margin-bottom: -0.15em;
     font: 650 clamp(1.35rem, 2.2vw, 1.65rem)/1.1 var(--font-text);
     letter-spacing: -0.025em;
     overflow-wrap: anywhere;
@@ -584,7 +607,7 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
     display: grid;
     place-items: center;
     aspect-ratio: 5 / 4;
-    background: radial-gradient(circle, rgb(22 21 20 / 14%) 0.8px, transparent 1.2px) 0 0 / 6px 6px space;
+    background: radial-gradient(circle, rgb(0 0 0 / 14%) 0.8px, transparent 1.2px) 0 0 / 6px 6px space;
   }
 
   .card-figure::before {
@@ -618,6 +641,16 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
     font-size: 0.875rem;
     line-height: 1.4;
     overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 36.0625rem) {
+    .card-meta {
+      font-size: 0.75rem;
+    }
+
+    .card-desc {
+      font-size: 0.9375rem;
+    }
   }
 
   /* Heart sits in the description piece, where the reference has its dotted grip. */

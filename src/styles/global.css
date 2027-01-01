@@ -1,12 +1,13 @@
 :root {
   --paper: #efe5d3;
   --surface: #f8f2e6;
-  --ink: #161514;
+  --ink: #000;
   --muted: #5d564d;
-  --line: #161514;
-  --rule-soft: rgb(22 21 20 / 28%);
-  --accent: #e8571e;
-  --accent-hover: #f06a33;
+  --line: #000;
+  --rule-soft: rgb(0 0 0 / 28%);
+  --accent: #ec6229;
+  --accent-hover: #f2733d;
+  --accent-text: #d4501c;
   --accent-soft: #f5d6c2;
   --done: #6b645a;
   --danger: #b3261e;
@@ -17,7 +18,7 @@
   --seam: 3px;
   --cut: 5px;
   --shadow: none;
-  --dots: radial-gradient(circle, rgb(22 21 20 / 30%) 1px, transparent 1.4px) 0 0 / 9px 9px;
+  --dots: radial-gradient(circle, rgb(0 0 0 / 30%) 1px, transparent 1.4px) 0 0 / 9px 9px;
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
   --font-text: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-ui: var(--font-text);
@@ -247,10 +248,12 @@ select {
   text-decoration: none;
 }
 
-.site-header nav a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .site-header nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
 }
 
 .site-header .langs {
@@ -262,9 +265,11 @@ select {
   line-height: 1;
 }
 
-.site-header .langs a:hover {
-  text-decoration: none;
-  background: rgb(255 255 255 / 14%);
+@media (hover: hover) {
+  .site-header .langs a:hover {
+    text-decoration: none;
+    background: rgb(255 255 255 / 14%);
+  }
 }
 
 .site-header .langs a[aria-current='page'] {
@@ -379,8 +384,10 @@ body::before {
     color 0.2s;
 }
 
-.chip:hover {
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--accent-soft);
+  }
 }
 
 .chip[aria-pressed='true'] {
@@ -505,7 +512,8 @@ body::before {
   place-items: center;
   width: var(--check-size, 1.35rem);
   height: var(--check-size, 1.35rem);
-  margin: 0.15rem 0 0;
+  /* Centres the box on the first text line; inputs inherit the text's font and line height. */
+  margin: calc((1lh - var(--check-size, 1.35rem)) / 2) 0 0;
   border: 1.5px solid var(--ink);
   border-radius: 0;
   background: transparent;
@@ -547,7 +555,7 @@ body::before {
   .toggle input[type='checkbox'] {
     width: var(--check-size, 1.1rem);
     height: var(--check-size, 1.1rem);
-    margin-top: 0.3rem;
+    margin-top: calc((1lh - var(--check-size, 1.1rem)) / 2);
   }
 
   .checklist input[type='checkbox']::after,
@@ -691,8 +699,10 @@ body::before {
   cursor: pointer;
 }
 
-.recipe-timer button:hover {
-  background: var(--surface);
+@media (hover: hover) {
+  .recipe-timer button:hover {
+    background: var(--surface);
+  }
 }
 
 .recipe-timer[data-status='running'] .timer-toggle {
@@ -702,8 +712,10 @@ body::before {
   transform: translateX(3.25rem);
 }
 
-.recipe-timer[data-status='running'] .timer-toggle:hover {
-  background: var(--night);
+@media (hover: hover) {
+  .recipe-timer[data-status='running'] .timer-toggle:hover {
+    background: var(--night);
+  }
 }
 
 .timer-toggle path:last-child,

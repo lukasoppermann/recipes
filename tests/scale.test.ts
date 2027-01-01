@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { findLinkErrors, findTranslationErrors, type LinkableRecipe, type TranslatableRecipe } from '../src/lib/links.ts';
 import { rehypeChecklist } from '../src/lib/rehype-checklist.ts';
-import { crustFactor, formatAmount, formatFraction, panFactor, parseIngredient, ratioFactor, usesFractions } from '../src/lib/scale.ts';
+import { crustFactor, formatAmount, formatFraction, panFactor, parseAmount, parseIngredient, ratioFactor, stepValue, usesFractions } from '../src/lib/scale.ts';
 
 const close = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} ≠ ${expected}`);
 
@@ -22,6 +22,25 @@ test('parses scalable and fixed ingredient lines', () => {
 test('servings and grams scale by target / base', () => {
   assert.equal(ratioFactor(6, 2), 3);
   assert.equal(ratioFactor(920, 1840), 0.5);
+});
+
+test('steps snap weights to the step grid and keep the start at zero ticks', () => {
+  assert.equal(stepValue(1267, 0, 50, true), 1267);
+  assert.equal(stepValue(1267, 1, 50, true), 1300);
+  assert.equal(stepValue(1267, 2, 50, true), 1350);
+  assert.equal(stepValue(1267, -1, 50, true), 1250);
+  assert.equal(stepValue(1300, 1, 50, true), 1350);
+  assert.equal(stepValue(1300, -1, 50, true), 1250);
+  assert.equal(stepValue(40, -1, 50, true), 50);
+  assert.equal(stepValue(3, 1, 1), 4);
+  assert.equal(stepValue(2.5, 1, 1), 3.5);
+  assert.equal(stepValue(1, -3, 1), 1);
+});
+
+test('scaler input accepts decimal commas but not other number syntax', () => {
+  assert.equal(parseAmount('2,5'), 2.5);
+  assert.ok(Number.isNaN(parseAmount('0x10')));
+  assert.ok(Number.isNaN(parseAmount('1e3')));
 });
 
 test('five 13 cm pans from one 26 cm pan', () => {
@@ -133,6 +152,16 @@ test('translations must exist and keep every amount and unit', () => {
     ['en', 'de'],
   ).join('\n');
   assert.match(struck, /line 1: struck through in only one language/);
+
+  const scones = (id: string, item: string, base = 8): TranslatableRecipe => ({
+    id,
+    data: { scale: { by: 'items', base, item }, ingredients: [] },
+  });
+  assert.deepEqual(findTranslationErrors([scones('de/scones', 'Scones'), scones('en/scones', 'Scones (each)')], ['en', 'de']), []);
+  assert.match(
+    findTranslationErrors([scones('de/scones', 'Scones', 6), scones('en/scones', 'Scones')], ['en', 'de']).join('\n'),
+    /"scale" differs/,
+  );
 });
 
 test('turns only lists under a Steps heading into checklists', () => {

@@ -3,6 +3,7 @@
 export type Scale =
   | { by: 'servings'; base: number }
   | { by: 'grams'; base: number }
+  | { by: 'items'; base: number; item: string }
   | { by: 'pan'; diameter: number; count: number; border?: boolean };
 
 export interface LinkableRecipe {
@@ -64,6 +65,13 @@ const sameUnit = (a: string, b: string) => {
 };
 
 /** Every recipe exists in every language, with the same numbers. Only words may differ. */
+// The item label ("Scones") is translated; everything else in `scale` must match.
+function numbersOnly(scale: Scale) {
+  if (scale.by !== 'items') return scale;
+  const { item: _item, ...rest } = scale;
+  return rest;
+}
+
 export function findTranslationErrors(recipes: TranslatableRecipe[], langs: readonly string[]): string[] {
   const errors: string[] = [];
   const bySlug = new Map<string, Map<string, TranslatableRecipe>>();
@@ -89,7 +97,7 @@ export function findTranslationErrors(recipes: TranslatableRecipe[], langs: read
       const where = `recipes/${first.id}.md ↔ recipes/${other.id}.md`;
       const a = first.data;
       const b = other.data;
-      if (JSON.stringify(a.scale) !== JSON.stringify(b.scale)) errors.push(`${where}: "scale" differs.`);
+      if (JSON.stringify(numbersOnly(a.scale)) !== JSON.stringify(numbersOnly(b.scale))) errors.push(`${where}: "scale" differs.`);
       if ((a.crust ?? '') !== (b.crust ?? '')) errors.push(`${where}: "crust" differs.`);
       if (a.ingredients.length !== b.ingredients.length) {
         errors.push(`${where}: different number of ingredient groups.`);

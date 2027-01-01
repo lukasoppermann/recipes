@@ -59,7 +59,18 @@ export function parseIngredient(raw: string): Ingredient {
   return { kind: 'amount', amount, unit: match[2].trim(), name };
 }
 
-/** Servings and total grams both scale by target / base. */
+/**
+ * Moves `start` by `ticks` steps, never below one step. With `snap`, the first tick lands on
+ * the step grid: 1267 → 1300 up, 1250 down. Zero ticks always returns `start` unchanged.
+ */
+export function stepValue(start: number, ticks: number, step: number, snap = false): number {
+  if (ticks === 0) return start;
+  const from = !snap ? start : ticks > 0 ? Math.floor(start / step) * step : Math.ceil(start / step) * step;
+  // Rounding keeps decimal steps like 0.5 free of float noise.
+  return Math.max(step, Math.round((from + ticks * step) * 1e6) / 1e6);
+}
+
+/** Servings, items and total grams all scale by target / base. */
 export function ratioFactor(target: number, base: number): number {
   return target / base;
 }

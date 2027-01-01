@@ -25,13 +25,6 @@ ingredients:
     - Melted butter for brushing after baking (optional)
 ---
 
-## Sourdough starter composition
-
-- Hydration: 50%
-- Wheat flour type 550: 44.44%
-- Wholegrain rye flour: 22.22%
-- Water: 33.33%
-
 ## Method
 
 ### Prepare the dough
@@ -81,3 +74,7 @@ ingredients:
 5. Bake until well risen and golden brown.
 6. Optionally brush with melted butter immediately after removing them from the oven.
 7. Allow to cool for 5 minutes before serving. <!-- timer:5m -->
+
+## Notes
+
+The sourdough discard is 1/3 water, 2/9 wholegrain rye flour and 4/9 wheat flour type 550.

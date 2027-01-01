@@ -19,6 +19,8 @@ Every recipe ships in English (`recipes/en/`) and German (`recipes/de/`). The fi
 | German | English | Notes |
 | --- | --- | --- |
 | Anstellgut | starter | The sourdough culture you keep and feed. |
+| Anstellgut-Reste | sourdough discard | Starter removed before feeding, used for flavour rather than rise. |
+| tourieren | laminate | Folding dough in thirds to build layers. |
 | Sauerteig | sourdough | The ripe, mixed sourdough that goes into the main dough. |
 | Vorstufe | sourdough stage | A stage before the main dough. Use "pre-ferment" only for yeasted stages (Vorteig, Poolish, Biga). |
 | Vorteig | pre-ferment | Yeasted pre-dough. Keep *poolish* and *biga* as is. |

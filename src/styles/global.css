@@ -617,6 +617,11 @@ body::before {
   .checklist > li:has(> .recipe-timer) {
     border-bottom: 0;
   }
+
+  /* The timer's line is the step divider, so the next step starts the usual distance below it. */
+  .checklist > li:not(:last-child):has(> .recipe-timer:is([data-status='idle'], [data-status='finished'])) {
+    padding-bottom: 0;
+  }
 }
 
 .recipe-timer:is([data-status='running'], [data-status='paused']) {

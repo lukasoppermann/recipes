@@ -77,4 +77,4 @@ ingredients:
 
 ## Hinweise
 
-Die Anstellgut-Reste bestehen zu 1/3 aus Wasser, zu 2/9 aus Roggenvollkornmehl und zu 4/9 aus Weizenmehl Type 550.
+Die Anstellgut-Reste bestehen zu 1/3 aus Wasser und zu 2/3 aus Mehl (33 % Roggenvollkornmehl, 67 % Weizenmehl Type 550).

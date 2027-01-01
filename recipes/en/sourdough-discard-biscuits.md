@@ -77,4 +77,4 @@ ingredients:
 
 ## Notes
 
-The sourdough discard is 1/3 water, 2/9 wholegrain rye flour and 4/9 wheat flour type 550.
+The sourdough discard is 1/3 water and 2/3 flour (33% wholegrain rye flour, 67% wheat flour type 550).

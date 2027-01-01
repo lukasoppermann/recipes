@@ -45,7 +45,7 @@ ingredients:
 7. Gently combine until a rough dough forms.
 8. Transfer onto a lightly floured work surface.
 
-> **Important:** Do not knead the dough like bread dough. Work it as little as possible and keep the butter cold.
+> Do not knead the dough like bread dough. Work it as little as possible and keep the butter cold.
 
 ### Fold and laminate
 

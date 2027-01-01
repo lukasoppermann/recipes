@@ -45,7 +45,7 @@ ingredients:
 7. Vorsichtig vermengen, bis ein grober Teig entsteht.
 8. Auf eine leicht bemehlte Arbeitsfläche geben.
 
-> **Wichtig:** Den Teig nicht wie Brotteig kneten. So wenig wie möglich bearbeiten und die Butter kalt halten.
+> Den Teig nicht wie Brotteig kneten. So wenig wie möglich bearbeiten und die Butter kalt halten.
 
 ### Falten und tourieren
 

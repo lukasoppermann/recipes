@@ -481,7 +481,7 @@ body::before {
 }
 
 .checklist > li:last-child {
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 0;
 }
 
 @media screen {
@@ -592,13 +592,12 @@ body::before {
   align-items: center;
   gap: 0.4rem 0.6rem;
   min-width: 0;
-  padding: 0.25rem 0 0.5rem;
   border-bottom: 1px solid transparent;
   color: var(--ink);
   position: relative;
 }
 
-.recipe-timer::after {
+.checklist > li:not(:last-child) > .recipe-timer::after {
   content: '';
   position: absolute;
   inset: auto 0 -1px;
@@ -652,6 +651,7 @@ body::before {
   grid-template-columns: max-content minmax(0, 1fr);
   justify-items: start;
   column-gap: 0.85rem;
+  padding: 0.25rem 0 0.5rem;
 }
 
 .recipe-timer[data-status='finished'] .timer-countdown {
@@ -755,12 +755,11 @@ body::before {
 }
 
 .recipe-timer[data-status='idle'] button {
-  padding-inline: 0;
+  min-height: 1.5rem;
+  padding: 0;
   border: 0;
   background: transparent;
   text-align: start;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .recipe-timer[data-status='idle'] .timer-icon svg {

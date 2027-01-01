@@ -75,13 +75,12 @@ ingredients:
 1. Den Backofen gründlich vorheizen auf:
    - 220 °C Ober-/Unterhitze
    - 200 °C Umluft
-2. Die Biscuits aus dem Gefrierfach nehmen.
-3. Auf ein mit Backpapier belegtes Backblech legen.
-4. Die Oberseiten dünn mit Milch bestreichen.
-5. Direkt gefroren etwa 20–25 Minuten auf mittlerer Schiene backen. <!-- timer:20m-25m -->
-6. Backen, bis sie gut aufgegangen und goldbraun sind.
-7. Nach Belieben direkt nach dem Backen mit geschmolzener Butter bestreichen.
-8. Vor dem Servieren 5 Minuten abkühlen lassen. <!-- timer:5m -->
+2. Die Biscuits direkt aus dem Gefrierfach auf ein perforiertes Backblech legen.
+3. Die Oberseiten dünn mit Milch bestreichen.
+4. Direkt gefroren etwa 20–25 Minuten auf mittlerer Schiene backen. <!-- timer:20m-25m -->
+5. Backen, bis sie gut aufgegangen und goldbraun sind.
+6. Nach Belieben direkt nach dem Backen mit geschmolzener Butter bestreichen.
+7. Vor dem Servieren 5 Minuten abkühlen lassen. <!-- timer:5m -->
 
 ## Hinweise
 

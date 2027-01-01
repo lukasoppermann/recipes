@@ -75,13 +75,12 @@ ingredients:
 1. Preheat the oven thoroughly to:
    - 220 °C top and bottom heat
    - 200 °C fan oven
-2. Remove the biscuits from the freezer.
-3. Place them onto a baking tray lined with baking paper.
-4. Lightly brush the tops with milk.
-5. Bake directly from frozen for approximately 20–25 minutes on the middle rack. <!-- timer:20m-25m -->
-6. Bake until well risen and golden brown.
-7. Optionally brush with melted butter immediately after removing them from the oven.
-8. Allow to cool for 5 minutes before serving. <!-- timer:5m -->
+2. Place the biscuits onto a perforated baking tray straight from the freezer.
+3. Lightly brush the tops with milk.
+4. Bake directly from frozen for approximately 20–25 minutes on the middle rack. <!-- timer:20m-25m -->
+5. Bake until well risen and golden brown.
+6. Optionally brush with melted butter immediately after removing them from the oven.
+7. Allow to cool for 5 minutes before serving. <!-- timer:5m -->
 
 ## Notes
 

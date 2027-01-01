@@ -30,7 +30,7 @@ ingredients:
 
 ### Prepare the mascarpone cream
 
-1. Take the mascarpone and yoghurt out of the fridge 20–30 minutes before using them.
+1. Take the mascarpone and yoghurt out of the fridge 20–30 minutes before using them. <!-- timer:20m-30m -->
 2. Briefly stir the mascarpone with the icing sugar and salt until smooth.
 3. Gradually work in the yoghurt, lemon zest and lemon juice.
    - Stir only until the mixture is uniform.
@@ -40,7 +40,7 @@ ingredients:
 
 ### Add the gelatine (temperature matching)
 
-1. Soak the gelatine in cold water for 5–10 minutes.
+1. Soak the gelatine in cold water for 5–10 minutes. <!-- timer:5m-10m -->
 2. For sheet gelatine, squeeze out the excess water. Let powdered gelatine bloom as the packet says.
 3. Gently dissolve the gelatine over low heat.
    - Don't let it boil.
@@ -60,7 +60,7 @@ ingredients:
 4. Fill in the mascarpone cream to a height of about 2.5 cm and smooth the top.
 5. Cover and chill for at least 12 hours.
 6. Optionally spread [lemon curd](../lemon-curd/) over the set mascarpone cream.
-7. Chill for another 2–3 hours.
+7. Chill for another 2–3 hours. <!-- timer:2h-3h -->
 8. Remove the tart ring, then the acetate.
 
 ## Texture notes

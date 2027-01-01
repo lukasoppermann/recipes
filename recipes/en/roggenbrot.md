@@ -49,7 +49,7 @@ A cooked flour paste that keeps wholegrain breads moist: 1 part flour to 3–5 p
    - During this time the dough should rise a little (small air bubbles inside the dough).
 5. On a floured work surface, shape it into a boule without pressing.
    - Work your palm under the dough all the way around, lifting it slightly up towards the middle and pressing it down a little, until the underside is a smooth ball.
-6. Place it seam side down in the proofing basket, cover, and let it proof for 75–90 minutes. Dust the smooth top generously with flour so a fine crackled pattern forms.
+6. Place it seam side down in the proofing basket, cover, and let it proof for 75–90 minutes. Dust the smooth top generously with flour so a fine crackled pattern forms. <!-- timer:75m-90m -->
 7. Preheat the oven to 250 °C.
 8. When the loaf is ready (cracks about 5 mm wide on the surface), tip it out of the proofing basket so the seam stays on the bottom during baking and the crackled pattern faces up.
-9. Bake with steam at 220 °C for about 60 minutes until deep brown.
+9. Bake with steam at 220 °C for about 60 minutes until deep brown. <!-- timer:60m -->

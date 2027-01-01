@@ -24,6 +24,5 @@ Add each recipe twice, in `recipes/en/` and `recipes/de/`, with the same file na
 - Search matches the title, category and tags.
 - Category chips filter the list. Links like `/de/?category=Brot` work too.
 - Each recipe remembers its size, checkmarks and timers in this browser, across reloads and in both languages. "Reset recipe" below the ingredients restores the original size and clears checks and timers.
-- In the current design, checking a step starts the timer on the next step if it has one. You can also start it by hand. Pause to resume or reset; a finished timer keeps its start and finish times until you reset the recipe. A browser alarm may not sound if the recipe is closed, the device is locked, or the browser blocks sound.
-- To try the alarm without changing recipe progress, open `/en/recipes/roggenbrot/?test-timer` and start the separate 30-second test timer. Reload to try again.
+- In the current design, checking a step starts the timer on the next step if it has one. You can also start it by hand. A range rings at both ends unless you check off the step early. A fixed timer can give a prep reminder before the final alarm. Pause to resume or reset; a finished timer keeps its start and finish times until you reset the recipe. A browser alarm may not sound if the recipe is closed, the device is locked, or the browser blocks sound.
 - Tap the heart to favorite a recipe. Favorites are saved in this browser only, with no sync between devices. They are shared across languages. See them all at `/en/?show=favorites`.

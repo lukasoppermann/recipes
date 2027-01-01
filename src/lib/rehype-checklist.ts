@@ -32,18 +32,35 @@ function prefixFor(file: { path?: string; history?: string[] } | undefined, fall
 
 const isBlank = (node: Node) => node.type === 'text' && !node.value?.trim();
 
-function takeTimer(item: Node, context: string): number | undefined {
-  let seconds: number | undefined;
+function takeTimer(item: Node, context: string) {
+  let timer: { dataRecipeTimer: number; dataRecipeTimerEarly?: number; dataRecipeTimerPrep?: string } | undefined;
+  function duration(value: string): number {
+    const match = /^([1-9]\d*)([smh])$/.exec(value.trim());
+    if (!match) throw new Error(`${context}: use a positive timer duration such as 30m`);
+    const seconds = Number(match[1]) * (match[2] === 'h' ? 3600 : match[2] === 'm' ? 60 : 1);
+    if (seconds > 7 * 24 * 3600) throw new Error(`${context}: timers cannot exceed 7 days`);
+    return seconds;
+  }
+
   function filter(child: Node): boolean {
     const comment =
       child.type === 'comment' ? child.value : child.type === 'raw' ? child.value?.match(/^\s*<!--([\s\S]*?)-->\s*$/)?.[1] : undefined;
     if (!comment || !/^\s*timer\s*:/.test(comment)) return true;
-    const marker = /^\s*timer:\s*([1-9]\d*)([smh])\s*$/.exec(comment);
-    if (!marker) throw new Error(`${context}: use a positive timer duration such as <!-- timer:30m -->`);
-    if (seconds !== undefined) throw new Error(`${context}: only one timer is allowed per step`);
-    const unit = marker[2];
-    seconds = Number(marker[1]) * (unit === 'h' ? 3600 : unit === 'm' ? 60 : 1);
-    if (seconds > 7 * 24 * 3600) throw new Error(`${context}: timers cannot exceed 7 days`);
+    if (timer) throw new Error(`${context}: only one timer is allowed per step`);
+    const marker = /^\s*timer:\s*([1-9]\d*[smh])(?:\s*-\s*([1-9]\d*[smh])|\s*;\s*prep:\s*([1-9]\d*[smh])(?:\s*;\s*(\S[^\r\n]*))?)?\s*$/.exec(comment);
+    if (!marker) throw new Error(`${context}: use a timer such as <!-- timer:30m -->`);
+    const [, first, end, prep, message] = marker;
+    const seconds = duration(first);
+    const total = end ? duration(end) : seconds;
+    const early = end ? seconds : prep ? total - duration(prep) : undefined;
+    if (early !== undefined && (early <= 0 || early >= total)) {
+      throw new Error(`${context}: the early reminder must be after the start and before the end`);
+    }
+    timer = {
+      dataRecipeTimer: total,
+      ...(early !== undefined && { dataRecipeTimerEarly: early }),
+      ...(prep && { dataRecipeTimerPrep: message?.trim() ?? '' }),
+    };
     return false;
   }
 
@@ -51,7 +68,7 @@ function takeTimer(item: Node, context: string): number | undefined {
     if (child.tagName === 'p') child.children = (child.children ?? []).filter(filter);
     return filter(child);
   });
-  return seconds;
+  return timer;
 }
 
 function inlineAmounts(node: Node, file: RecipeFile | undefined, lang: 'en' | 'de', context: string) {
@@ -182,7 +199,7 @@ export function rehypeChecklist() {
           properties: {
             ...item.properties,
             ...(mark && { className: [mark] }),
-            ...(timer !== undefined && !struck && { dataRecipeTimer: timer }),
+            ...(!struck && timer),
           },
           children: [
             {

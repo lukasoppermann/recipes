@@ -37,8 +37,9 @@ const en = {
   resetRecipe: 'Reset recipe',
   timer: {
     label: 'Timer',
-    test: 'Test timer',
-    start: (amount: number, unit: TimerUnit, test: boolean) => `Start ${amount}-${unit} ${test ? 'test timer' : 'timer'}`,
+    start: (amount: number | string, unit: TimerUnit) => `Start ${amount}-${unit} timer`,
+    checkNow: 'Check now',
+    prepareNow: 'Prepare now',
     pause: 'Pause',
     resume: 'Resume',
     reset: 'Reset timer',
@@ -84,9 +85,10 @@ const de: Strings = {
   resetRecipe: 'Rezept zurücksetzen',
   timer: {
     label: 'Timer',
-    test: 'Testtimer',
-    start: (amount, unit, test) =>
-      `${amount}-${{ hour: 'Stunden', minute: 'Minuten', second: 'Sekunden' }[unit]}-${test ? 'Testtimer' : 'Timer'} starten`,
+    start: (amount, unit) =>
+      `${amount}-${{ hour: 'Stunden', minute: 'Minuten', second: 'Sekunden' }[unit]}-Timer starten`,
+    checkNow: 'Jetzt prüfen',
+    prepareNow: 'Jetzt vorbereiten',
     pause: 'Pausieren',
     resume: 'Fortsetzen',
     reset: 'Timer zurücksetzen',

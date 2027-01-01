@@ -33,10 +33,10 @@ ingredients:
 
 1. Knoblauch fein hacken.
 2. Olivenöl in einer großen, tiefen Pfanne bei niedriger bis mittlerer Hitze erwärmen.
-3. Knoblauch 1–2 Minuten sanft anschwitzen, ohne ihn braun werden zu lassen.
-4. Tomatenmark und Paprikapulver hinzufügen und ca. 30 Sekunden mitrösten.
+3. Knoblauch 1–2 Minuten sanft anschwitzen, ohne ihn braun werden zu lassen. <!-- timer:1m-2m -->
+4. Tomatenmark und Paprikapulver hinzufügen und ca. 30 Sekunden mitrösten. <!-- timer:30s -->
 5. Passierte Tomaten hinzufügen und mit Salz abschmecken.
-6. Sauce 15–20 Minuten offen leicht köcheln lassen. Gelegentlich umrühren.
+6. Sauce 15–20 Minuten offen leicht köcheln lassen. Gelegentlich umrühren. <!-- timer:15m-20m -->
 
 ### Penne kochen
 
@@ -48,7 +48,7 @@ ingredients:
 
 1. Penne direkt in die tiefe Pfanne zur Tomatensauce geben.
 2. Nudelwasser hinzufügen.
-3. Alles bei mittlerer Hitze 1–2 Minuten unter Rühren oder Schwenken fertig garen, bis die Penne al dente sind und die Sauce gut an ihnen haftet.
+3. Alles bei mittlerer Hitze 1–2 Minuten unter Rühren oder Schwenken fertig garen, bis die Penne al dente sind und die Sauce gut an ihnen haftet. <!-- timer:1m-2m -->
 4. Bei Bedarf etwas weiteres Nudelwasser hinzufügen.
 5. Mit frischem Basilikum und optional Parmesan servieren.
 

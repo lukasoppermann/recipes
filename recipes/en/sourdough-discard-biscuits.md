@@ -68,10 +68,7 @@ ingredients:
 
 1. Place the shaped, unbaked biscuits directly into the freezer.
 2. Freeze until completely firm.
-3. Transfer into an airtight container or freezer bag.
-4. Keep frozen until ready to bake.
-
-No proofing or overnight fermentation is required.
+3. Transfer into an airtight container or freezer bag and keep frozen until ready to bake.
 
 ### Bake the following morning
 

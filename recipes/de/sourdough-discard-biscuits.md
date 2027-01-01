@@ -68,10 +68,7 @@ ingredients:
 
 1. Die geformten, ungebackenen Biscuits direkt ins Gefrierfach stellen.
 2. Vollständig durchfrieren lassen.
-3. In eine luftdichte Dose oder einen Gefrierbeutel umfüllen.
-4. Bis zum Backen gefroren lagern.
-
-Es ist keine Gare und keine Fermentation über Nacht nötig.
+3. In eine luftdichte Dose oder einen Gefrierbeutel umfüllen und bis zum Backen gefroren lagern.
 
 ### Am nächsten Morgen backen
 

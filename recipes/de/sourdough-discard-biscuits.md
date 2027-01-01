@@ -25,16 +25,7 @@ ingredients:
     - Geschmolzene Butter zum Bestreichen nach dem Backen (optional)
 ---
 
-## Anstellgut-Referenz
-
-Fütterungsverhältnis:
-
-- 30 g vorhandenes Anstellgut
-- 45 g Wasser
-- 30 g Roggenvollkornmehl
-- 60 g Weizenmehl Type 550
-
-Zusammensetzung des Anstellguts:
+## Zusammensetzung des Anstellguts
 
 - Hydration: 50 %
 - Weizenmehl Type 550: 44,44 %

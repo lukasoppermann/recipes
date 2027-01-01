@@ -25,16 +25,7 @@ ingredients:
     - Melted butter for brushing after baking (optional)
 ---
 
-## Sourdough starter reference
-
-Feeding ratio:
-
-- 30 g existing starter
-- 45 g water
-- 30 g wholegrain rye flour
-- 60 g wheat flour type 550
-
-Starter composition:
+## Sourdough starter composition
 
 - Hydration: 50%
 - Wheat flour type 550: 44.44%

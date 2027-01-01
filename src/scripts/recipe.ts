@@ -5,16 +5,19 @@ import {
   isPositiveInteger,
   isPositiveNumber,
   panFactor,
+  parseAmount,
   ratioFactor,
+  stepValue,
   type CrustPan,
   type Pan,
 } from '../lib/scale';
 import type { Timer } from '../lib/timer';
 import { initRecipeTimers } from './recipe-timers';
+import { bump, initGestures } from './scaler-gestures';
 
 interface RecipeData {
   slug: string;
-  by: 'servings' | 'grams' | 'pan';
+  by: 'servings' | 'grams' | 'items' | 'pan';
   base: number | null;
   pan: Pan | null;
   ownBorder: boolean | null;
@@ -29,11 +32,25 @@ function setInvalid(input: HTMLInputElement, invalid: boolean) {
   input.setAttribute('aria-invalid', String(invalid));
 }
 
-function readNumber(input: HTMLInputElement, integer: boolean): number | null {
-  const value = Number(input.value.replace(',', '.'));
-  const ok = integer ? isPositiveInteger(value) : isPositiveNumber(value);
-  setInvalid(input, !ok);
-  return ok ? value : null;
+// One parser for typing, steps, swipes and saved state. Counts must be whole numbers.
+function parseField(input: HTMLInputElement, value = input.value): number | null {
+  const n = parseAmount(value);
+  const ok = input.hasAttribute('data-integer') ? isPositiveInteger(n) : isPositiveNumber(n);
+  return ok ? n : null;
+}
+
+function readNumber(input: HTMLInputElement): number | null {
+  const value = parseField(input);
+  setInvalid(input, value === null);
+  return value;
+}
+
+// While the field is invalid, steps start from the recipe's own amount.
+const currentValue = (input: HTMLInputElement) => parseField(input) ?? Number(input.defaultValue);
+
+// Sizes the input to its text so the grey unit sits right behind the number.
+function fit(input: HTMLInputElement) {
+  input.style.width = `calc(${Math.max(1, input.value.length)}ch + 2px)`;
 }
 
 // Scaler inputs, checkmarks and timers per recipe, kept in this browser across reloads.
@@ -81,11 +98,11 @@ export function initRecipe() {
   // Returns null while any input is invalid, so the last valid amounts stay visible.
   function factors(): { main: number; crust: number } | null {
     if (data.by !== 'pan') {
-      const value = readNumber(amount!, false);
+      const value = readNumber(amount!);
       return value === null ? null : { main: ratioFactor(value, data.base!), crust: 1 };
     }
-    const d = readNumber(diameter!, false);
-    const n = readNumber(count!, true);
+    const d = readNumber(diameter!);
+    const n = readNumber(count!);
     if (d === null || n === null) return null;
     const withBorder = border?.checked ?? false;
     const main =
@@ -96,26 +113,6 @@ export function initRecipe() {
     return { main, crust };
   }
 
-  // Keeps each grey unit right behind its number.
-  const affixes = [...document.querySelectorAll<HTMLElement>('[data-affix]:has(.suffix)')].map((el) => ({
-    input: el.querySelector('input')!,
-    ghost: el.querySelector<HTMLElement>('.ghost')!,
-    suffix: el.querySelector<HTMLElement>('.suffix')!,
-  }));
-  function syncAffixes() {
-    for (const { input, ghost, suffix } of affixes) {
-      ghost.textContent = input.value;
-      // Centered fields reserve the unit's width on the right so number and unit center together.
-      if (suffix.parentElement!.classList.contains('centered')) {
-        const unit = suffix.lastChild as Text;
-        const range = document.createRange();
-        range.selectNode(unit);
-        input.style.paddingRight = `calc(0.6rem + ${range.getBoundingClientRect().width}px)`;
-        input.style.paddingLeft = '0.6rem';
-      }
-    }
-  }
-
   // One text line for paper, since the form itself isn't printed. Only set from valid input.
   const printScale = $('print-scale');
   const units: Record<string, string> = { amount: data.by === 'grams' ? '\u00a0g' : '', diameter: '\u00a0cm', count: '' };
@@ -123,14 +120,14 @@ export function initRecipe() {
     if (!printScale) return;
     const parts = fields.map((field) => {
       const label = form.querySelector(`label[for="${field.id}"]`)?.textContent?.trim();
-      return `${label}: ${formatAmount(Number(field.value.replace(',', '.')), data.lang)}${units[field.id]}`;
+      return `${label}: ${formatAmount(parseAmount(field.value), data.lang)}${units[field.id]}`;
     });
     if (border?.checked) parts.push(border.nextElementSibling!.textContent!.trim());
     printScale.textContent = parts.join(' · ');
   }
 
   function update() {
-    syncAffixes();
+    fields.forEach(fit);
     const f = factors();
     if (!f) return;
     for (const { el, isCrust } of amounts) {
@@ -148,7 +145,9 @@ export function initRecipe() {
   const timers = initRecipeTimers(data.lang, save);
 
   function save() {
-    const inputs: SavedState['inputs'] = Object.fromEntries(fields.map((f) => [f.id, f.value]));
+    const inputs: SavedState['inputs'] = Object.fromEntries(
+      fields.filter((f) => parseField(f) !== null).map((f) => [f.id, f.value]),
+    );
     if (border) inputs.border = border.checked;
     const checks = checkedIndexes(checkboxes());
     writeState(data.slug, { inputs, checks, plan: checkedIndexes(planBoxes()), timers: timers.snapshot() });
@@ -162,7 +161,8 @@ export function initRecipe() {
     }
     for (const field of fields) {
       const value = saved.inputs?.[field.id];
-      if (typeof value === 'string' && value) field.value = value;
+      // Skips values a recipe change made invalid, like a decimal for a new item count.
+      field.value = typeof value === 'string' && parseField(field, value) !== null ? value : field.defaultValue;
     }
     if (border && typeof saved.inputs?.border === 'boolean') border.checked = saved.inputs.border;
     const boxes = checkboxes();
@@ -179,22 +179,37 @@ export function initRecipe() {
   });
   form.addEventListener('submit', (e) => e.preventDefault());
 
-  initPanMenu(() => {
+  // Sets a control's value as if typed: scales, saves and nudges the number in the direction it moved.
+  function setValue(input: HTMLInputElement, value: number) {
+    const text = data.lang === 'de' ? String(value).replace('.', ',') : String(value);
+    if (text === input.value) return;
+    const dir = Math.sign(value - currentValue(input));
+    input.value = text;
     update();
     save();
-  });
+    bump(input, dir);
+  }
 
-  form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const input = button.parentElement!.querySelector('input')!;
-      const step = Number(input.step) || 1;
-      const current = Number(input.value) || 0;
-      const next = Math.max(step, current + Number(button.dataset.step) * step);
-      input.value = String(next);
-      update();
-      save();
+  // Minus, plus, arrow keys and swipes on servings, items, weight and number of pans.
+  form.querySelectorAll<HTMLElement>('.stepper').forEach((stepper) => {
+    const input = stepper.querySelector('input')!;
+    const step = Number(input.dataset.stepSize) || 1;
+    const snap = input.hasAttribute('data-snap');
+    const stepBy = (ticks: number, from = currentValue(input)) => setValue(input, stepValue(from, ticks, step, snap));
+
+    stepper.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
+      button.addEventListener('click', () => stepBy(Number(button.dataset.step)));
+    });
+    stepKeys(input, stepBy);
+    let start = 0;
+    initGestures(stepper, {
+      input,
+      flick: stepBy,
+      slide: { start: () => (start = currentValue(input)), move: (ticks) => stepBy(ticks, start) },
     });
   });
+
+  initPanMenu(diameter, setValue);
 
   // Back to the amounts the recipe is written for, with no checkmarks.
   $('reset-recipe')?.addEventListener('click', () => {
@@ -245,22 +260,36 @@ export function initRecipe() {
   update();
 }
 
+function stepKeys(input: HTMLInputElement, step: (dir: 1 | -1) => void) {
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') input.blur();
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    step(e.key === 'ArrowUp' ? 1 : -1);
+  });
+}
+
 // Dropdown of common pan sizes. Picking one fills the diameter field, which stays editable.
-function initPanMenu(onPick: () => void) {
+// Arrow keys and flicks move to the next or previous size, also while the list is open.
+function initPanMenu(input: HTMLInputElement | null, setValue: (input: HTMLInputElement, value: number) => void) {
   const combo = $('diameter-combo');
-  if (!combo) return;
-  const input = combo.querySelector('input')!;
+  if (!combo || !input) return;
   const toggle = combo.querySelector<HTMLButtonElement>('.combo-toggle')!;
   const menu = combo.querySelector<HTMLElement>('.combo-menu')!;
   const options = [...menu.querySelectorAll<HTMLElement>('[role="option"]')];
+  const sizes = options.map((o) => Number(o.dataset.value));
 
   const isOpen = () => !menu.hidden;
-  function open() {
-    const current = Number(input.value.replace(',', '.'));
+  const selected = () => options.find((o) => o.getAttribute('aria-selected') === 'true');
+  function mark() {
+    const current = parseAmount(input!.value);
     for (const o of options) o.setAttribute('aria-selected', String(Number(o.dataset.value) === current));
+  }
+  function open() {
+    mark();
     menu.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
-    (options.find((o) => o.getAttribute('aria-selected') === 'true') ?? options[0])?.focus();
+    (selected() ?? options[0])?.focus();
   }
   function close(focusToggle = false) {
     if (!isOpen()) return;
@@ -269,10 +298,17 @@ function initPanMenu(onPick: () => void) {
     if (focusToggle) toggle.focus();
   }
   function pick(option: HTMLElement) {
-    input.value = option.dataset.value!;
+    setValue(input!, Number(option.dataset.value));
     close();
-    input.focus();
-    onPick();
+    input!.focus();
+  }
+  function stepSize(dir: 1 | -1) {
+    const current = parseAmount(input!.value) || 0;
+    const next = dir > 0 ? sizes.find((s) => s > current) : [...sizes].reverse().find((s) => s < current);
+    if (next === undefined) return;
+    setValue(input!, next);
+    mark();
+    if (isOpen()) selected()?.focus();
   }
 
   toggle.addEventListener('click', () => (isOpen() ? close() : open()));
@@ -303,4 +339,6 @@ function initPanMenu(onPick: () => void) {
   document.addEventListener('pointerdown', (e) => {
     if (!combo.contains(e.target as Node)) close();
   });
+  stepKeys(input, stepSize);
+  initGestures(combo, { input, flick: stepSize });
 }

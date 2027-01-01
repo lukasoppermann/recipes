@@ -7,7 +7,7 @@ A file has two parts:
 - **Front matter** (between `---` lines) holds the metadata, the scaling mode and every ingredient. The site renders ingredients as a scalable checklist.
 - **Body** (Markdown) holds the steps, notes, tables and photos.
 
-`src/content.config.ts` enforces the front matter. `npm run build` fails on any mistake and names the file. It also fails when a recipe is missing in one language, or when the two files differ in `scale`, `crust`, or any ingredient amount or unit.
+`src/content.config.ts` enforces the front matter. `npm run build` fails on any mistake and names the file. It also fails when a recipe is missing in one language, or when the two files differ in `scale` (except the translated `item` label), `crust`, or any ingredient amount or unit.
 
 ## Template
 
@@ -139,9 +139,12 @@ Each recipe picks one mode. The category never decides it.
 | --- | --- | --- | --- |
 | Servings | `by: servings`, `base: 4` | Number of servings | Cooking: pasta, soups |
 | Total weight | `by: grams`, `base: 1267` | Total weight in g | Bread and doughs |
+| Item count | `by: items`, `base: 8`, `item: Scones` | Number of items; `item` is the field label | Things counted by the piece, where one isn't a serving: scones, rolls, cookies |
 | Round pan | `by: pan`, `diameter: 26`, `count: 1` | Pan diameter (type it, or pick 7, 13, 26 cm or the recipe's own size from the menu) and number of pans | Cakes and tarts |
 
 - **`grams` base** is the dough weight before baking: the sum of everything that goes into the final dough, counting each stage once. For the example above: 635 g Sauerteig + 240 g Kochstück + 255 g Mehl + 130 g Wasser + 7 g Salz = 1267 g.
+- **`items` base** is a whole number. Translate `item` (e.g. `Brötchen` ↔ `Rolls`); `base` stays the same in both files.
+- **Steps:** servings and items change by 1. Total weight changes by 50 g and snaps to the 50 g grid, so 1267 g goes to 1300 g or 1250 g.
 - **Pan** scaling uses bottom area and assumes the same depth. Five 13 cm pans = 1.25 × one 26 cm pan. Baking times never change.
 
 ## Plan ahead

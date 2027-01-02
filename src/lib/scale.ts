@@ -70,7 +70,7 @@ export function stepValue(start: number, ticks: number, step: number, snap = fal
   return Math.max(step, Math.round((from + ticks * step) * 1e6) / 1e6);
 }
 
-/** Servings, items and total grams all scale by target / base. */
+/** Servings, items, total grams and ml all scale by target / base. */
 export function ratioFactor(target: number, base: number): number {
   return target / base;
 }

@@ -104,7 +104,7 @@ const clientData = {
               <div class="strip">
                 <div class="field">
                   <label for="amount">
-                    {scale.by === 'servings' ? t.servings : scale.by === 'items' ? scale.item : t.totalWeight}
+                    {scale.by === 'servings' ? t.servings : scale.by === 'items' ? scale.item : scale.by === 'ml' ? t.volume : t.totalWeight}
                   </label>
                   <div class="ctrl stepper">
                     <button type="button" data-step="-1" aria-label={t.less}>−</button>
@@ -113,12 +113,14 @@ const clientData = {
                         id="amount"
                         type="text"
                         inputmode={scale.by === 'items' ? 'numeric' : 'decimal'}
-                        data-step-size={scale.by === 'grams' ? 50 : 1}
-                        data-snap={scale.by === 'grams' ? '' : undefined}
+                        data-step-size={scale.by === 'grams' || scale.by === 'ml' ? 50 : 1}
+                        data-snap={scale.by === 'grams' || scale.by === 'ml' ? '' : undefined}
                         data-integer={scale.by === 'items' ? '' : undefined}
                         value={scale.base}
                       />
-                      {scale.by === 'grams' && <span class="unit" aria-hidden="true">g</span>}
+                      {(scale.by === 'grams' || scale.by === 'ml') && (
+                        <span class="unit" aria-hidden="true">{scale.by === 'grams' ? 'g' : 'ml'}</span>
+                      )}
                     </div>
                     <button type="button" data-step="1" aria-label={t.more}>+</button>
                   </div>

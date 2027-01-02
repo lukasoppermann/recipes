@@ -17,7 +17,7 @@ import { bump, initGestures } from './scaler-gestures';
 
 interface RecipeData {
   slug: string;
-  by: 'servings' | 'grams' | 'items' | 'pan';
+  by: 'servings' | 'grams' | 'ml' | 'items' | 'pan';
   base: number | null;
   pan: Pan | null;
   ownBorder: boolean | null;
@@ -115,7 +115,7 @@ export function initRecipe() {
 
   // One text line for paper, since the form itself isn't printed. Only set from valid input.
   const printScale = $('print-scale');
-  const units: Record<string, string> = { amount: data.by === 'grams' ? '\u00a0g' : '', diameter: '\u00a0cm', count: '' };
+  const units: Record<string, string> = { amount: data.by === 'grams' ? '\u00a0g' : data.by === 'ml' ? '\u00a0ml' : '', diameter: '\u00a0cm', count: '' };
   function syncPrintScale() {
     if (!printScale) return;
     const parts = fields.map((field) => {

@@ -233,6 +233,10 @@
     border-top: 1px solid #000;
   }
 
+  .recipe:not(#_) h2 + .checklist {
+    border-top: 0;
+  }
+
   .recipe:not(#_) .checklist > li {
     grid-template-columns: auto 1fr;
     padding: 1.5mm 0;

@@ -25,6 +25,7 @@ const scale = z.discriminatedUnion('by', [
   z.strictObject({ by: z.literal('servings'), base: z.number().positive() }),
   z.strictObject({ by: z.literal('grams'), base: z.number().positive() }),
   z.strictObject({ by: z.literal('items'), base: z.number().int().positive(), item: z.string().min(1) }),
+  z.strictObject({ by: z.literal('ml'), base: z.number().positive() }),
   z.strictObject({
     by: z.literal('pan'),
     diameter: z.number().positive(),

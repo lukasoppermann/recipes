@@ -460,6 +460,11 @@ body::before {
   counter-reset: step;
 }
 
+/* The heading already draws a rule, so steps directly under it skip their own. */
+h2 + .checklist {
+  border-top: 0;
+}
+
 .checklist > li {
   --check-size: 1.35rem;
   --check-gap: 0.75rem;

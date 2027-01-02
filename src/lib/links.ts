@@ -4,6 +4,7 @@ export type Scale =
   | { by: 'servings'; base: number }
   | { by: 'grams'; base: number }
   | { by: 'items'; base: number; item: string }
+  | { by: 'ml'; base: number }
   | { by: 'pan'; diameter: number; count: number; border?: boolean };
 
 export interface LinkableRecipe {

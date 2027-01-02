@@ -200,6 +200,8 @@ Hauptteig:
 
 ## Photos and tables
 
+For a recipe card illustration, place a transparent WebP at `src/assets/recipe-cards/<slug>.webp`. Both languages use the same file. Recipes without one show a generic drawing.
+
 Put photos in `recipes/images/`, shared by both languages, and reference them relatively (`../images/…`). Photos work anywhere in the body, including inside a step: indent the image under the step, with a blank line before it. An italic line right after the image becomes its caption.
 
 ```markdown

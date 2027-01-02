@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import FavoriteButton from '../../components/FavoriteButton.astro';
 import { LANGS, href, ui, type Lang } from '../../lib/i18n';
@@ -10,7 +11,14 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
-const recipes = await getRecipes(lang);
+const illustrations = import.meta.glob<ImageMetadata>('../../assets/recipe-cards/*.webp', {
+  eager: true,
+  import: 'default',
+});
+const recipes = (await getRecipes(lang)).map((recipe) => ({
+  ...recipe,
+  illustration: illustrations[`../../assets/recipe-cards/${recipe.slug}.webp`],
+}));
 const categories = [...new Set(recipes.map((r) => r.data.category))].sort((a, b) => a.localeCompare(b, lang));
 // Subcategories that narrow the category down; one every recipe in it shares would filter nothing.
 function subcategories(category: string) {
@@ -18,13 +26,6 @@ function subcategories(category: string) {
   return [...new Set(inCategory.flatMap((r) => r.data.subcategories))]
     .filter((sub) => !inCategory.every((r) => r.data.subcategories.includes(sub)))
     .sort((a, b) => a.localeCompare(b, lang));
-}
-// Line drawing for the card figure, picked from the category name (recipes have no photos yet).
-function glyph(category: string): 'dome' | 'rings' | 'circles' {
-  const c = category.toLowerCase();
-  if (/brot|bread|brötchen|roll/.test(c)) return 'dome';
-  if (/tart|kuchen|cake|torte|pie/.test(c)) return 'rings';
-  return 'circles';
 }
 const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches };
 ---
@@ -95,30 +96,22 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
                 <span class="card-num" aria-hidden="true"></span>
               </span>
               <span class="card-figure">
-                <svg viewBox="0 0 120 100" aria-hidden="true">
-                  {glyph(r.data.category) === 'dome' && (
-                    <g>
-                      {[48, 39, 30, 21].map((rx) => (
-                        <path d={`M${60 - rx} 78a${rx} ${rx * 1.05} 0 0 1 ${rx * 2} 0`} />
-                      ))}
-                      <path d="M8 78h104" />
-                    </g>
-                  )}
-                  {glyph(r.data.category) === 'rings' && (
-                    <g>
-                      {[40, 31, 22, 13].map((rad) => (
-                        <circle cx="60" cy="50" r={rad} />
-                      ))}
-                    </g>
-                  )}
-                  {glyph(r.data.category) === 'circles' && (
-                    <g>
-                      <circle cx="60" cy="38" r="22" />
-                      <circle cx="47" cy="60" r="22" />
-                      <circle cx="73" cy="60" r="22" />
-                    </g>
-                  )}
-                </svg>
+                {r.illustration ? (
+                  <img
+                    src={r.illustration.src}
+                    width={r.illustration.width}
+                    height={r.illustration.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <svg viewBox="0 0 120 100" aria-hidden="true">
+                    <circle cx="60" cy="38" r="22" />
+                    <circle cx="47" cy="60" r="22" />
+                    <circle cx="73" cy="60" r="22" />
+                  </svg>
+                )}
               </span>
             </span>
             <span class="card-bottom cut">
@@ -627,6 +620,15 @@ const messages = { one: t.recipeOne, many: t.recipeMany, noMatches: t.noMatches 
     fill: none;
     stroke: var(--ink);
     stroke-width: 1.4;
+  }
+
+  .card-figure img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 80%;
+    height: 82%;
+    object-fit: contain;
   }
 
   .card-meta {

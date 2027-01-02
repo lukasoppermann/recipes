@@ -2,9 +2,9 @@
 title: Roggenbrot
 description: Einstufige Salzsauerführung mit Kochstück für eine saftige Krume.
 cardDescription: Saftige, dichte Krume, mild-säuerlich.
-category: Brot
+category: Backwaren
 subcategories: [Roggen, Sauerteig]
-tags: [roggen, sauerteig, vollkorn]
+tags: [brot, roggen, sauerteig, vollkorn]
 scale:
   by: grams
   base: 1267

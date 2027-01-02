@@ -3,9 +3,9 @@ title: Berliner Sauerteigbrot (über Nacht)
 description: Weizensauerteigbrot mit reiner Weizen-Autolyse und kalter Übernachtgare, für Mehl Type 550.
 cardTitle: Berliner Sauerteigbrot
 cardDescription: Luftig, knusprig, mit Sauerteignote.
-category: Brot
+category: Backwaren
 subcategories: [Weizen, Sauerteig]
-tags: [weizen, sauerteig, autolyse, übernachtgare]
+tags: [brot, weizen, sauerteig, autolyse, übernachtgare]
 scale:
   by: grams
   base: 1000

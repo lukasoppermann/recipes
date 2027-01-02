@@ -3,9 +3,9 @@ title: Biscuits aus Anstellgut-Resten
 description: Blättrige Biscuits mit festem Anstellgut, vorab geformt, über Nacht eingefroren und direkt aus dem Gefrierfach gebacken.
 cardTitle: Sauerteig-Biscuits
 cardDescription: Blättrig und buttrig mit feiner Säure.
-category: Kleingebäck
-subcategories: [Scones, Sauerteig]
-tags: [sauerteig, anstellgut-reste, biscuits, scones, tiefkühler, vorbereiten]
+category: Backwaren
+subcategories: [Sauerteig]
+tags: [kleingebäck, sauerteig, anstellgut-reste, biscuits, scones, tiefkühler, vorbereiten]
 scale:
   by: items
   base: 6

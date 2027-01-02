@@ -3,9 +3,9 @@ title: Sourdough Discard Biscuits
 description: Flaky biscuits with a stiff sourdough discard, shaped ahead, frozen overnight and baked straight from the freezer.
 cardTitle: Sourdough Biscuits
 cardDescription: Flaky, buttery layers with a gentle tang.
-category: Small Bakes
-subcategories: [Scones, Sourdough]
-tags: [sourdough, discard, biscuits, scones, freezer, make-ahead]
+category: Bakes
+subcategories: [Sourdough]
+tags: [small cakes, sourdough, discard, biscuits, scones, freezer, make-ahead]
 scale:
   by: items
   base: 6
